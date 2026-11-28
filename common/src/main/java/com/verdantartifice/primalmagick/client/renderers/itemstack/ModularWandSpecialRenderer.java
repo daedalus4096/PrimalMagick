@@ -1,13 +1,10 @@
 package com.verdantartifice.primalmagick.client.renderers.itemstack;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.verdantartifice.primalmagick.common.items.wands.IHasWandComponents;
-import com.verdantartifice.primalmagick.common.wands.WandCap;
-import com.verdantartifice.primalmagick.common.wands.WandCore;
-import com.verdantartifice.primalmagick.common.wands.WandGem;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.wands.Appearance;
+import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.world.item.ItemStack;
@@ -24,13 +21,7 @@ import java.util.function.Consumer;
  * @see com.verdantartifice.primalmagick.common.items.wands.ModularWandItem
  * @see com.verdantartifice.primalmagick.common.items.wands.ModularStaffItem
  */
-public class ModularWandSpecialRenderer implements SpecialModelRenderer<ModularWandSpecialRenderer.Appearance> {
-    protected final boolean staff;
-
-    public ModularWandSpecialRenderer(boolean staff) {
-        this.staff = staff;
-    }
-
+public class ModularWandSpecialRenderer implements SpecialModelRenderer<Appearance> {
     @Override
     public void submit(
             @Nullable Appearance appearance,
@@ -40,26 +31,11 @@ public class ModularWandSpecialRenderer implements SpecialModelRenderer<ModularW
             int overlayCoords,
             boolean hasFoil,
             int outlineColor) {
-        if (appearance == null) {
-            return;
-        }
-        if (appearance.core() != null) {
-            // Render the wand core
-            SubModelRenderHelper.submitItemModel(
-                    this.staff ? appearance.core().getStaffModelResourceLocationNamespace() : appearance.core().getWandModelResourceLocationNamespace(),
-                    ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
-        }
-        if (appearance.cap() != null) {
-            // Render the wand cap
-            SubModelRenderHelper.submitItemModel(
-                    this.staff ? appearance.cap().getStaffModelResourceLocationNamespace() : appearance.cap().getWandModelResourceLocationNamespace(),
-                    ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
-        }
-        if (appearance.gem() != null) {
-            // Render the wand gem
-            SubModelRenderHelper.submitItemModel(
-                    appearance.gem().getModelResourceLocationNamespace(),
-                    ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
+        if (appearance != null) {
+            // Render each wand component
+            SubModelRenderHelper.submitItemModel(appearance.core(), ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
+            SubModelRenderHelper.submitItemModel(appearance.cap(), ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
+            SubModelRenderHelper.submitItemModel(appearance.gem(), ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
         }
     }
 
@@ -70,26 +46,20 @@ public class ModularWandSpecialRenderer implements SpecialModelRenderer<ModularW
 
     @Override
     public @Nullable Appearance extractArgument(@NotNull ItemStack itemStack) {
-        if (itemStack.getItem() instanceof IHasWandComponents wand) {
-            return new Appearance(wand.getWandCoreAppearance(itemStack), wand.getWandCapAppearance(itemStack), wand.getWandGemAppearance(itemStack));
+        if (itemStack.has(DataComponentsPM.MODULAR_WAND.get())) {
+            return itemStack.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC).appearance();
         } else {
             return null;
         }
     }
 
-    /**
-     * The visible component set of a modular wand or staff, extracted from an item stack.
-     */
-    public record Appearance(@Nullable WandCore core, @Nullable WandCap cap, @Nullable WandGem gem) {}
-
-    public record Unbaked(boolean staff) implements SpecialModelRenderer.Unbaked<Appearance> {
-        public static final MapCodec<ModularWandSpecialRenderer.Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Codec.BOOL.optionalFieldOf("staff", false).forGetter(ModularWandSpecialRenderer.Unbaked::staff)
-            ).apply(instance, ModularWandSpecialRenderer.Unbaked::new));
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<Appearance> {
+        public static final ModularWandSpecialRenderer.Unbaked INSTANCE = new ModularWandSpecialRenderer.Unbaked();
+        public static final MapCodec<ModularWandSpecialRenderer.Unbaked> MAP_CODEC = MapCodec.unit(INSTANCE);
 
         @Override
         public ModularWandSpecialRenderer bake(@NotNull BakingContext bakingContext) {
-            return new ModularWandSpecialRenderer(this.staff);
+            return new ModularWandSpecialRenderer();
         }
 
         @Override

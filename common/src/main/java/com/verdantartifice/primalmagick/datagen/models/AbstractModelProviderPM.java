@@ -566,9 +566,9 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         itemModels.itemModelOutput.accept(ItemsPM.MUNDANE_WAND.get(), ItemModelUtils.specialModel(
                 ModelLocationUtils.getModelLocation(ItemsPM.MUNDANE_WAND.get()), MundaneWandSpecialRenderer.Unbaked.INSTANCE));
         itemModels.itemModelOutput.accept(ItemsPM.MODULAR_WAND.get(), ItemModelUtils.specialModel(
-                ModelLocationUtils.getModelLocation(ItemsPM.MODULAR_WAND.get()), new ModularWandSpecialRenderer.Unbaked(false)));
+                ModelLocationUtils.getModelLocation(ItemsPM.MODULAR_WAND.get()), ModularWandSpecialRenderer.Unbaked.INSTANCE));
         itemModels.itemModelOutput.accept(ItemsPM.MODULAR_STAFF.get(), ItemModelUtils.specialModel(
-                ModelLocationUtils.getModelLocation(ItemsPM.MODULAR_STAFF.get()), new ModularWandSpecialRenderer.Unbaked(true)));
+                ModelLocationUtils.getModelLocation(ItemsPM.MODULAR_STAFF.get()), ModularWandSpecialRenderer.Unbaked.INSTANCE));
 
         // Generate client item definitions for the component models drawn by the wand special renderers
         this.registerPartClientItem(itemModels, ResourceUtils.loc("mundane_wand_core"));
