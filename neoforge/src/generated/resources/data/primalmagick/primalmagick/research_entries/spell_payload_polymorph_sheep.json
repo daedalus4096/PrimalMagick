@@ -9,7 +9,7 @@
     "hidden": true
   },
   "icon": {
-    "location": "primalmagick:gui/sprites/sources/moon"
+    "location": "primalmagick:textures/gui/sprites/sources/moon.png"
   },
   "key": {
     "rootKey": "primalmagick:spell_payload_polymorph_sheep"
