@@ -36,6 +36,20 @@ public interface IWandComponent {
     Rarity getRarity();
 
     /**
+     * Get the enchantability conferred to a wand by this component.
+     *
+     * @return the enchantability conferred to a wand by this component
+     */
+    default int getEnchantability() {
+        return switch (this.getRarity()) {
+            case COMMON -> 4;
+            case UNCOMMON -> 8;
+            case RARE -> 12;
+            case EPIC -> 16;
+        };
+    }
+
+    /**
      * Get the translation key for the component's display name.
      * 
      * @return the translation key for the component's display name
