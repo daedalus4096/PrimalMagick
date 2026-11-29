@@ -1360,7 +1360,8 @@ public class GrimoireScreen extends Screen {
     @Override
     public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
         boolean retVal = super.mouseClicked(event, doubleClick);
-        if (event.isRight()) {
+        // isRight() refers to the right arrow key, so compare the mouse button directly
+        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
             if (this.goBack()) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
             }
