@@ -61,14 +61,14 @@ public class TrimMaterialsPM {
     }
     
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
-        register(context, RUNE_EARTH, getStyle(Sources.EARTH), MaterialAssetGroup.EMERALD);         // Use emerald model index
-        register(context, RUNE_SEA, getStyle(Sources.SEA), MaterialAssetGroup.LAPIS);               // Use lapis model index
-        register(context, RUNE_SKY, getStyle(Sources.SKY), MaterialAssetGroup.DIAMOND);             // Use diamond model index
-        register(context, RUNE_SUN, getStyle(Sources.SUN), MaterialAssetGroup.GOLD);                // Use gold model index
-        register(context, RUNE_MOON, getStyle(Sources.MOON), MaterialAssetGroup.IRON);              // Use iron model index
-        register(context, RUNE_BLOOD, getStyle(Sources.BLOOD), MaterialAssetGroup.REDSTONE);        // Use redstone model index
-        register(context, RUNE_INFERNAL, getStyle(Sources.INFERNAL), MaterialAssetGroup.COPPER);    // Use copper model index
-        register(context, RUNE_VOID, getStyle(Sources.VOID), MaterialAssetGroup.AMETHYST);          // Use amethyst model index
-        register(context, RUNE_HALLOWED, getStyle(Sources.HALLOWED), MaterialAssetGroup.QUARTZ);    // Use quartz model index
+        register(context, RUNE_EARTH, getStyle(Sources.EARTH), MaterialAssetGroupsPM.RUNE_EARTH);
+        register(context, RUNE_SEA, getStyle(Sources.SEA), MaterialAssetGroupsPM.RUNE_SEA);
+        register(context, RUNE_SKY, getStyle(Sources.SKY), MaterialAssetGroupsPM.RUNE_SKY);
+        register(context, RUNE_SUN, getStyle(Sources.SUN), MaterialAssetGroupsPM.RUNE_SUN);
+        register(context, RUNE_MOON, getStyle(Sources.MOON), MaterialAssetGroupsPM.RUNE_MOON);
+        register(context, RUNE_BLOOD, getStyle(Sources.BLOOD), MaterialAssetGroupsPM.RUNE_BLOOD);
+        register(context, RUNE_INFERNAL, getStyle(Sources.INFERNAL), MaterialAssetGroupsPM.RUNE_INFERNAL);
+        register(context, RUNE_VOID, getStyle(Sources.VOID), MaterialAssetGroupsPM.RUNE_VOID);
+        register(context, RUNE_HALLOWED, getStyle(Sources.HALLOWED), MaterialAssetGroupsPM.RUNE_HALLOWED);
     }
 }

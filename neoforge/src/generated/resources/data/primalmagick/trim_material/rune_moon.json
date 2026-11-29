@@ -1,10 +1,7 @@
 {
-  "asset_name": "iron",
+  "asset_name": "rune_moon",
   "description": {
     "color": "#D1DDE3",
     "translate": "trim_material.primalmagick.rune_moon"
-  },
-  "override_armor_assets": {
-    "minecraft:iron": "iron_darker"
   }
 }

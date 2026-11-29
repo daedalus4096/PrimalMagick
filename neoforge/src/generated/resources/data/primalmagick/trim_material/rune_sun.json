@@ -1,10 +1,7 @@
 {
-  "asset_name": "gold",
+  "asset_name": "rune_sun",
   "description": {
     "color": "#F9C81C",
     "translate": "trim_material.primalmagick.rune_sun"
-  },
-  "override_armor_assets": {
-    "minecraft:gold": "gold_darker"
   }
 }
