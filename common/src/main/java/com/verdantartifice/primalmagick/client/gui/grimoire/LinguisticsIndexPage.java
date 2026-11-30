@@ -53,7 +53,7 @@ public class LinguisticsIndexPage extends AbstractPage {
     public void initWidgets(GrimoireScreen screen, int side, int x, int y) {
         // Add a button to the screen for each discovered language
         Minecraft mc = Minecraft.getInstance();
-        List<Holder.Reference<BookLanguage>> known = mc.level == null ? List.of() : mc.level.registryAccess().getOrThrow(RegistryKeysPM.BOOK_LANGUAGES).value().listElements()
+        List<Holder.Reference<BookLanguage>> known = mc.level == null ? List.of() : mc.level.registryAccess().lookupOrThrow(RegistryKeysPM.BOOK_LANGUAGES).listElements()
                 .filter(lang -> LinguisticsManager.isLanguageKnown(mc.player, lang))
                 .sorted(Comparator.comparing(a -> a.value().getName().getString()))
                 .toList();

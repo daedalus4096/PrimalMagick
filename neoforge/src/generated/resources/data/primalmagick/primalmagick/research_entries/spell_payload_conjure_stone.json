@@ -6,7 +6,7 @@
   "finales": [],
   "flags": {},
   "icon": {
-    "location": "primalmagick:gui/sprites/sources/earth"
+    "location": "primalmagick:textures/gui/sprites/sources/earth.png"
   },
   "key": {
     "rootKey": "primalmagick:spell_payload_conjure_stone"
