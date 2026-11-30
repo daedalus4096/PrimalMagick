@@ -1,7 +1,9 @@
 package com.verdantartifice.primalmagick.common.blockstates.properties;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.LevelReader;
 import org.jetbrains.annotations.NotNull;
@@ -26,11 +28,21 @@ public enum TimePhase implements StringRepresentable {
     }
     
     public static TimePhase getSunPhase(@NotNull LevelReader world, @NotNull BlockPos pos) {
-        return getPhaseFromAngle(world.environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, pos));
+        return getPhase(world, pos, EnvironmentAttributes.SUN_ANGLE);
     }
     
     public static TimePhase getMoonPhase(@NotNull LevelReader world, @NotNull BlockPos pos) {
-        return getPhaseFromAngle(world.environmentAttributes().getValue(EnvironmentAttributes.MOON_ANGLE, pos));
+        return getPhase(world, pos, EnvironmentAttributes.MOON_ANGLE);
+    }
+
+    private static TimePhase getPhase(@NotNull LevelReader world, @NotNull BlockPos pos, @NotNull EnvironmentAttribute<Float> angleAttribute) {
+        if (world.dimensionType().hasFixedTime()) {
+            // If the sun and moon don't exist in the current world, then always fade
+            return FADED;
+        } else {
+            float angle = world.environmentAttributes().getValue(angleAttribute, pos);
+            return getPhaseFromAngle(Mth.positiveModulo(angle / 360.0F, 1.0F));
+        }
     }
 
     private static TimePhase getPhaseFromAngle(float angle) {
