@@ -137,7 +137,8 @@ public class EntityTypesPM {
     public static final IRegistryItem<EntityType<?>, EntityType<InnerDemonEntity>> INNER_DEMON = register("inner_demon", InnerDemonEntity::new, MobCategory.MONSTER, builder -> builder
             .sized(1.2F, 3.9F)
             .fireImmune()
-            .clientTrackingRange(10));
+            .clientTrackingRange(10)
+            .notInPeaceful());
     public static final IRegistryItem<EntityType<?>, EntityType<FriendlyWitchEntity>> FRIENDLY_WITCH = register("friendly_witch", FriendlyWitchEntity::new, MobCategory.CREATURE, builder -> builder
             .sized(0.6F, 1.95F)
             .clientTrackingRange(8));
