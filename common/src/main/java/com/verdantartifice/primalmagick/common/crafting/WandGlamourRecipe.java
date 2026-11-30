@@ -3,13 +3,8 @@ package com.verdantartifice.primalmagick.common.crafting;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
-import com.verdantartifice.primalmagick.common.items.wands.StaffCoreItem;
-import com.verdantartifice.primalmagick.common.items.wands.WandCapItem;
-import com.verdantartifice.primalmagick.common.items.wands.WandCoreItem;
-import com.verdantartifice.primalmagick.common.items.wands.WandGemItem;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.common.wands.FormFactor;
-import com.verdantartifice.primalmagick.common.wands.IStaff;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
@@ -84,9 +79,12 @@ public class WandGlamourRecipe extends CustomRecipe {
 
         ModularWandDataComponent wandDataComponent = wandStack.get(DataComponentsPM.MODULAR_WAND.get());
         FormFactor existingFormFactor = wandDataComponent == null ? null : wandDataComponent.formFactor();
+        boolean isGlamoured = wandDataComponent != null && !wandDataComponent.glamour().isEmpty();
+        boolean formFactorMatches = coreStack.isEmpty() || existingFormFactor == coreStack.get(DataComponentsPM.PROVIDES_FORM_FACTOR.get());
 
         // Make sure the crafting inventory has a modular wand/staff, as well as an optional core, cap, and/or gem
-        return this.caster.test(wandStack) && wandStack.has(DataComponentsPM.MODULAR_WAND.get()) &&
+        return this.caster.test(wandStack) && wandStack.has(DataComponentsPM.MODULAR_WAND.get()) && formFactorMatches &&
+                (isGlamoured || !coreStack.isEmpty() || !capStack.isEmpty() || !gemStack.isEmpty()) &&
                 (coreStack.isEmpty() || (this.core.test(coreStack) && coreStack.has(DataComponentsPM.PROVIDES_WAND_CORE.get()) && existingFormFactor == coreStack.get(DataComponentsPM.PROVIDES_FORM_FACTOR.get()))) &&
                 (capStack.isEmpty() || (this.cap.test(capStack) && capStack.has(DataComponentsPM.PROVIDES_WAND_CAP.get()))) &&
                 (gemStack.isEmpty() || (this.gem.test(gemStack) && gemStack.has(DataComponentsPM.PROVIDES_WAND_GEM.get())));
@@ -103,16 +101,12 @@ public class WandGlamourRecipe extends CustomRecipe {
         ItemStack retVal = TransmuteRecipe.createWithOriginalComponents(this.result, wandStack);
         if (retVal.has(DataComponentsPM.MODULAR_WAND.get())) {
             ModularWandDataComponent wandDataComponent = retVal.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC);
-            if (wandDataComponent.formFactor() != coreStack.get(DataComponentsPM.PROVIDES_FORM_FACTOR.get())) {
-                return ItemStack.EMPTY;
-            }
 
             Optional<WandCore> newCore = Optional.ofNullable(coreStack.get(DataComponentsPM.PROVIDES_WAND_CORE.get()));
             Optional<WandCap> newCap = Optional.ofNullable(capStack.get(DataComponentsPM.PROVIDES_WAND_CAP.get()));
             Optional<WandGem> newGem = Optional.ofNullable(gemStack.get(DataComponentsPM.PROVIDES_WAND_GEM.get()));
 
-            wandDataComponent.with(new ModularWandDataComponent.Glamour(newCore, newCap, newGem)).apply(retVal);
-            return retVal;
+            return wandDataComponent.with(new ModularWandDataComponent.Glamour(newCore, newCap, newGem)).apply(retVal);
         } else {
             return ItemStack.EMPTY;
         }
