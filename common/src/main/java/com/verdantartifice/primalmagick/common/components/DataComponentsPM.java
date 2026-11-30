@@ -11,6 +11,7 @@ import com.verdantartifice.primalmagick.common.runes.Rune;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
@@ -57,6 +58,10 @@ public class DataComponentsPM {
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> ACTIVE_SPELL_INDEX = register("active_spell_index", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ModularWandDataComponent>> MODULAR_WAND = register("modular_wand", builder -> builder.persistent(ModularWandDataComponent.CODEC).networkSynchronized(ModularWandDataComponent.STREAM_CODEC));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<FormFactor>> PROVIDES_FORM_FACTOR = register("provides_form_factor", builder -> builder.persistent(FormFactor.CODEC).networkSynchronized(FormFactor.STREAM_CODEC));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandCore>> PROVIDES_WAND_CORE = register("provides_wand_core", builder -> builder.persistent(WandCore.CODEC).networkSynchronized(WandCore.STREAM_CODEC));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandCap>> PROVIDES_WAND_CAP = register("provides_wand_cap", builder -> builder.persistent(WandCap.CODEC).networkSynchronized(WandCap.STREAM_CODEC));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandGem>> PROVIDES_WAND_GEM = register("provides_wand_gem", builder -> builder.persistent(WandGem.CODEC).networkSynchronized(WandGem.STREAM_CODEC));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> WAND_USE_POSITION = register("wand_use_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_PRIMARY_POSITION = register("dowsing_primary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));

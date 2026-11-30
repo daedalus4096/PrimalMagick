@@ -8,6 +8,7 @@ import com.verdantartifice.primalmagick.common.items.wands.WandCapItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandCoreItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandGemItem;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
+import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.IStaff;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
@@ -80,13 +81,15 @@ public class WandGlamourRecipe extends CustomRecipe {
         ItemStack coreStack = getItem(inv, 1);
         ItemStack capStack = getItem(inv, 2);
         ItemStack gemStack = getItem(inv, 3);
-        boolean isStaff = (wandStack.getItem() instanceof IStaff);
-        
+
+        ModularWandDataComponent wandDataComponent = wandStack.get(DataComponentsPM.MODULAR_WAND.get());
+        FormFactor existingFormFactor = wandDataComponent == null ? null : wandDataComponent.formFactor();
+
         // Make sure the crafting inventory has a modular wand/staff, as well as an optional core, cap, and/or gem
         return this.caster.test(wandStack) && wandStack.has(DataComponentsPM.MODULAR_WAND.get()) &&
-               (coreStack.isEmpty() || (this.core.test(coreStack) && ((isStaff && (coreStack.getItem() instanceof StaffCoreItem)) || (!isStaff && (coreStack.getItem() instanceof WandCoreItem))))) &&
-               (capStack.isEmpty() || (this.cap.test(capStack) && capStack.getItem() instanceof WandCapItem)) &&
-               (gemStack.isEmpty() || (this.gem.test(gemStack) && gemStack.getItem() instanceof WandGemItem));
+                (coreStack.isEmpty() || (this.core.test(coreStack) && coreStack.has(DataComponentsPM.PROVIDES_WAND_CORE.get()) && existingFormFactor == coreStack.get(DataComponentsPM.PROVIDES_FORM_FACTOR.get()))) &&
+                (capStack.isEmpty() || (this.cap.test(capStack) && capStack.has(DataComponentsPM.PROVIDES_WAND_CAP.get()))) &&
+                (gemStack.isEmpty() || (this.gem.test(gemStack) && gemStack.has(DataComponentsPM.PROVIDES_WAND_GEM.get())));
     }
     
     @Override
@@ -100,23 +103,13 @@ public class WandGlamourRecipe extends CustomRecipe {
         ItemStack retVal = TransmuteRecipe.createWithOriginalComponents(this.result, wandStack);
         if (retVal.has(DataComponentsPM.MODULAR_WAND.get())) {
             ModularWandDataComponent wandDataComponent = retVal.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC);
-            Optional<WandCore> newCore = Optional.empty();
-            Optional<WandCap> newCap = Optional.empty();
-            Optional<WandGem> newGem = Optional.empty();
-
-            if (this.core.test(coreStack) && coreStack.getItem() instanceof WandCoreItem wandCoreItem) {
-                newCore = Optional.of(wandCoreItem.getWandCore());
-            } else if (this.core.test(coreStack) && coreStack.getItem() instanceof StaffCoreItem staffCoreItem) {
-                newCore = Optional.of(staffCoreItem.getWandCore());
+            if (wandDataComponent.formFactor() != coreStack.get(DataComponentsPM.PROVIDES_FORM_FACTOR.get())) {
+                return ItemStack.EMPTY;
             }
 
-            if (this.cap.test(capStack) && capStack.getItem() instanceof WandCapItem capItem) {
-                newCap = Optional.of(capItem.getWandCap());
-            }
-
-            if (this.gem.test(gemStack) && gemStack.getItem() instanceof WandGemItem gemItem) {
-                newGem = Optional.of(gemItem.getWandGem());
-            }
+            Optional<WandCore> newCore = Optional.ofNullable(coreStack.get(DataComponentsPM.PROVIDES_WAND_CORE.get()));
+            Optional<WandCap> newCap = Optional.ofNullable(capStack.get(DataComponentsPM.PROVIDES_WAND_CAP.get()));
+            Optional<WandGem> newGem = Optional.ofNullable(gemStack.get(DataComponentsPM.PROVIDES_WAND_GEM.get()));
 
             wandDataComponent.with(new ModularWandDataComponent.Glamour(newCore, newCap, newGem)).apply(retVal);
             return retVal;

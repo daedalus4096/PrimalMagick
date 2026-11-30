@@ -49,17 +49,25 @@ public record ModularWandDataComponent(@NotNull FormFactor formFactor, @NotNull 
             // Only set mana storage if the stack doesn't already have one; this might just be a glamour update
             stack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(this.composition.gem.getCapacity()));
         }
+        if (this.formFactor == FormFactor.STAFF) {
+            // Apply tool and weapon components if the resulting item is a staff
+            stack.set(DataComponents.ATTRIBUTE_MODIFIERS, IStaff.createAttributes(5, -2.4));
+            stack.set(DataComponents.TOOL, IStaff.createToolProperties());
+        }
         return stack;
     }
 
     public ItemStackTemplate createTemplate(@NotNull Item item) {
-        DataComponentPatch componentPatch = DataComponentPatch.builder()
+        DataComponentPatch.Builder builder = DataComponentPatch.builder()
                 .set(DataComponentsPM.MODULAR_WAND.get(), this)
                 .set(DataComponents.RARITY, this.composition.rarity())
                 .set(DataComponents.ENCHANTABLE, new Enchantable(this.composition.enchantability()))
-                .set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(this.composition.gem.getCapacity()))
-                .build();
-        return new ItemStackTemplate(item, componentPatch);
+                .set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(this.composition.gem.getCapacity()));
+        if (this.formFactor == FormFactor.STAFF) {
+            builder.set(DataComponents.ATTRIBUTE_MODIFIERS, IStaff.createAttributes(5, -2.4));
+            builder.set(DataComponents.TOOL, IStaff.createToolProperties());
+        }
+        return new ItemStackTemplate(item, builder.build());
     }
 
     @NotNull

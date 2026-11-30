@@ -2,10 +2,7 @@ package com.verdantartifice.primalmagick.common.crafting;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.verdantartifice.primalmagick.common.items.wands.StaffCoreItem;
-import com.verdantartifice.primalmagick.common.items.wands.WandCapItem;
-import com.verdantartifice.primalmagick.common.items.wands.WandCoreItem;
-import com.verdantartifice.primalmagick.common.items.wands.WandGemItem;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
@@ -78,10 +75,10 @@ public class WandAssemblyRecipe extends CustomRecipe {
         ItemStack capStack2 = getItem(inv, 3);
         
         // Make sure the crafting inventory has a core, a gem, and two identical caps
-        return this.core.test(coreStack) && ((coreStack.getItem() instanceof WandCoreItem) || (coreStack.getItem() instanceof StaffCoreItem)) &&
-               this.gem.test(gemStack) && (gemStack.getItem() instanceof WandGemItem) &&
-               this.cap.test(capStack1) && (capStack1.getItem() instanceof WandCapItem) &&
-               this.cap.test(capStack2) && ItemStack.isSameItem(capStack1, capStack2);
+        return this.core.test(coreStack) && coreStack.has(DataComponentsPM.PROVIDES_FORM_FACTOR.get()) && coreStack.has(DataComponentsPM.PROVIDES_WAND_CORE.get()) &&
+                this.gem.test(gemStack) && gemStack.has(DataComponentsPM.PROVIDES_WAND_GEM.get()) &&
+                this.cap.test(capStack1) && capStack1.has(DataComponentsPM.PROVIDES_WAND_CAP.get()) &&
+                this.cap.test(capStack2) && ItemStack.isSameItemSameComponents(capStack1, capStack2);
     }
 
     @Override
@@ -95,30 +92,12 @@ public class WandAssemblyRecipe extends CustomRecipe {
 
         // Set the components of the modular wand/staff
         if (this.core.test(coreStack) && this.gem.test(gemStack) && this.cap.test(capStack)) {
-            FormFactor newFormFactor;
-            WandCore newCore;
-            WandCap newCap;
-            WandGem newGem;
+            FormFactor newFormFactor = coreStack.get(DataComponentsPM.PROVIDES_FORM_FACTOR.get());
+            WandCore newCore = coreStack.get(DataComponentsPM.PROVIDES_WAND_CORE.get());
+            WandCap newCap = capStack.get(DataComponentsPM.PROVIDES_WAND_CAP.get());
+            WandGem newGem = gemStack.get(DataComponentsPM.PROVIDES_WAND_GEM.get());
 
-            if (coreStack.getItem() instanceof StaffCoreItem staffCoreItem) {
-                newFormFactor = FormFactor.STAFF;
-                newCore = staffCoreItem.getWandCore();
-            } else if (coreStack.getItem() instanceof WandCoreItem wandCoreItem) {
-                newFormFactor = FormFactor.WAND;
-                newCore = wandCoreItem.getWandCore();
-            } else {
-                return ItemStack.EMPTY;
-            }
-
-            if (capStack.getItem() instanceof WandCapItem capItem) {
-                newCap = capItem.getWandCap();
-            } else {
-                return ItemStack.EMPTY;
-            }
-
-            if (gemStack.getItem() instanceof WandGemItem gemItem) {
-                newGem = gemItem.getWandGem();
-            } else {
+            if (newFormFactor == null || newCore == null || newCap == null || newGem == null) {
                 return ItemStack.EMPTY;
             }
 

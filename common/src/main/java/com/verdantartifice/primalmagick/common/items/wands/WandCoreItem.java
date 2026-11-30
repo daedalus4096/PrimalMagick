@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.items.wands;
 
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
 import net.minecraft.world.item.Item;
 
@@ -16,18 +18,11 @@ import java.util.List;
 public class WandCoreItem extends Item {
     protected static final List<WandCoreItem> CORES = new ArrayList<>();
     
-    protected final WandCore core;
-
     public WandCoreItem(WandCore core, Properties properties) {
-        super(properties.rarity(core.getRarity()));
-        this.core = core;
+        super(properties.component(DataComponentsPM.PROVIDES_WAND_CORE.get(), core).component(DataComponentsPM.PROVIDES_FORM_FACTOR.get(), FormFactor.WAND).rarity(core.getRarity()));
         CORES.add(this);
     }
 
-    public WandCore getWandCore() {
-        return this.core;
-    }
-    
     public static Collection<WandCoreItem> getAllCores() {
         return Collections.unmodifiableCollection(CORES);
     }

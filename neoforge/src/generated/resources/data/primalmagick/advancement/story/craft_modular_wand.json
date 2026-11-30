@@ -42,12 +42,12 @@
           "maxReceive": 2147483647
         },
         "primalmagick:modular_wand": {
-          "type": "wand",
           "composition": {
             "cap": "iron",
             "core": "heartwood",
             "gem": "apprentice"
           },
+          "formFactor": "wand",
           "glamour": {}
         }
       },

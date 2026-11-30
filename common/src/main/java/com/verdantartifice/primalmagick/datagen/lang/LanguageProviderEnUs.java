@@ -614,6 +614,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.item(ItemsPM.MUNDANE_WAND).name("Mundane Wand").build();
         this.item(ItemsPM.MODULAR_WAND).name("%1$s %2$s %3$s Wand").build();
         this.item(ItemsPM.MODULAR_STAFF).name("%1$s %2$s %3$s Staff").build();
+        this.add("item.primalmagick.modular_wand.invalid", "Invalid Wand");
         this.item(ItemsPM.HEARTWOOD_WAND_CORE_ITEM).name("Heartwood Wand Core").build();
         this.item(ItemsPM.OBSIDIAN_WAND_CORE_ITEM).name("Obsidian Wand Core").build();
         this.item(ItemsPM.CORAL_WAND_CORE_ITEM).name("Coral Wand Core").build();
@@ -925,7 +926,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.item(ItemsPM.ENERGIZED_DIAMOND).name("Energized Diamond").build();
         this.item(ItemsPM.ENERGIZED_EMERALD).name("Energized Emerald").build();
         this.item(ItemsPM.ENERGIZED_QUARTZ).name("Energized Quartz").build();
-        this.item(ItemsPM.RUNIC_ARMOR_TRIM_SMITHING_TEMPLATE).name("Smithing Template").build();
+        this.item(ItemsPM.RUNIC_ARMOR_TRIM_SMITHING_TEMPLATE).name("Runic Armor Trim").build();
         this.item(ItemsPM.SALT_PINCH).name("Pinch of Salt").build();
         this.item(ItemsPM.PIXIE_HOUSE).name("Pixie House").build();
         this.item(ItemsPM.SPELLTOME_APPRENTICE).name("Apprentice's Spelltome").build();
