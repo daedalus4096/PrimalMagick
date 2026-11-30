@@ -7,7 +7,7 @@ import com.verdantartifice.primalmagick.common.items.wands.WandCapItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandCoreItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandGemItem;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
-import com.verdantartifice.primalmagick.common.wands.CompositionType;
+import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
@@ -95,16 +95,16 @@ public class WandAssemblyRecipe extends CustomRecipe {
 
         // Set the components of the modular wand/staff
         if (this.core.test(coreStack) && this.gem.test(gemStack) && this.cap.test(capStack)) {
-            CompositionType newType;
+            FormFactor newFormFactor;
             WandCore newCore;
             WandCap newCap;
             WandGem newGem;
 
             if (coreStack.getItem() instanceof StaffCoreItem staffCoreItem) {
-                newType = CompositionType.STAFF;
+                newFormFactor = FormFactor.STAFF;
                 newCore = staffCoreItem.getWandCore();
             } else if (coreStack.getItem() instanceof WandCoreItem wandCoreItem) {
-                newType = CompositionType.WAND;
+                newFormFactor = FormFactor.WAND;
                 newCore = wandCoreItem.getWandCore();
             } else {
                 return ItemStack.EMPTY;
@@ -122,7 +122,7 @@ public class WandAssemblyRecipe extends CustomRecipe {
                 return ItemStack.EMPTY;
             }
 
-            ModularWandDataComponent wandDataComponent = new ModularWandDataComponent(newType, new ModularWandDataComponent.Composition(newCore, newCap, newGem), ModularWandDataComponent.Glamour.EMPTY);
+            ModularWandDataComponent wandDataComponent = new ModularWandDataComponent(newFormFactor, new ModularWandDataComponent.Composition(newCore, newCap, newGem), ModularWandDataComponent.Glamour.EMPTY);
             return wandDataComponent.apply(outputStack);
         } else {
             return ItemStack.EMPTY;

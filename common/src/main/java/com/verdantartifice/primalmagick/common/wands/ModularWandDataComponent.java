@@ -23,20 +23,20 @@ import java.util.Optional;
 /**
  * Data component identifying an item as a modularly constructed wand.
  *
- * @param type the type of wand identified by this item (e.g. whether the item is a staff)
+ * @param formFactor the form factor of wand identified by this item (e.g. whether the item is a staff)
  * @param composition the components making up the wand
  * @param glamour the appearance-altering glamours applied to the wand
  */
-public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull Composition composition, @NotNull Glamour glamour) {
-    public static final ModularWandDataComponent BASIC = new ModularWandDataComponent(CompositionType.WAND, Composition.BASIC, Glamour.EMPTY);
+public record ModularWandDataComponent(@NotNull FormFactor formFactor, @NotNull Composition composition, @NotNull Glamour glamour) {
+    public static final ModularWandDataComponent BASIC = new ModularWandDataComponent(FormFactor.WAND, Composition.BASIC, Glamour.EMPTY);
 
     public static final Codec<ModularWandDataComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            CompositionType.CODEC.fieldOf("type").forGetter(ModularWandDataComponent::type),
+            FormFactor.CODEC.fieldOf("formFactor").forGetter(ModularWandDataComponent::formFactor),
             Composition.CODEC.fieldOf("composition").forGetter(ModularWandDataComponent::composition),
             Glamour.CODEC.fieldOf("glamour").forGetter(ModularWandDataComponent::glamour)
         ).apply(instance, ModularWandDataComponent::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, ModularWandDataComponent> STREAM_CODEC = StreamCodec.composite(
-            CompositionType.STREAM_CODEC, ModularWandDataComponent::type,
+            FormFactor.STREAM_CODEC, ModularWandDataComponent::formFactor,
             Composition.STREAM_CODEC, ModularWandDataComponent::composition,
             Glamour.STREAM_CODEC, ModularWandDataComponent::glamour,
             ModularWandDataComponent::new);
@@ -64,7 +64,7 @@ public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull C
 
     @NotNull
     public Appearance appearance() {
-        return switch (this.type) {
+        return switch (this.formFactor) {
             case WAND -> new Appearance(
                     glamour.core.orElse(composition.core).getWandModelResourceLocationNamespace(),
                     glamour.cap.orElse(composition.cap).getWandModelResourceLocationNamespace(),
@@ -78,7 +78,7 @@ public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull C
 
     @NotNull
     public Component name() {
-        String template = switch (this.type) {
+        String template = switch (this.formFactor) {
             case WAND -> "item.primalmagick.modular_wand";
             case STAFF -> "item.primalmagick.modular_staff";
         };
@@ -90,18 +90,18 @@ public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull C
     }
 
     @NotNull
-    public ModularWandDataComponent with(@NotNull CompositionType type) {
-        return new ModularWandDataComponent(Preconditions.checkNotNull(type), this.composition, this.glamour);
+    public ModularWandDataComponent with(@NotNull FormFactor formFactor) {
+        return new ModularWandDataComponent(Preconditions.checkNotNull(formFactor), this.composition, this.glamour);
     }
 
     @NotNull
     public ModularWandDataComponent with(@NotNull Composition composition) {
-        return new ModularWandDataComponent(this.type, Preconditions.checkNotNull(composition), this.glamour);
+        return new ModularWandDataComponent(this.formFactor, Preconditions.checkNotNull(composition), this.glamour);
     }
 
     @NotNull
     public ModularWandDataComponent with(@NotNull Glamour glamour) {
-        return new ModularWandDataComponent(this.type, this.composition, Preconditions.checkNotNull(glamour));
+        return new ModularWandDataComponent(this.formFactor, this.composition, Preconditions.checkNotNull(glamour));
     }
 
     /**

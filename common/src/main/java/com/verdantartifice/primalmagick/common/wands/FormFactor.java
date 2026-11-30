@@ -13,18 +13,18 @@ import java.util.function.IntFunction;
 /**
  * Identifies how a modular wand's composition translates into a final product.
  */
-public enum CompositionType implements StringRepresentable {
+public enum FormFactor implements StringRepresentable {
     WAND(0, "wand"),
     STAFF(1, "staff");
 
-    private static final IntFunction<CompositionType> BY_ID = ByIdMap.continuous(CompositionType::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
-    public static final Codec<CompositionType> CODEC = StringRepresentable.fromValues(CompositionType::values);
-    public static final StreamCodec<ByteBuf, CompositionType> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, CompositionType::getId);
+    private static final IntFunction<FormFactor> BY_ID = ByIdMap.continuous(FormFactor::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
+    public static final Codec<FormFactor> CODEC = StringRepresentable.fromValues(FormFactor::values);
+    public static final StreamCodec<ByteBuf, FormFactor> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, FormFactor::getId);
 
     private final int id;
     private final String name;
 
-    CompositionType(int id, String name) {
+    FormFactor(int id, String name) {
         this.id = id;
         this.name = name;
     }

@@ -5,7 +5,7 @@ import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
-import com.verdantartifice.primalmagick.common.wands.CompositionType;
+import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.IStaff;
 import com.verdantartifice.primalmagick.common.wands.ManaManager;
@@ -98,7 +98,7 @@ public abstract class ModularWandItem extends AbstractWandItem {
     public static void registerCreativeTabItems(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output output, Supplier<? extends ItemLike> itemSupplier) {
         Item item = itemSupplier.get().asItem();
         if (item instanceof ModularWandItem wandItem) {
-            CompositionType type = item instanceof IStaff ? CompositionType.STAFF : CompositionType.WAND;
+            FormFactor type = item instanceof IStaff ? FormFactor.STAFF : FormFactor.WAND;
             output.accept(ModularWandDataComponent.BASIC.with(type).apply(new ItemStack(wandItem)));
             output.accept(ModularWandDataComponent.BASIC.with(type).with(ModularWandDataComponent.Composition.BASIC.with(WandGem.CREATIVE)).apply(new ItemStack(wandItem)));
         }

@@ -1,6 +1,6 @@
 package com.verdantartifice.primalmagick.test.enchantments;
 
-import com.verdantartifice.primalmagick.common.wands.CompositionType;
+import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.IStaff;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
@@ -24,9 +24,9 @@ public class CasterEnchantingTests extends AbstractBaseTest {
 
         // Create an item stack for this test's caster item
         ItemStack casterStack = new ItemStack(item);
-        CompositionType type = item instanceof IStaff ? CompositionType.STAFF : CompositionType.WAND;
+        FormFactor formFactor = item instanceof IStaff ? FormFactor.STAFF : FormFactor.WAND;
         ModularWandDataComponent.Composition composition = new ModularWandDataComponent.Composition(WandCore.PRIMAL, WandCap.HEXIUM, WandGem.WIZARD);
-        ModularWandDataComponent wandDataComponent = new ModularWandDataComponent(type, composition, ModularWandDataComponent.Glamour.EMPTY);
+        ModularWandDataComponent wandDataComponent = new ModularWandDataComponent(formFactor, composition, ModularWandDataComponent.Glamour.EMPTY);
         wandDataComponent.apply(casterStack);
 
         // Confirm that enchantments are possible for the given caster item
