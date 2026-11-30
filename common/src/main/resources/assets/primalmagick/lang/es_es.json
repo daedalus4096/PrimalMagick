@@ -1287,6 +1287,7 @@
   "item.primalmagick.manafruit": "Manafruit",
   "item.primalmagick.modular_staff": "%1$s %2$s %3$s Staff",
   "item.primalmagick.modular_wand": "%1$s %2$s %3$s Wand",
+  "item.primalmagick.modular_wand.invalid": "Invalid Wand",
   "item.primalmagick.moonwood_staff_core_item": "Moonwood Staff Core",
   "item.primalmagick.moonwood_wand_core_item": "Moonwood Wand Core",
   "item.primalmagick.mundane_wand": "Mundane Wand",
