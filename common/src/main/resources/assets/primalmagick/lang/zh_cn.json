@@ -1287,6 +1287,7 @@
   "item.primalmagick.manafruit": "魔力果",
   "item.primalmagick.modular_staff": "%1$s %2$s %3$s 权杖",
   "item.primalmagick.modular_wand": "%1$s %2$s %3$s 魔杖",
+  "item.primalmagick.modular_wand.invalid": "Invalid Wand",
   "item.primalmagick.moonwood_staff_core_item": "月亮原木权杖杖芯",
   "item.primalmagick.moonwood_wand_core_item": "月亮原木魔杖杖芯",
   "item.primalmagick.mundane_wand": "平凡的魔杖",
