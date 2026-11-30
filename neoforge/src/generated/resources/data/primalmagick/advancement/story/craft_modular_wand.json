@@ -18,6 +18,9 @@
     },
     "icon": {
       "components": {
+        "minecraft:enchantable": {
+          "value": 12
+        },
         "minecraft:rarity": "common",
         "primalmagick:capability_mana_storage": {
           "allowedSources": [
@@ -38,9 +41,15 @@
           "maxExtract": 2147483647,
           "maxReceive": 2147483647
         },
-        "primalmagick:wand_cap": "iron",
-        "primalmagick:wand_core": "heartwood",
-        "primalmagick:wand_gem": "apprentice"
+        "primalmagick:modular_wand": {
+          "type": "wand",
+          "composition": {
+            "cap": "iron",
+            "core": "heartwood",
+            "gem": "apprentice"
+          },
+          "glamour": {}
+        }
       },
       "id": "primalmagick:modular_wand"
     },

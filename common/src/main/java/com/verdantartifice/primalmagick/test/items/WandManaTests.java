@@ -1,14 +1,11 @@
 package com.verdantartifice.primalmagick.test.items;
 
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
-import com.verdantartifice.primalmagick.common.items.wands.IHasWandComponents;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.wands.IWand;
-import com.verdantartifice.primalmagick.common.wands.WandCap;
-import com.verdantartifice.primalmagick.common.wands.WandCore;
-import com.verdantartifice.primalmagick.common.wands.WandGem;
+import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
@@ -24,7 +21,7 @@ public class WandManaTests extends AbstractBaseTest {
     }
 
     protected static ItemStack getTestWand() {
-        return IHasWandComponents.createTemplate(getTestWandItem(), WandCore.HEARTWOOD, WandCap.IRON, WandGem.APPRENTICE).create();
+        return ModularWandDataComponent.BASIC.createTemplate(getTestWandItem()).create();
     }
 
     public static void wand_can_get_and_add_mana(GameTestHelper helper) {

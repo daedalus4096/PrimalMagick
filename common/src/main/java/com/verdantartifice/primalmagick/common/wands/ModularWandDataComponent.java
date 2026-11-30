@@ -3,11 +3,19 @@ package com.verdantartifice.primalmagick.common.wands;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.verdantartifice.primalmagick.common.items.wands.IHasWandComponents;
+import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.enchantment.Enchantable;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -33,6 +41,27 @@ public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull C
             Glamour.STREAM_CODEC, ModularWandDataComponent::glamour,
             ModularWandDataComponent::new);
 
+    public ItemStack apply(@NotNull ItemStack stack) {
+        stack.set(DataComponentsPM.MODULAR_WAND.get(), this);
+        stack.set(DataComponents.RARITY, this.composition.rarity());
+        stack.set(DataComponents.ENCHANTABLE, new Enchantable(this.composition.enchantability()));
+        if (!stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
+            // Only set mana storage if the stack doesn't already have one; this might just be a glamour update
+            stack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(this.composition.gem.getCapacity()));
+        }
+        return stack;
+    }
+
+    public ItemStackTemplate createTemplate(@NotNull Item item) {
+        DataComponentPatch componentPatch = DataComponentPatch.builder()
+                .set(DataComponentsPM.MODULAR_WAND.get(), this)
+                .set(DataComponents.RARITY, this.composition.rarity())
+                .set(DataComponents.ENCHANTABLE, new Enchantable(this.composition.enchantability()))
+                .set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(this.composition.gem.getCapacity()))
+                .build();
+        return new ItemStackTemplate(item, componentPatch);
+    }
+
     @NotNull
     public Appearance appearance() {
         return switch (this.type) {
@@ -45,6 +74,19 @@ public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull C
                     glamour.cap.orElse(composition.cap).getStaffModelResourceLocationNamespace(),
                     glamour.gem.orElse(composition.gem).getModelResourceLocationNamespace());
         };
+    }
+
+    @NotNull
+    public Component name() {
+        String template = switch (this.type) {
+            case WAND -> "item.primalmagick.modular_wand";
+            case STAFF -> "item.primalmagick.modular_staff";
+        };
+        return Component.translatable(
+                template,
+                Component.translatable(this.composition.gem.getNameTranslationKey()),
+                Component.translatable(this.composition.cap.getNameTranslationKey()),
+                Component.translatable(this.composition.core.getNameTranslationKey()));
     }
 
     @NotNull
@@ -69,7 +111,7 @@ public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull C
      * @param cap the cap type of the wand
      * @param gem the gem type of the wand
      */
-    public record Composition(WandCore core, WandCap cap, WandGem gem) {
+    public record Composition(@NotNull WandCore core, @NotNull WandCap cap, @NotNull WandGem gem) {
         public static final Composition BASIC = new Composition(WandCore.HEARTWOOD, WandCap.IRON, WandGem.APPRENTICE);
 
         public static final Codec<Composition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -85,7 +127,18 @@ public record ModularWandDataComponent(@NotNull CompositionType type, @NotNull C
 
         @NotNull
         public Rarity rarity() {
-            return IHasWandComponents.calculateRarity(this.core, this.cap, this.gem);
+            // A modular wand's unenchanted rarity is the highest of those of its components
+            Rarity retVal = Rarity.COMMON;
+            if (core.getRarity().compareTo(retVal) > 0) {
+                retVal = core.getRarity();
+            }
+            if (cap.getRarity().compareTo(retVal) > 0) {
+                retVal = cap.getRarity();
+            }
+            if (gem.getRarity().compareTo(retVal) > 0) {
+                retVal = gem.getRarity();
+            }
+            return retVal;
         }
 
         public int enchantability() {

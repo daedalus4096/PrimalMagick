@@ -2,14 +2,16 @@ package com.verdantartifice.primalmagick.common.crafting;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
-import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
-import com.verdantartifice.primalmagick.common.items.wands.IHasWandComponents;
 import com.verdantartifice.primalmagick.common.items.wands.StaffCoreItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandCapItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandCoreItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandGemItem;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
+import com.verdantartifice.primalmagick.common.wands.CompositionType;
+import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
+import com.verdantartifice.primalmagick.common.wands.WandCap;
+import com.verdantartifice.primalmagick.common.wands.WandCore;
+import com.verdantartifice.primalmagick.common.wands.WandGem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -90,32 +92,38 @@ public class WandAssemblyRecipe extends CustomRecipe {
         ItemStack capStack = getItem(inv, 2);
 
         ItemStack outputStack = this.result.create();
-        if (!(outputStack.getItem() instanceof IHasWandComponents outputItem)) {
-            return ItemStack.EMPTY;
-        }
 
         // Set the components of the modular wand/staff
         if (this.core.test(coreStack) && this.gem.test(gemStack) && this.cap.test(capStack)) {
+            CompositionType newType;
+            WandCore newCore;
+            WandCap newCap;
+            WandGem newGem;
+
             if (coreStack.getItem() instanceof StaffCoreItem staffCoreItem) {
-                outputItem.setWandCore(outputStack, staffCoreItem.getWandCore());
+                newType = CompositionType.STAFF;
+                newCore = staffCoreItem.getWandCore();
             } else if (coreStack.getItem() instanceof WandCoreItem wandCoreItem) {
-                outputItem.setWandCore(outputStack, wandCoreItem.getWandCore());
+                newType = CompositionType.WAND;
+                newCore = wandCoreItem.getWandCore();
             } else {
                 return ItemStack.EMPTY;
             }
 
             if (capStack.getItem() instanceof WandCapItem capItem) {
-                outputItem.setWandCap(outputStack, capItem.getWandCap());
+                newCap = capItem.getWandCap();
             } else {
                 return ItemStack.EMPTY;
             }
 
             if (gemStack.getItem() instanceof WandGemItem gemItem) {
-                outputItem.setWandGem(outputStack, gemItem.getWandGem());
-                outputStack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(gemItem.getWandGem().getCapacity()));
+                newGem = gemItem.getWandGem();
+            } else {
+                return ItemStack.EMPTY;
             }
 
-            return outputStack;
+            ModularWandDataComponent wandDataComponent = new ModularWandDataComponent(newType, new ModularWandDataComponent.Composition(newCore, newCap, newGem), ModularWandDataComponent.Glamour.EMPTY);
+            return wandDataComponent.apply(outputStack);
         } else {
             return ItemStack.EMPTY;
         }

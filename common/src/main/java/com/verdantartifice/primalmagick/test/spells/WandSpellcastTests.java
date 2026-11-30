@@ -2,7 +2,6 @@ package com.verdantartifice.primalmagick.test.spells;
 
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.wands.AbstractWandItem;
-import com.verdantartifice.primalmagick.common.items.wands.IHasWandComponents;
 import com.verdantartifice.primalmagick.common.research.ResearchDisciplines;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
@@ -10,17 +9,20 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.payloads.SpellPayloadType;
 import com.verdantartifice.primalmagick.common.spells.vehicles.TouchSpellVehicle;
 import com.verdantartifice.primalmagick.common.stats.ExpertiseManager;
-import com.verdantartifice.primalmagick.common.wands.WandCap;
-import com.verdantartifice.primalmagick.common.wands.WandCore;
-import com.verdantartifice.primalmagick.common.wands.WandGem;
+import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class WandSpellcastTests extends AbstractBaseTest {
+    protected static Item getTestWandItem() {
+        return ItemsPM.MODULAR_WAND.get();
+    }
+
     protected static ItemStack getTestWand() {
-        return IHasWandComponents.createTemplate(ItemsPM.MODULAR_WAND.get(), WandCore.HEARTWOOD, WandCap.IRON, WandGem.APPRENTICE).create();
+        return ModularWandDataComponent.BASIC.createTemplate(getTestWandItem()).create();
     }
 
     public static void damage_spells_deduct_mana_from_wand_and_award_expertise(GameTestHelper helper, SpellPayloadType<?> payloadType) {

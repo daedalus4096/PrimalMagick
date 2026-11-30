@@ -14,6 +14,7 @@ import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.wands.ModularWandItem;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
+import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
 import com.verdantartifice.primalmagick.common.wands.WandGem;
@@ -42,9 +43,9 @@ public class AttunementTests extends AbstractBaseTest {
         // Create a wand with no expected mana discounts or penalties
         ItemStack wandStack = new ItemStack(ItemsPM.MODULAR_WAND.get());
         var wandItem = assertInstanceOf(helper, wandStack.getItem(), ModularWandItem.class, "Wand is not of the expected type");
-        wandItem.setWandCore(wandStack, WandCore.HEARTWOOD);
-        wandItem.setWandCap(wandStack, WandCap.GOLD);
-        wandItem.setWandGem(wandStack, WandGem.ADEPT);
+        ModularWandDataComponent.Composition composition = ModularWandDataComponent.Composition.BASIC.with(WandCap.GOLD).with(WandGem.ADEPT);
+        ModularWandDataComponent wandDataComponent = ModularWandDataComponent.BASIC.with(composition);
+        wandDataComponent.apply(wandStack);
 
         // Confirm that all sources have neither a discount nor penalty before attunement grant
         Sources.streamSorted().forEach(s -> {

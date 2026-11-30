@@ -4,6 +4,7 @@ import com.verdantartifice.primalmagick.common.attunements.AttunementManager;
 import com.verdantartifice.primalmagick.common.attunements.AttunementThreshold;
 import com.verdantartifice.primalmagick.common.attunements.AttunementType;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.effects.EffectsPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
@@ -410,6 +411,14 @@ public interface IManaContainer {
                     // 5% at amp 0, 10% at amp 1, 15% at amp 2, etc
                     modifier -= (5 * (instance.getAmplifier() + 1));
                 }
+            }
+        }
+
+        if (stack.has(DataComponentsPM.MODULAR_WAND.get())) {
+            // Add discount for wand core alignment, if any
+            WandCore core = stack.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC).composition().core();
+            if (core.getAlignedSources().contains(source)) {
+                modifier += 5;
             }
         }
 

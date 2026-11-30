@@ -2,14 +2,17 @@ package com.verdantartifice.primalmagick.common.crafting;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.verdantartifice.primalmagick.common.items.wands.IHasWandComponents;
-import com.verdantartifice.primalmagick.common.items.wands.ModularWandItem;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.items.wands.StaffCoreItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandCapItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandCoreItem;
 import com.verdantartifice.primalmagick.common.items.wands.WandGemItem;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.common.wands.IStaff;
+import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
+import com.verdantartifice.primalmagick.common.wands.WandCap;
+import com.verdantartifice.primalmagick.common.wands.WandCore;
+import com.verdantartifice.primalmagick.common.wands.WandGem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -24,6 +27,8 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.TransmuteRecipe;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Optional;
 
 /**
  * Special definition for a wand glamour recipe.
@@ -71,14 +76,14 @@ public class WandGlamourRecipe extends CustomRecipe {
 
     @Override
     public boolean matches(@NotNull CraftingInput inv, @NotNull Level worldIn) {
-        ItemStack casterStack = getItem(inv, 0);
+        ItemStack wandStack = getItem(inv, 0);
         ItemStack coreStack = getItem(inv, 1);
         ItemStack capStack = getItem(inv, 2);
         ItemStack gemStack = getItem(inv, 3);
-        boolean isStaff = (casterStack.getItem() instanceof IStaff);
+        boolean isStaff = (wandStack.getItem() instanceof IStaff);
         
         // Make sure the crafting inventory has a modular wand/staff, as well as an optional core, cap, and/or gem
-        return this.caster.test(casterStack) && (casterStack.getItem() instanceof ModularWandItem) &&
+        return this.caster.test(wandStack) && wandStack.has(DataComponentsPM.MODULAR_WAND.get()) &&
                (coreStack.isEmpty() || (this.core.test(coreStack) && ((isStaff && (coreStack.getItem() instanceof StaffCoreItem)) || (!isStaff && (coreStack.getItem() instanceof WandCoreItem))))) &&
                (capStack.isEmpty() || (this.cap.test(capStack) && capStack.getItem() instanceof WandCapItem)) &&
                (gemStack.isEmpty() || (this.gem.test(gemStack) && gemStack.getItem() instanceof WandGemItem));
@@ -93,27 +98,27 @@ public class WandGlamourRecipe extends CustomRecipe {
         ItemStack gemStack = getItem(inv, 3);
 
         ItemStack retVal = TransmuteRecipe.createWithOriginalComponents(this.result, wandStack);
-        if (retVal.getItem() instanceof IHasWandComponents wandItem) {
+        if (retVal.has(DataComponentsPM.MODULAR_WAND.get())) {
+            ModularWandDataComponent wandDataComponent = retVal.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC);
+            Optional<WandCore> newCore = Optional.empty();
+            Optional<WandCap> newCap = Optional.empty();
+            Optional<WandGem> newGem = Optional.empty();
+
             if (this.core.test(coreStack) && coreStack.getItem() instanceof WandCoreItem wandCoreItem) {
-                wandItem.setWandCoreAppearance(retVal, wandCoreItem.getWandCore());
+                newCore = Optional.of(wandCoreItem.getWandCore());
             } else if (this.core.test(coreStack) && coreStack.getItem() instanceof StaffCoreItem staffCoreItem) {
-                wandItem.setWandCoreAppearance(retVal, staffCoreItem.getWandCore());
-            } else {
-                wandItem.setWandCoreAppearance(retVal, null);
+                newCore = Optional.of(staffCoreItem.getWandCore());
             }
 
             if (this.cap.test(capStack) && capStack.getItem() instanceof WandCapItem capItem) {
-                wandItem.setWandCapAppearance(retVal, capItem.getWandCap());
-            } else {
-                wandItem.setWandCapAppearance(retVal, null);
+                newCap = Optional.of(capItem.getWandCap());
             }
 
             if (this.gem.test(gemStack) && gemStack.getItem() instanceof WandGemItem gemItem) {
-                wandItem.setWandGemAppearance(retVal, gemItem.getWandGem());
-            } else {
-                wandItem.setWandGemAppearance(retVal, null);
+                newGem = Optional.of(gemItem.getWandGem());
             }
 
+            wandDataComponent.with(new ModularWandDataComponent.Glamour(newCore, newCap, newGem)).apply(retVal);
             return retVal;
         } else {
             return ItemStack.EMPTY;
