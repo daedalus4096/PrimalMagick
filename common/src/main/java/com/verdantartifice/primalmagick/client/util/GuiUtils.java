@@ -53,8 +53,13 @@ public class GuiUtils {
         if (stack != null && !stack.isEmpty()) {
             Minecraft mc = Minecraft.getInstance();
             
+            // Apply the requested scale around the center point of the item stack, so that only its size changes
             guiGraphics.pose().pushMatrix();
-            scaleOpt.ifPresent(scale -> guiGraphics.pose().scale((float)scale.x, (float)scale.y));
+            scaleOpt.ifPresent(scale -> {
+                guiGraphics.pose().translate(x + 8, y + 8);
+                guiGraphics.pose().scale((float)scale.x, (float)scale.y);
+                guiGraphics.pose().translate(-x - 8, -y - 8);
+            });
 
             // Render the item stack into the GUI and, if applicable, its stack size and/or damage bar
             guiGraphics.item(stack, x, y);
