@@ -58,14 +58,6 @@ public class DataComponentsPM {
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ModularWandDataComponent>> MODULAR_WAND = register("modular_wand", builder -> builder.persistent(ModularWandDataComponent.CODEC).networkSynchronized(ModularWandDataComponent.STREAM_CODEC));
 
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandCore>> WAND_CORE = register("wand_core", builder -> builder.persistent(WandCore.CODEC).networkSynchronized(WandCore.STREAM_CODEC));
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandCap>> WAND_CAP = register("wand_cap", builder -> builder.persistent(WandCap.CODEC).networkSynchronized(WandCap.STREAM_CODEC));
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandGem>> WAND_GEM = register("wand_gem", builder -> builder.persistent(WandGem.CODEC).networkSynchronized(WandGem.STREAM_CODEC));
-    
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandCore>> WAND_CORE_APPEARANCE = register("wand_core_appearance", builder -> builder.persistent(WandCore.CODEC).networkSynchronized(WandCore.STREAM_CODEC));
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandCap>> WAND_CAP_APPEARANCE = register("wand_cap_appearance", builder -> builder.persistent(WandCap.CODEC).networkSynchronized(WandCap.STREAM_CODEC));
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandGem>> WAND_GEM_APPEARANCE = register("wand_gem_appearance", builder -> builder.persistent(WandGem.CODEC).networkSynchronized(WandGem.STREAM_CODEC));
-    
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> WAND_USE_POSITION = register("wand_use_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_PRIMARY_POSITION = register("dowsing_primary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_SECONDARY_POSITION = register("dowsing_secondary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
