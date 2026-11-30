@@ -7,6 +7,7 @@ import com.verdantartifice.primalmagick.common.wands.Appearance;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -36,6 +37,8 @@ public class ModularWandSpecialRenderer implements SpecialModelRenderer<Appearan
             SubModelRenderHelper.submitItemModel(appearance.core(), ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
             SubModelRenderHelper.submitItemModel(appearance.cap(), ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
             SubModelRenderHelper.submitItemModel(appearance.gem(), ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
+        } else {
+            SubModelRenderHelper.submitItemModel(MissingTextureAtlasSprite.getLocation(), ItemStack.EMPTY, poseStack, submitNodeCollector, lightCoords, overlayCoords, hasFoil, outlineColor);
         }
     }
 
