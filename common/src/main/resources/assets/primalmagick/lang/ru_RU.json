@@ -1287,6 +1287,7 @@
   "item.primalmagick.manafruit": "Манафрукт",
   "item.primalmagick.modular_staff": "%1$s %2$s %3$s посох",
   "item.primalmagick.modular_wand": "%1$s %2$s %3$s жезл",
+  "item.primalmagick.modular_wand.invalid": "Invalid Wand",
   "item.primalmagick.moonwood_staff_core_item": "Сердцевина посоха из лунного дерева",
   "item.primalmagick.moonwood_wand_core_item": "Сердцевина жезла из лунного дерева",
   "item.primalmagick.mundane_wand": "Обычный жезл",
