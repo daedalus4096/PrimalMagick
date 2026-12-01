@@ -33,6 +33,7 @@ public class TreefolkRenderer extends HumanoidMobRenderer<TreefolkEntity, Treefo
     public void extractRenderState(@NotNull TreefolkEntity entity, @NotNull TreefolkRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.isAngry = entity.isAngry();
+        state.armPose = entity.getArmPose();
     }
 
     @Override
