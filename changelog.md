@@ -3,6 +3,7 @@ v7.0.0
 * Updated to Minecraft 26.1.2
 * Dropped Forge support due to dependency constraints
 * Earthshatter Hammers no longer have limited durability
+* Drained pixies may now be placed directly into Pixie Houses
 
 v6.0.7
 ------

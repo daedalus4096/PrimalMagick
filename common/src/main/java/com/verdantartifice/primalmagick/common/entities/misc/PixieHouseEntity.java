@@ -4,6 +4,7 @@ import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
 import com.verdantartifice.primalmagick.common.entities.pixies.guardians.AbstractGuardianPixieEntity;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.items.misc.DrainedPixieItem;
 import com.verdantartifice.primalmagick.common.items.misc.IPixieItem;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.tags.DamageTypeTagsPM;
@@ -204,7 +205,7 @@ public class PixieHouseEntity extends Mob implements NeutralMob {
     @NotNull
     public InteractionResult interact(@NotNull Player pPlayer, @NotNull InteractionHand pHand, @NotNull Vec3 pVec) {
         ItemStack heldStack = pPlayer.getItemInHand(pHand);
-        if (heldStack.getItem() instanceof IPixieItem) {
+        if (heldStack.getItem() instanceof IPixieItem || heldStack.getItem() instanceof DrainedPixieItem) {
             ItemStack stack = heldStack.copyWithCount(1);
             this.setHousedPixie(stack);
             heldStack.shrink(1);
