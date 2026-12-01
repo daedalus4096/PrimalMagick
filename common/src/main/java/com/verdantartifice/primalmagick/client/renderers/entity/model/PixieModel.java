@@ -9,6 +9,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -51,23 +52,19 @@ public class PixieModel extends EntityModel<PixieRenderState> {
     }
 
     @Override
-    public void setupAnim(@Nullable PixieRenderState renderState) {
+    public void setupAnim(@NotNull PixieRenderState renderState) {
         super.setupAnim(renderState);
-        this.head.xRot = renderState == null ? 0F : renderState.xRot * ((float)Math.PI / 180F);
-        this.head.yRot = renderState == null ? 0F : renderState.yRot * ((float)Math.PI / 180F);
+        this.head.xRot = renderState.xRot * ((float)Math.PI / 180F);
+        this.head.yRot = renderState.yRot * ((float)Math.PI / 180F);
         this.head.zRot = 0.0F;
-        if (renderState == null) {
-            this.head.setPos(0.0F, 1.0F, 0.0F);
-        } else {
-            this.head.setPos(0.0F, 0.0F, 0.0F);
-        }
-        if (renderState == null || renderState.walkAnimationSpeed > 0.0F) {
+        this.head.setPos(0.0F, 0.0F, 0.0F);
+        if (renderState.walkAnimationSpeed > 0.0F) {
             this.body.xRot = ((float)Math.PI / 8F);
         }
         this.body.yRot = 0.0F;
         this.rightWing.setPos(0.0F, 0.0F, 0.0F);
         this.leftWing.setPos(0.0F, 0.0F, 0.0F);
-        this.rightWing.yRot = renderState == null ? 0F : Mth.cos(renderState.ageInTicks * 1.3F) * (float)Math.PI * 0.25F;
+        this.rightWing.yRot = Mth.cos(renderState.ageInTicks * 1.3F) * (float)Math.PI * 0.25F;
         this.leftWing.yRot = -this.rightWing.yRot;
     }
 }
