@@ -7,7 +7,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.util.Util;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.IndexModifier;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
@@ -29,14 +28,15 @@ import java.util.function.Function;
  * 
  * @author Daedalus4096
  */
-public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implements IItemHandlerPMNeoforge {
+public class ItemStackHandlerPMNeoforge implements IItemHandlerPMNeoforge {
+    private final InnerHandler inner;
     protected final AbstractTilePM tile;
     protected final Optional<Function<Integer, Integer>> limitFuncOverride;
     protected final Optional<BiPredicate<Integer, ItemStack>> validityFuncOverride;
     protected final Optional<BiConsumer<Integer, ItemStack>> contentsChangedFuncOverride;
 
     public ItemStackHandlerPMNeoforge(int size, AbstractTilePM tile) {
-        super(size);
+        this.inner = new InnerHandler(size);
         this.tile = tile;
         this.limitFuncOverride = Optional.empty();
         this.validityFuncOverride = Optional.empty();
@@ -44,8 +44,8 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
     }
 
     public ItemStackHandlerPMNeoforge(NonNullList<ItemStack> stacks, AbstractTilePM tile) {
-        super(stacks);
-        this.stacks = stacks;
+        this.inner = new InnerHandler(stacks);
+        this.inner.setStacks(stacks);
         this.tile = tile;
         this.limitFuncOverride = Optional.empty();
         this.validityFuncOverride = Optional.empty();
@@ -53,11 +53,12 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
     }
 
     public ItemStackHandlerPMNeoforge(ResourceHandler<ItemResource> original, @Nullable AbstractTilePM tile) {
-        super(Util.make(NonNullList.createWithCapacity(original.size()), newList -> {
+        var origStacks = Util.make(NonNullList.<ItemStack>createWithCapacity(original.size()), newList -> {
             for (int i = 0; i < original.size(); i++) {
                 newList.add(ItemUtil.getStack(original, i));
             }
-        }));
+        });
+        this.inner = new InnerHandler(origStacks);
         this.tile = tile;
         this.limitFuncOverride = Optional.empty();
         this.validityFuncOverride = Optional.empty();
@@ -66,8 +67,8 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
 
     protected ItemStackHandlerPMNeoforge(NonNullList<ItemStack> stacks, AbstractTilePM tile, Optional<Function<Integer, Integer>> limit,
                                          Optional<BiPredicate<Integer, ItemStack>> validity, Optional<BiConsumer<Integer, ItemStack>> contentsChanged) {
-        super(stacks);
-        this.stacks = stacks;
+        this.inner = new InnerHandler(stacks);
+        this.inner.setStacks(stacks);
         this.tile = tile;
         this.limitFuncOverride = limit;
         this.validityFuncOverride = validity;
@@ -179,12 +180,12 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
 
     @Override
     public int getSlotLimit(int slot) {
-        return this.limitFuncOverride.map(f -> f.apply(slot)).orElseGet(() -> super.getCapacity(slot, this.getResource(slot)));
+        return this.limitFuncOverride.map(f -> f.apply(slot)).orElseGet(() -> inner.getCapacityAsInt(slot, this.getResource(slot)));
     }
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return this.validityFuncOverride.map(f -> f.test(slot, stack)).orElseGet(() -> super.isValid(slot, ItemResource.of(stack)));
+        return this.validityFuncOverride.map(f -> f.test(slot, stack)).orElseGet(() -> inner.isValid(slot, ItemResource.of(stack)));
     }
 
     @Override
@@ -192,14 +193,53 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
         return new RecipeContainerWrapper(this);
     }
 
-    @Override
     protected void onContentsChanged(int slot, @NotNull ItemStack previousContents) {
-        super.onContentsChanged(slot, previousContents);
         if (this.tile != null) {
             this.tile.syncTile(true);
             this.tile.setChanged();
         }
         this.contentsChangedFuncOverride.ifPresent(c -> c.accept(slot, previousContents));
+    }
+
+    @Override
+    public void set(int index, @NotNull ItemResource resource, int amount) {
+        this.inner.set(index, resource, amount);
+    }
+
+    @Override
+    public int size() {
+        return this.inner.size();
+    }
+
+    @Override
+    @NotNull
+    public ItemResource getResource(int index) {
+        return this.inner.getResource(index);
+    }
+
+    @Override
+    public long getAmountAsLong(int index) {
+        return this.inner.getAmountAsLong(index);
+    }
+
+    @Override
+    public long getCapacityAsLong(int index, @NotNull ItemResource resource) {
+        return this.limitFuncOverride.map(f -> f.apply(index)).orElseGet(() -> inner.getCapacityAsInt(index, this.getResource(index)));
+    }
+
+    @Override
+    public boolean isValid(int index, @NotNull ItemResource resource) {
+        return this.validityFuncOverride.map(f -> f.test(index, resource.toStack())).orElseGet(() -> inner.isValid(index, resource));
+    }
+
+    @Override
+    public int insert(int index, @NotNull ItemResource resource, int amount, @NotNull TransactionContext transaction) {
+        return this.inner.insert(index, resource, amount, transaction);
+    }
+
+    @Override
+    public int extract(int index, @NotNull ItemResource resource, int amount, @NotNull TransactionContext transaction) {
+        return this.inner.extract(index, resource, amount, transaction);
     }
 
     public static Builder builder(NonNullList<ItemStack> stacks, AbstractTilePM tile) {
@@ -240,6 +280,26 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
         public IItemHandlerPM build() {
             return new ItemStackHandlerPMNeoforge(this.stacks, this.tile, this.limitFuncOverride,
                     this.validityFuncOverride, this.contentsChangedFuncOverride);
+        }
+    }
+
+    private class InnerHandler extends ItemStacksResourceHandler {
+        public InnerHandler(int size) {
+            super(size);
+        }
+
+        public InnerHandler(NonNullList<ItemStack> stacks) {
+            super(stacks);
+        }
+
+        protected void setStacks(@NotNull NonNullList<ItemStack> stacks) {
+            this.stacks = stacks;
+        }
+
+        @Override
+        protected void onContentsChanged(int index, @NotNull ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            ItemStackHandlerPMNeoforge.this.onContentsChanged(index, previousContents);
         }
     }
 }
