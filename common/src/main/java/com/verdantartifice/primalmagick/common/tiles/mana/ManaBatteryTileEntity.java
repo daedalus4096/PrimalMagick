@@ -289,10 +289,11 @@ public abstract class ManaBatteryTileEntity extends AbstractTileSidedInventoryPM
         if (this.canOutputToWand(outputStack, source)) {
             if (outputStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
                 outputStack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, stackManaStorage -> {
+                    ManaStorage newManaStorage = stackManaStorage.copy();
                     int centimanaToTransfer = Math.min(this.getBatteryTransferCap(), this.manaStorage.getManaStored(source));
-                    int transferredCentimana = stackManaStorage.receiveMana(source, centimanaToTransfer, false);
+                    int transferredCentimana = newManaStorage.receiveMana(source, centimanaToTransfer, false);
                     this.manaStorage.extractMana(source, transferredCentimana, false);
-                    return stackManaStorage;
+                    return newManaStorage;
                 });
                 outputStack.set(DataComponentsPM.LAST_UPDATED.get(), System.currentTimeMillis());   // FIXME Is there a better way of marking this stack as dirty?
             }
