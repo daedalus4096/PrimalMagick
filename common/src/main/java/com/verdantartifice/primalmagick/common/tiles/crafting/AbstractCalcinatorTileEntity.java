@@ -277,7 +277,9 @@ public abstract class AbstractCalcinatorTileEntity extends AbstractTileSidedInve
         ItemStack inputStack = this.getItem(INPUT_INV_INDEX, 0);
         if (!inputStack.isEmpty() && this.canCalcinate(inputStack)) {
             // Merge the items already in the output inventory with the new output items from the melting
-            this.getCalcinationOutput(inputStack, false).forEach(output -> this.addItem(OUTPUT_INV_INDEX, output));
+            this.itemHandlers.get(OUTPUT_INV_INDEX).transact(false,
+                    this.getCalcinationOutput(inputStack, false).stream().map(output ->
+                            new IItemHandlerPM.HandlerOperation(IItemHandlerPM.OperationType.INSERT, output)).toList());
 
             // Shrink the input stack
             this.removeItem(INPUT_INV_INDEX, 0, 1);

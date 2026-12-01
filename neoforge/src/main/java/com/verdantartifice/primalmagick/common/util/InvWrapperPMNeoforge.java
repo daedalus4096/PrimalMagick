@@ -77,7 +77,7 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
     public boolean transactSlots(boolean simulate, List<SlotOperation> slotOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(simulate, op, tx)));
+            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }
@@ -85,16 +85,14 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
         return success;
     }
 
-    protected ItemStack performSlotTransactionOperation(boolean simulate, SlotOperation slotOperation, TransactionContext parent) {
+    protected ItemStack performSlotTransactionOperation(SlotOperation slotOperation, TransactionContext parent) {
         try (Transaction childTx = Transaction.open(parent)) {
             ItemResource opResource = ItemResource.of(slotOperation.stack());
             ItemStack retVal = switch (slotOperation.type()) {
                 case EXTRACT -> this.inner.getResource(slotOperation.slot()).toStack(this.inner.extract(slotOperation.slot(), opResource, slotOperation.stack().count(), childTx));
                 case INSERT -> opResource.toStack(this.inner.insert(slotOperation.slot(), opResource, slotOperation.stack().count(), childTx));
             };
-            if (!simulate) {
-                childTx.commit();
-            }
+            childTx.commit();   // Always commit to the parent transaction; rely on it for overall approval
             return retVal;
         }
     }
@@ -103,7 +101,7 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
     public boolean transact(boolean simulate, List<HandlerOperation> handlerOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(simulate, op, tx)));
+            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }
@@ -111,16 +109,14 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
         return success;
     }
 
-    protected ItemStack performHandlerTransactionOperations(boolean simulate, HandlerOperation handlerOperation, TransactionContext parent) {
+    protected ItemStack performHandlerTransactionOperations(HandlerOperation handlerOperation, TransactionContext parent) {
         try (Transaction childTx = Transaction.open(parent)) {
             ItemResource opResource = ItemResource.of(handlerOperation.stack());
             ItemStack retVal = switch (handlerOperation.type()) {
                 case EXTRACT -> opResource.toStack(this.inner.extract(opResource, handlerOperation.stack().count(), childTx));
                 case INSERT -> opResource.toStack(this.inner.insert(opResource, handlerOperation.stack().count(), childTx));
             };
-            if (!simulate) {
-                childTx.commit();
-            }
+            childTx.commit();   // Always commit to the parent transaction; rely on it for overall approval
             return retVal;
         }
     }
