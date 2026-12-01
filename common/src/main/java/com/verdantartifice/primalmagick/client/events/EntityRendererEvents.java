@@ -24,6 +24,7 @@ import com.verdantartifice.primalmagick.client.renderers.entity.SpellMineRendere
 import com.verdantartifice.primalmagick.client.renderers.entity.SpellProjectileRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.TreefolkRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.FlyingCarpetModel;
+import com.verdantartifice.primalmagick.client.renderers.entity.model.InnerDemonModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.PixieHouseModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.PixieModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.SpellMineModel;
@@ -126,6 +127,8 @@ public class EntityRendererEvents {
         consumer.accept(ModelLayersPM.SPELL_MINE, SpellMineModel::createBodyLayer);
         consumer.accept(ModelLayersPM.SPELL_PROJECTILE, SpellProjectileModel::createBodyLayer);
         consumer.accept(ModelLayersPM.TREEFOLK, () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        consumer.accept(ModelLayersPM.INNER_DEMON_WIDE, () -> LayerDefinition.create(InnerDemonModel.createMesh(CubeDeformation.NONE, false), 64, 64));
+        consumer.accept(ModelLayersPM.INNER_DEMON_SLIM, () -> LayerDefinition.create(InnerDemonModel.createMesh(CubeDeformation.NONE, true), 64, 64));
         consumer.accept(ModelLayersPM.SPELLCRAFTING_ALTAR_RING, SpellcraftingAltarRingModel::createBodyLayer);
         consumer.accept(ModelLayersPM.MANA_CUBE, ManaCubeModel::createBodyLayer);
         consumer.accept(ModelLayersPM.MANA_RELAY_FRAME, ManaRelayFrameModel::createBodyLayer);

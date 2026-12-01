@@ -2,7 +2,6 @@ package com.verdantartifice.primalmagick.client.renderers.models;
 
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.resources.Identifier;
 
 /**
  * Definition of registered model layer locations.
@@ -16,6 +15,8 @@ public class ModelLayersPM {
     public static final ModelLayerLocation SPELL_MINE = new ModelLayerLocation(ResourceUtils.loc("spell_mine"), "main");
     public static final ModelLayerLocation SPELL_PROJECTILE = new ModelLayerLocation(ResourceUtils.loc("spell_projectile"), "main");
     public static final ModelLayerLocation TREEFOLK = new ModelLayerLocation(ResourceUtils.loc("treefolk"), "main");
+    public static final ModelLayerLocation INNER_DEMON_WIDE = new ModelLayerLocation(ResourceUtils.loc("inner_demon_wide"), "main");
+    public static final ModelLayerLocation INNER_DEMON_SLIM = new ModelLayerLocation(ResourceUtils.loc("inner_demon_slim"), "main");
     public static final ModelLayerLocation SPELLCRAFTING_ALTAR_RING = new ModelLayerLocation(ResourceUtils.loc("spellcrafting_altar_ring"), "main");
     public static final ModelLayerLocation MANA_CUBE = new ModelLayerLocation(ResourceUtils.loc("mana_cube"), "main");
     public static final ModelLayerLocation MANA_RELAY_FRAME = new ModelLayerLocation(ResourceUtils.loc("mana_relay_frame"), "main");
