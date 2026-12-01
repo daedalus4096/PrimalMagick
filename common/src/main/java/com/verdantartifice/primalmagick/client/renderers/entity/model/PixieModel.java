@@ -57,7 +57,7 @@ public class PixieModel extends EntityModel<PixieRenderState> {
         this.head.xRot = renderState.xRot * ((float)Math.PI / 180F);
         this.head.yRot = renderState.yRot * ((float)Math.PI / 180F);
         this.head.zRot = 0.0F;
-        this.head.setPos(0.0F, 0.0F, 0.0F);
+        this.head.setPos(0.0F, 1.0F, 0.0F);
         if (renderState.walkAnimationSpeed > 0.0F) {
             this.body.xRot = ((float)Math.PI / 8F);
         }

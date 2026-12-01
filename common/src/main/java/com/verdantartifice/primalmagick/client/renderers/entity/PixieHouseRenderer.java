@@ -26,6 +26,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class PixieHouseRenderer extends LivingEntityRenderer<PixieHouseEntity, PixieHouseRenderState, PixieHouseModel> {
     public static final Identifier DEFAULT_SKIN_LOCATION = ResourceUtils.loc("textures/entity/pixie_house.png");
+    private static final float FLAT_WING_AGE = (float)(Math.PI / 2.6F);
 
     public PixieHouseRenderer(EntityRendererProvider.Context pContext) {
         super(pContext, new PixieHouseModel(pContext.bakeLayer(ModelLayersPM.PIXIE_HOUSE)), 0.0F);
@@ -71,6 +72,7 @@ public class PixieHouseRenderer extends LivingEntityRenderer<PixieHouseEntity, P
                 occupantState.drained = true;
                 occupantState.rank = drainedItem.getPixieRank();
                 occupantState.dustColor = drainedItem.getPixieSource().getColor();
+                occupantState.ageInTicks = FLAT_WING_AGE;   // Keep wings flat if drained
             } else if (pixieStackItem instanceof IPixieItem pixieItem) {
                 occupantState.drained = false;
                 occupantState.rank = pixieItem.getPixieRank();
