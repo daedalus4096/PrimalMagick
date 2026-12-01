@@ -1,14 +1,13 @@
 package com.verdantartifice.primalmagick.client.gui.screens;
 
+import com.verdantartifice.primalmagick.client.books.BookTextCollector;
 import com.verdantartifice.primalmagick.client.books.ClientBookHelper;
 import com.verdantartifice.primalmagick.client.gui.widgets.StaticBookPageButton;
 import com.verdantartifice.primalmagick.common.books.BookType;
 import com.verdantartifice.primalmagick.common.books.BookView;
 import com.verdantartifice.primalmagick.common.books.LinguisticsManager;
 import net.minecraft.client.GameNarrator;
-import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
@@ -16,7 +15,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
@@ -53,6 +51,7 @@ public class StaticBookViewScreen extends Screen {
     protected final BookView requestedBookView;
     protected final BookType bookType;
     protected final Map<Vector2i, FormattedCharSequence> renderedLines = new HashMap<>();
+    protected final BookTextCollector textCollector;
     protected BookView actualBookView;
     protected boolean isAutoTranslating = false;
     protected int complexity;
@@ -72,6 +71,7 @@ public class StaticBookViewScreen extends Screen {
         this.playTurnSound = playTurnSound;
         this.requestedBookView = view;
         this.bookType = bookType;
+        this.textCollector = new BookTextCollector(this.getFont(), GuiGraphicsExtractor.HoveredTextEffects.TOOLTIP_ONLY);
     }
     
     /**
@@ -183,25 +183,14 @@ public class StaticBookViewScreen extends Screen {
         // Draw the text lines for the current page
         BookView currentView = this.isAutoTranslating ? this.actualBookView.withComprehension(Mth.clamp(this.ticksOpen - AUTO_TRANSLATE_DELAY_TICKS, 0, this.complexity)) : this.actualBookView;
         List<FormattedCharSequence> page = ClientBookHelper.getTextPage(currentView, this.cachedPage, this.font);
+        this.textCollector.setGraphicsExtractor(guiGraphics);
+        this.textCollector.defaultParameters(guiGraphics.createDefaultTextParameters(1F));
         for (int index = 0; index < page.size(); index++) {
             int finalX = xPos + PAGE_TEXT_X_OFFSET;
             int finalY = yPos + PAGE_TEXT_Y_OFFSET + (index * LINE_HEIGHT);
-            this.renderedLines.put(new Vector2i(finalX, finalY), page.get(index));
-            guiGraphics.text(this.font, page.get(index), finalX, finalY, ARGB.black(1F), false);
+            this.textCollector.setMousePosition(mouseX, mouseY);
+            this.textCollector.accept(finalX, finalY, page.get(index));
         }
-        
-        // Draw any hover effects dictated by text style
-        this.getRenderedLineEntryAt(mouseX, mouseY).ifPresent(entry -> {
-            int startX = entry.getKey().x;
-            int startY = entry.getKey().y;
-            FormattedCharSequence line = entry.getValue();
-            var collector = new ActiveTextCollector.ClickableStyleFinder(font, mouseX - startX, mouseY - startY);
-            collector.accept(TextAlignment.LEFT, 0, 0, line);
-            Style style = collector.result();
-            if (style != null && style.getHoverEvent() != null) {
-                guiGraphics.componentHoverEffect(this.font, style, mouseX, mouseY);
-            }
-        });
     }
     
     @Override
