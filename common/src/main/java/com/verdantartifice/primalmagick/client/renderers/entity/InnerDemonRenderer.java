@@ -8,6 +8,7 @@ import com.verdantartifice.primalmagick.client.renderers.models.ModelLayersPM;
 import com.verdantartifice.primalmagick.common.entities.misc.InnerDemonEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EnderDragonRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -43,6 +44,11 @@ public class InnerDemonRenderer extends HumanoidMobRenderer<InnerDemonEntity, In
         super.extractRenderState(entity, state, partialTicks);
         var player = Minecraft.getInstance().player;
         state.skin = player == null ? DefaultPlayerSkin.getDefaultSkin() : player.getSkin();
+        state.beamOffsets = entity.getCrystalsInRange().stream()
+                .map(crystal -> crystal.getPosition(partialTicks)
+                        .add(0.0, SinCrystalRenderer.getDeltaY(crystal.tickCount + partialTicks), 0.0)
+                        .subtract(entity.getPosition(partialTicks)))
+                .toList();
 
         // Dirty hacks here. The inner demon needs to support two different mob models: one for wide skins and one
         // for slim. Unfortunately, we can't identify which one is needed from the player data at the time the renderer
@@ -71,6 +77,15 @@ public class InnerDemonRenderer extends HumanoidMobRenderer<InnerDemonEntity, In
     public void submit(@NotNull InnerDemonRenderState state, @NotNull PoseStack poseStack,
                        @NotNull SubmitNodeCollector submitNodeCollector, @NotNull CameraRenderState camera) {
         super.submit(state, poseStack, submitNodeCollector, camera);
-        // FIXME Render beams for each in-range sin crystal? Or is that already being handled by SinCrystalRenderer?
+
+        // Render beams for each in-range sin crystal
+        state.beamOffsets.forEach(beamOffset -> EnderDragonRenderer.submitCrystalBeams(
+                (float)beamOffset.x(),
+                (float)beamOffset.y(),
+                (float)beamOffset.z(),
+                state.ageInTicks,
+                poseStack,
+                submitNodeCollector,
+                state.lightCoords));
     }
 }

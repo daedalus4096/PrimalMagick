@@ -65,6 +65,15 @@ public class SinCrystalEntity extends Entity {
         // Create or extend damage cloud
         Level level = this.level();
         if (!level.isClientSide()) {
+            // Find the closest Inner Demon within healing range for beam rendering purposes
+            List<InnerDemonEntity> demons = EntityUtils.getEntitiesInRangeSorted(level, this.position(), null, InnerDemonEntity.class, InnerDemonEntity.HEAL_RANGE);
+            if (demons.isEmpty()) {
+                this.setBeamTarget(null);
+            } else {
+                this.setBeamTarget(demons.getFirst().blockPosition());
+            }
+
+            // Create or extend the duration of the crystal's miasma
             this.getDamageCloud().ifPresentOrElse(entity -> {
                 if (entity instanceof AreaEffectCloud cloud) {
                     cloud.setDuration(1 + cloud.getDuration());     // Extend the cloud's duration by a tick so that it lives as long as the crystal
