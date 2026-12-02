@@ -42,7 +42,7 @@ public class Fertilize<E extends TreefolkEntity> extends Behavior<E> {
                 } catch (Exception e) {
                     LOGGER.warn("Unexpected failure during treefolk plant fertilization", e);
                 }
-                pLevel.levelEvent(1505, targetPos, 0);
+                pLevel.levelEvent(1505, targetPos, 15);   // Particle count; matches vanilla bone meal
             }
             brain.setMemoryWithExpiry(MemoryModuleTypesPM.FERTILIZED_RECENTLY.get(), true, this.cooldownRange.sample(pLevel.getRandom()));
             brain.eraseMemory(MemoryModuleTypesPM.FERTILIZE_LOCATION.get());
