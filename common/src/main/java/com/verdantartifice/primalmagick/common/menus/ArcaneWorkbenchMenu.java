@@ -323,7 +323,7 @@ public class ArcaneWorkbenchMenu extends AbstractCraftingMenu implements IRecipe
         } finally {
             this.finishPlacingArcaneRecipe(level, recipe);
         }
-        
+
         return retVal;
     }
 }
