@@ -2,7 +2,7 @@
   "sources": [
     {
       "type": "minecraft:single",
-      "resource": "primalmagick:entity/shield/sacred_shield"
+      "resource": "primalmagick:entity/sacred_shield"
     },
     {
       "type": "minecraft:single",

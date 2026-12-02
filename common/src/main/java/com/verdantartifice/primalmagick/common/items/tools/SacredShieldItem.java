@@ -24,7 +24,7 @@ import java.util.function.Consumer;
  * @author Daedalus4096
  */
 public class SacredShieldItem extends AbstractTieredShieldItem implements IEnchantedByDefault {
-    public static final Identifier TEXTURE = ResourceUtils.loc("entity/shield/sacred_shield");
+    public static final Identifier TEXTURE = ResourceUtils.loc("entity/sacred_shield");
     
     public SacredShieldItem(Item.Properties properties) {
         super(ToolMaterialsPM.HALLOWSTEEL, properties);
