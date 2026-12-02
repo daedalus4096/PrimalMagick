@@ -23,6 +23,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Collections;
 import java.util.Optional;
 
 /**
@@ -81,8 +82,14 @@ public class ArcaneCraftingResultSlot extends Slot {
                 StatsManager.incrementCraftCount(this.player, recipeHolder.getRecipeUsed(), this.amountCrafted);
             }
         }
-        if (this.container instanceof RecipeCraftingHolder recipeHolder) {
-            recipeHolder.awardUsedRecipes(this.player, this.craftingInventory.getItems());
+        if (this.container instanceof RecipeCraftingHolder recipeHolder && recipeHolder.getRecipeUsed() != null) {
+            // Award the used recipe the way RecipeCraftingHolder#awardUsedRecipes does, but without clearing it from the
+            // container afterward, as onTake still needs it to consume the recipe's mana cost
+            RecipeHolder<?> recipeUsed = recipeHolder.getRecipeUsed();
+            this.player.triggerRecipeCrafted(recipeUsed, this.craftingInventory.getItems());
+            if (!recipeUsed.value().isSpecial()) {
+                this.player.awardRecipes(Collections.singleton(recipeUsed));
+            }
         }
         
         // Reset crafted amount
