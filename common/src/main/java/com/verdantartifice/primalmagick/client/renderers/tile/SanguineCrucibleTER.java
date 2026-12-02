@@ -55,6 +55,7 @@ public class SanguineCrucibleTER implements BlockEntityRenderer<SanguineCrucible
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
         state.fluidHeight = blockEntity.getFluidHeight();
         Level level = blockEntity.getLevel();
+        state.level = level;
         if (level != null) {
             BlockPos pos = state.blockPos;
             RandomSource rand = level.getRandom();
