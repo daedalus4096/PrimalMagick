@@ -3,24 +3,22 @@ package com.verdantartifice.primalmagick.client.renderers.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
-import com.verdantartifice.primalmagick.client.renderers.itemstack.SubModelRenderHelper;
 import com.verdantartifice.primalmagick.client.renderers.models.ModelLayersPM;
 import com.verdantartifice.primalmagick.client.renderers.tile.model.ManaCubeModel;
 import com.verdantartifice.primalmagick.common.tiles.rituals.RitualAltarTileEntity;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
-import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -36,9 +34,11 @@ public class RitualAltarTER implements BlockEntityRenderer<RitualAltarTileEntity
 
     protected final ManaCubeModel manaCubeModel;
     private final BlockEntityRendererProvider.Context context;
+    private final ItemModelResolver itemModelResolver;
 
     public RitualAltarTER(BlockEntityRendererProvider.Context context) {
         this.context = context;
+        this.itemModelResolver = context.itemModelResolver();
         this.manaCubeModel = new ManaCubeModel(context.bakeLayer(ModelLayersPM.MANA_CUBE));
     }
 
@@ -52,7 +52,7 @@ public class RitualAltarTER implements BlockEntityRenderer<RitualAltarTileEntity
     public void extractRenderState(@NotNull RitualAltarTileEntity blockEntity, @NotNull RitualAltarTER.RenderState state,
                                    float partialTicks, @NotNull Vec3 cameraPosition, @Nullable ModelFeatureRenderer.CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
-        state.stack = blockEntity.getSyncedStack().copy();
+        state.item.update(this.itemModelResolver, blockEntity.getSyncedStack(), blockEntity.getLevel());
         state.stackRotation = blockEntity.getLevel() == null ? 0 : (blockEntity.getLevel().getLevelData().getGameTime() % 360) + partialTicks;
         state.orbActive = blockEntity.isActive();
         state.orbColor = blockEntity.getOrbColor();
@@ -66,21 +66,12 @@ public class RitualAltarTER implements BlockEntityRenderer<RitualAltarTileEntity
     public void submit(@NotNull RitualAltarTER.RenderState renderState, @NotNull PoseStack poseStack,
                        @NotNull SubmitNodeCollector submitNodeCollector, @NotNull CameraRenderState cameraRenderState) {
         // Render the held item stack above the altar, if present
-        if (!renderState.stack.isEmpty()) {
+        if (!renderState.item.isEmpty()) {
             poseStack.pushPose();
             poseStack.translate(0.5D, 1.5D, 0.5D);
             poseStack.mulPose(Axis.YP.rotationDegrees(renderState.stackRotation));   // Spin the stack around its Y-axis
             poseStack.scale(0.75F, 0.75F, 0.75F);
-            SubModelRenderHelper.submitItemModel(
-                    Services.ITEMS_REGISTRY.getKey(renderState.stack.getItem()),
-                    renderState.stack,
-                    poseStack,
-                    submitNodeCollector,
-                    renderState.lightCoords,
-                    OverlayTexture.NO_OVERLAY,
-                    renderState.stack.hasFoil(),
-                    0
-            );
+            renderState.item.submit(poseStack, submitNodeCollector, renderState.lightCoords);
             poseStack.popPose();
         }
 
@@ -111,8 +102,7 @@ public class RitualAltarTER implements BlockEntityRenderer<RitualAltarTileEntity
     }
 
     public static class RenderState extends BlockEntityRenderState {
-        @NotNull
-        public ItemStack stack = ItemStack.EMPTY;
+        public final DisplayedItemRenderState item = new DisplayedItemRenderState();
         public float stackRotation;
         public boolean orbActive;
         public int orbColor;
