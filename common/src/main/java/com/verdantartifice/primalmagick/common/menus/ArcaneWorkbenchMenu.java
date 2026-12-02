@@ -59,17 +59,17 @@ public class ArcaneWorkbenchMenu extends AbstractCraftingMenu implements IRecipe
         this.player = inv.player;
         
         // Slot 0: Workbench output
-        this.addResultSlot(this.player, 138, 52);
+        this.addResultSlot(this.player, 138, 60);
 
         // Slots 1-9: Crafting inputs
-        this.addCraftingGridSlots(44, 34);
+        this.addCraftingGridSlots(44, 42);
 
         // Slot 10: Crafting wand
-        this.wandSlot = this.addSlot(Services.MENU.makeWandSlot(Services.ITEM_HANDLERS.wrap(this.wandInv, null), 0, 19, 52, false));
+        this.wandSlot = this.addSlot(Services.MENU.makeWandSlot(Services.ITEM_HANDLERS.wrap(this.wandInv, null), 0, 19, 60, false));
         
         // Slots 11-37: Player backpack
         // Slots 38-46: Player hotbar
-        this.addStandardInventorySlots(inv, 8, 101);
+        this.addStandardInventorySlots(inv, 8, 109);
     }
 
     @Override

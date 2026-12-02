@@ -33,7 +33,7 @@ import java.util.Optional;
 public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbenchMenu> {
     private static final Identifier TEXTURE = ResourceUtils.loc("textures/gui/arcane_workbench.png");
     // Taller than a standard container screen, whose height the recipe book screen base class fixes at construction
-    private static final int IMAGE_HEIGHT = 183;
+    private static final int IMAGE_HEIGHT = 191;
 
     protected List<ManaCostWidget> costWidgets = new ArrayList<>();
 
@@ -46,13 +46,12 @@ public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbe
     protected void init() {
         super.init();
         this.initCostWidgets();
-        this.titleLabelX = 29;
     }
 
     @Override
     @NotNull
     protected ScreenPosition getRecipeBookButtonPosition() {
-        return new ScreenPosition(this.leftPos + 105, this.topPos + 69);
+        return new ScreenPosition(this.leftPos + 105, this.topPos + 77);
     }
 
     @Override
@@ -108,7 +107,7 @@ public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbe
             Component text = Component.translatable("label.primalmagick.crafting.no_mana");
             int width = this.font.width(text.getString());
             int x = 1 + (this.imageWidth - width) / 2;
-            int y = 10 + (16 - this.font.lineHeight) / 2;
+            int y = 18 + (16 - this.font.lineHeight) / 2;
             graphics.text(this.font, text, x, y, ARGB.black(1F), false);
         }
     }
@@ -117,7 +116,7 @@ public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbe
         this.costWidgets.clear();
         int widgetSetWidth = Sources.getAllSorted().size() * 18;
         int x = this.leftPos + 1 + (this.imageWidth - widgetSetWidth) / 2;
-        int y = this.topPos + 10;
+        int y = this.topPos + 18;
         for (Source source : Sources.getAllSorted()) {
             this.costWidgets.add(this.addRenderableWidget(new ManaCostWidget(source, 0, x, y, this.menu::getWand, this.menu.owner())));
             x += 18;
