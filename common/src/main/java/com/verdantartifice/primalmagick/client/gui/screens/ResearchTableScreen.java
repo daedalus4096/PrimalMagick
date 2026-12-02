@@ -229,6 +229,9 @@ public class ResearchTableScreen extends AbstractContainerScreenPM<ResearchTable
                     }
                 });
             }
+        } else {
+            // Render theory progress widget even if nothing else is ready
+            this.addRenderableWidget(new KnowledgeTotalWidget(this.leftPos + 203, this.topPos + 116, KnowledgeType.THEORY));
         }
         
         // Render observation progress widget
