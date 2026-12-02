@@ -11,14 +11,17 @@ import com.verdantartifice.primalmagick.common.util.RecipeUtils;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.AbstractCraftingMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
@@ -176,6 +179,14 @@ public class ArcaneWorkbenchMenu extends AbstractCraftingMenu implements IRecipe
 
     @Override
     public void finishPlacingRecipe(@NotNull ServerLevel level, @NotNull RecipeHolder<CraftingRecipe> recipe) {
+        this.finishPlacingRecipeInner(level, recipe);
+    }
+
+    protected void finishPlacingArcaneRecipe(@NotNull ServerLevel level, @NotNull RecipeHolder<IArcaneRecipe> recipe) {
+        this.finishPlacingRecipeInner(level, recipe);
+    }
+
+    public void finishPlacingRecipeInner(@NotNull ServerLevel level, @NotNull RecipeHolder<?> recipe) {
         this.placingRecipe = false;
         if (this.player instanceof ServerPlayer spe) {
             slotChangedCraftingGrid(this, level, spe, this.craftSlots, this.resultSlots);
@@ -266,5 +277,53 @@ public class ArcaneWorkbenchMenu extends AbstractCraftingMenu implements IRecipe
     @VisibleForTesting
     public List<Slot> getSlots() {
         return this.slots;
+    }
+
+    @Override
+    @NotNull
+    public RecipeBookMenu.PostPlaceAction handlePlacement(boolean useMaxItems, boolean allowDroppingItemsToClear,
+                                                          @NotNull RecipeHolder<?> recipe, @NotNull ServerLevel level,
+                                                          @NotNull Inventory inventory) {
+        if (recipe.value() instanceof CraftingRecipe) {
+            return super.handlePlacement(useMaxItems, allowDroppingItemsToClear, recipe, level, inventory);
+        } else if (recipe.value() instanceof IArcaneRecipe) {
+            @SuppressWarnings("unchecked")
+            var typedRecipe = (RecipeHolder<IArcaneRecipe>)recipe;
+            return this.handleArcanePlacement(useMaxItems, allowDroppingItemsToClear, typedRecipe, level, inventory);
+        } else {
+            return PostPlaceAction.NOTHING;
+        }
+    }
+
+    protected RecipeBookMenu.PostPlaceAction handleArcanePlacement(boolean useMaxItems, boolean allowDroppingItemsToClear,
+                                                                   @NotNull RecipeHolder<IArcaneRecipe> recipe, @NotNull ServerLevel level,
+                                                                   @NotNull Inventory inventory) {
+        this.beginPlacingRecipe();
+
+        RecipeBookMenu.PostPlaceAction retVal;
+        try {
+            List<Slot> inputSlots = this.getInputGridSlots();
+            retVal = ServerPlaceRecipe.placeRecipe(new ServerPlaceRecipe.CraftingMenuAccess<>() {
+                @Override
+                public void fillCraftSlotsStackedContents(@NotNull StackedItemContents stackedItemContents) {
+                    ArcaneWorkbenchMenu.this.fillCraftSlotsStackedContents(stackedItemContents);
+                }
+
+                @Override
+                public void clearCraftingContent() {
+                    ArcaneWorkbenchMenu.this.resultSlots.clearContent();
+                    ArcaneWorkbenchMenu.this.craftSlots.clearContent();
+                }
+
+                @Override
+                public boolean recipeMatches(@NotNull RecipeHolder<IArcaneRecipe> recipeHolder) {
+                    return recipeHolder.value().matches(ArcaneWorkbenchMenu.this.craftSlots.asCraftInput(), ArcaneWorkbenchMenu.this.owner().level());
+                }
+            }, this.getGridWidth(), this.getGridHeight(), inputSlots, inputSlots, inventory, recipe, useMaxItems, allowDroppingItemsToClear);
+        } finally {
+            this.finishPlacingArcaneRecipe(level, recipe);
+        }
+        
+        return retVal;
     }
 }
