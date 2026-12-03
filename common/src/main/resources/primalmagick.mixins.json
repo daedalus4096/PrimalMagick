@@ -8,6 +8,9 @@
     "EnchantedCountIncreaseFunctionMixin"
   ],
   "client": [
+    "client.OverlayCraftingRecipeButtonMixin",
+    "client.OverlaySmeltingRecipeButtonMixin",
+    "client.RecipeBookComponentMixin"
   ],
   "server": [],
   "injectors": {
