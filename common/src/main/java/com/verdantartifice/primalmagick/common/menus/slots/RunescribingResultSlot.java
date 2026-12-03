@@ -15,11 +15,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -50,17 +52,27 @@ public class RunescribingResultSlot extends Slot {
         Level level = this.player.level();
         if (!level.isClientSide()) {
             List<Rune> runes = RuneManager.getRunes(stack);
-            Map<Holder<Enchantment>, Integer> enchants = RuneManager.getRuneEnchantments(level.registryAccess(), runes, stack, this.player, false);
+
+            // Only credit the rune enchantments the runes actually applied. Recompute them with the incompatibility filter
+            // the menu uses, then keep only those that ended up on the result at the runes' level and that the base item
+            // in the altar didn't already have at that level. The merge into the base item's enchantments can block a
+            // rune enchantment or leave an existing one unchanged.
+            ItemEnchantments original = this.inputInventory.getItem(0).getEnchantments();
+            ItemEnchantments result = stack.getEnchantments();
+            Set<Holder<Enchantment>> enchants = RuneManager.getRuneEnchantments(level.registryAccess(), runes, stack, this.player, true).entrySet().stream()
+                    .filter(entry -> result.getLevel(entry.getKey()) >= entry.getValue() && original.getLevel(entry.getKey()) < entry.getValue())
+                    .map(Map.Entry::getKey)
+                    .collect(Collectors.toSet());
 
             if (this.player instanceof ServerPlayer serverPlayer) {
                 // Increment the player's runescribing craft stat
                 StatsManager.incrementValue(serverPlayer, StatsPM.ITEMS_RUNESCRIBED, stack.getCount());
                 
                 // Award appropriate expertise and advancements for each enchant
-                enchants.keySet().forEach(enchant -> CriteriaTriggersPM.RUNESCRIBING.get().trigger(serverPlayer, enchant));
+                enchants.forEach(enchant -> CriteriaTriggersPM.RUNESCRIBING.get().trigger(serverPlayer, enchant));
                 
                 // Assemble a frequency map of runes that go into the found enchants to determine which runes were used more than once
-                Map<Rune, Integer> outputFrequencyMap = enchants.keySet().stream()
+                Map<Rune, Integer> outputFrequencyMap = enchants.stream()
                         .filter(ench -> RuneManager.hasRuneDefinition(level.registryAccess(), ench))
                         .flatMap(ench -> RuneManager.getRuneDefinition(level.registryAccess(), ench).get().getRunes().stream())
                         .collect(Collectors.groupingBy(Function.identity(), Collectors.summingInt(element -> 1)));
@@ -75,7 +87,7 @@ public class RunescribingResultSlot extends Slot {
             if (!enchants.isEmpty() && !ResearchManager.isResearchComplete(this.player, ResearchEntries.UNLOCK_RUNE_ENCHANTMENTS)) {
                 ResearchManager.completeResearch(this.player, ResearchEntries.UNLOCK_RUNE_ENCHANTMENTS);
             }
-            enchants.keySet().forEach(enchant -> ResearchManager.completeResearch(this.player, new RuneEnchantmentKey(enchant)));
+            enchants.forEach(enchant -> ResearchManager.completeResearch(this.player, new RuneEnchantmentKey(enchant)));
         }
     }
     
