@@ -169,7 +169,6 @@ public abstract class WandChargerTileEntity extends AbstractTileSidedInventoryPM
                     newCap.receiveMana(essence.getSource(), essence.getEssenceType().getManaEquivalent(), false);
                     return newCap;
                 });
-                chargeStack.set(DataComponentsPM.LAST_UPDATED.get(), System.currentTimeMillis());   // FIXME Is there a better way of marking this stack as dirty?
             }
             inputStack.shrink(1);
         }

@@ -295,7 +295,6 @@ public abstract class ManaBatteryTileEntity extends AbstractTileSidedInventoryPM
                     this.manaStorage.extractMana(source, transferredCentimana, false);
                     return newManaStorage;
                 });
-                outputStack.set(DataComponentsPM.LAST_UPDATED.get(), System.currentTimeMillis());   // FIXME Is there a better way of marking this stack as dirty?
             }
         }
     }
