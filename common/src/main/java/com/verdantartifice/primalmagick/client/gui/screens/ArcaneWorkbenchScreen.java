@@ -110,7 +110,7 @@ public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbe
 
         // Generate text in the case that the current recipe, or lack there of, does not have a mana cost
         RecipeDisplay display = this.menu.getActiveRecipeDisplay();
-        if (display == null || (display instanceof IManaCostRecipeDisplay manaDisplay && manaDisplay.manaCosts().isEmpty())) {
+        if (!(display instanceof IManaCostRecipeDisplay manaDisplay) || manaDisplay.manaCosts().isEmpty()) {
             Component text = Component.translatable("label.primalmagick.crafting.no_mana");
             int width = this.font.width(text.getString());
             int x = 1 + (this.imageWidth - width) / 2;
