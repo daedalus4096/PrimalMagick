@@ -74,10 +74,7 @@ public class WandHudOverlay {
         
         // Render the spell icon, if present
         if (spellIcon != null) {
-            guiGraphics.pose().pushMatrix();
-            guiGraphics.pose().scale(0.5F, 0.5F);
-            guiGraphics.blit(spellIcon, x + 10, y + 10, 0, 0, 32, 32, 32, 32);
-            guiGraphics.pose().popMatrix();
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, spellIcon, x + 5, y + 5, 16, 16);
         }
 
         return 26;

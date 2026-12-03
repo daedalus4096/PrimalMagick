@@ -1,13 +1,26 @@
 package com.verdantartifice.primalmagick.client.gui.radial;
 
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import net.minecraft.resources.Identifier;
+
+import javax.annotation.Nullable;
 
 public class SpellPackageRadialMenuItem extends ImageRadialMenuItem {
     private final SpellPackage spellPackage;
     
     public SpellPackageRadialMenuItem(GenericRadialMenu owner, int slot, SpellPackage spell) {
-        super(owner, slot, spell.getIcon(), spell.getDisplayName());
+        super(owner, slot, getIconTexture(spell), spell.getDisplayName());
         this.spellPackage = spell;
+    }
+
+    /**
+     * The spell's icon is a GUI sprite location, but this menu item draws a raw texture, so convert it to that
+     * texture's path.
+     */
+    @Nullable
+    private static Identifier getIconTexture(SpellPackage spell) {
+        Identifier icon = spell.getIcon();
+        return icon == null ? null : icon.withPrefix("textures/").withSuffix(".png");
     }
     
     public SpellPackage getSpellPackage() {
