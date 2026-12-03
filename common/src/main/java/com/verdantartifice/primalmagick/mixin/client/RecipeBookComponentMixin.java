@@ -16,6 +16,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
+/**
+ * Mixin to allow the recipe book component to use the furnace-style overlay for menus beyond just the core furnaces.
+ *
+ * @param <T> the type of menu this component serves
+ * @author Daedalus4096
+ */
 @Mixin(RecipeBookComponent.class)
 public abstract class RecipeBookComponentMixin<T extends RecipeBookMenu> {
     @Final

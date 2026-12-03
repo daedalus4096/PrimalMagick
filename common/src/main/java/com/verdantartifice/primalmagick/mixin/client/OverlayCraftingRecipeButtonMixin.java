@@ -19,6 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+/**
+ * Mixin to allow the grid-style recipe book overlay button to recognize additional types of recipes.
+ *
+ * @author Daedalus4096
+ */
 @Mixin(OverlayRecipeComponent.OverlayCraftingRecipeButton.class)
 public abstract class OverlayCraftingRecipeButtonMixin {
     @Inject(method = "calculateIngredientsPositions", at = @At("TAIL"), cancellable = true)

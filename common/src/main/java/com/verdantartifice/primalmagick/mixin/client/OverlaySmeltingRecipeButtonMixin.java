@@ -15,6 +15,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Mixin to allow the furnace-style recipe book overlay button to recognize additional types of recipes.
+ *
+ * @author Daedalus4096
+ */
 @Mixin(OverlayRecipeComponent.OverlaySmeltingRecipeButton.class)
 public class OverlaySmeltingRecipeButtonMixin {
     @Inject(method = "calculateIngredientsPositions", at = @At("TAIL"), cancellable = true)
