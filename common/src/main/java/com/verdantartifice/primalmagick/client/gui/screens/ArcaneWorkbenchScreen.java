@@ -45,13 +45,20 @@ public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbe
     @Override
     protected void init() {
         super.init();
+        // The base class centers the screen on the standard container height, so re-center it on the full height
+        this.topPos = this.getCenteredTopPos();
         this.initCostWidgets();
+    }
+
+    private int getCenteredTopPos() {
+        return (this.height - IMAGE_HEIGHT) / 2;
     }
 
     @Override
     @NotNull
     protected ScreenPosition getRecipeBookButtonPosition() {
-        return new ScreenPosition(this.leftPos + 105, this.topPos + 77);
+        // The base class places this button while topPos is still centered on the standard container height
+        return new ScreenPosition(this.leftPos + 105, this.getCenteredTopPos() + 77);
     }
 
     @Override
@@ -80,7 +87,7 @@ public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbe
     public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         int xo = this.leftPos;
-        int yo = (this.height - this.imageHeight) / 2;
+        int yo = this.topPos;
         graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, xo, yo, 0.0F, 0.0F, this.imageWidth, IMAGE_HEIGHT, 256, 256);
     }
 
