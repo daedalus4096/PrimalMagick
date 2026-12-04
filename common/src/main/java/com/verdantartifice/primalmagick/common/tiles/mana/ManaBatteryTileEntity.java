@@ -5,6 +5,7 @@ import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.mana.network.IManaConsumer;
 import com.verdantartifice.primalmagick.common.mana.network.IManaNetworkNode;
@@ -280,7 +281,7 @@ public abstract class ManaBatteryTileEntity extends AbstractTileSidedInventoryPM
     
     protected boolean canOutputToWand(ItemStack outputStack, Source source) {
         if (!outputStack.isEmpty() && (this.manaStorage.getMaxManaStored(source) == -1 || this.manaStorage.getManaStored(source) > 0)) {
-            return outputStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get());
+            return outputStack.has(DataComponentsPM.MANA_STORAGE.get());
         }
         return false;
     }
@@ -411,7 +412,7 @@ public abstract class ManaBatteryTileEntity extends AbstractTileSidedInventoryPM
         
         // Create charge handler
         retVal.set(CHARGE_INV_INDEX, Services.ITEM_HANDLERS.builder(this.inventories.get(CHARGE_INV_INDEX), this)
-                .itemValidFunction((_, stack) -> stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()))
+                .itemValidFunction((_, stack) -> stack.has(DataComponentsPM.MANA_STORAGE.get()))
                 .build());
 
         return retVal;
@@ -420,13 +421,13 @@ public abstract class ManaBatteryTileEntity extends AbstractTileSidedInventoryPM
     @Override
     protected void applyImplicitComponents(@NotNull DataComponentGetter pComponentInput) {
         super.applyImplicitComponents(pComponentInput);
-        pComponentInput.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).copyManaInto(this.manaStorage);
+        pComponentInput.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).asCapability().copyManaInto(this.manaStorage);
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.@NotNull Builder pComponents) {
         super.collectImplicitComponents(pComponents);
-        pComponents.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), this.manaStorage.copy());
+        pComponents.set(DataComponentsPM.MANA_STORAGE.get(), this.manaStorage.asDataComponent());
     }
 
     @SuppressWarnings("deprecation")

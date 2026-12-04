@@ -2,7 +2,6 @@ package com.verdantartifice.primalmagick.common.components;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
@@ -98,8 +97,16 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
     }
 
     @NotNull
-    public IManaStorage<?> asCapability() {
+    public ManaStorage asCapability() {
         return new ManaStorage(this.manaCapacity, this.maxReceive, this.maxExtract, this.manaStored, this.allowed);
+    }
+
+    public int manaStored(@NotNull Source source) {
+        return this.manaCapacity.getAmount(source) == INFINITE ? Integer.MAX_VALUE : this.manaStored.getAmount(source);
+    }
+
+    public int manaCapacity(@NotNull Source source) {
+        return this.allowed.contains(source) ? this.manaCapacity.getAmount(source) : 0;
     }
 
     @NotNull

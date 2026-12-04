@@ -8,6 +8,7 @@ import com.verdantartifice.primalmagick.common.affinities.AffinityManager;
 import com.verdantartifice.primalmagick.common.affinities.AffinityTooltipComponent;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.armor.IManaDiscountGear;
 import com.verdantartifice.primalmagick.common.items.armor.WardingModuleItem;
@@ -71,10 +72,10 @@ public class ClientRenderEvents {
         
         // Show a tooltip entry if the item has attached mana storage but is not a wand or mana orb; they have their own special tooltips
         if (!(stack.getItem() instanceof IManaContainer)) {
-            ManaStorage manaStorage = stack.get(DataComponentsPM.CAPABILITY_MANA_STORAGE.get());
+            ManaStorageDataComponent manaStorage = stack.get(DataComponentsPM.MANA_STORAGE.get());
             if (manaStorage != null) {
-                Sources.getAllSorted().stream().filter(source -> source.isDiscovered(player) && manaStorage.canStore(source)).forEach(source ->
-                        tooltip.add(Component.translatable("tooltip.primalmagick.source.mana_container", source.getNameText(), (manaStorage.getManaStored(source) / 100.0D))));
+                Sources.getAllSorted().stream().filter(source -> source.isDiscovered(player) && manaStorage.allowed().contains(source)).forEach(source ->
+                        tooltip.add(Component.translatable("tooltip.primalmagick.source.mana_container", source.getNameText(), (manaStorage.manaStored(source) / 100.0D))));
             }
         }
     }

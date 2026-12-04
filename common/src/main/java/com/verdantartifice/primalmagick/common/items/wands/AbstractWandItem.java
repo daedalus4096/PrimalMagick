@@ -4,6 +4,7 @@ import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.crafting.IWandTransform;
 import com.verdantartifice.primalmagick.common.crafting.WandTransforms;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
@@ -55,12 +56,14 @@ public abstract class AbstractWandItem extends Item implements IWand {
         super(properties);
     }
 
-    public ManaStorage getManaStorage(ItemStack stack) {
-        return stack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY);
+    @Override
+    @NotNull
+    public ManaStorageDataComponent getManaStorage(ItemStack stack) {
+        return stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
     }
 
     private void updateManaStorageWith(ItemStack stack, Source source, int amount) {
-        stack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, mana -> mana.copyWith(source, amount));
+        stack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, mana -> mana.withStored(source, amount));
     }
 
     @Override

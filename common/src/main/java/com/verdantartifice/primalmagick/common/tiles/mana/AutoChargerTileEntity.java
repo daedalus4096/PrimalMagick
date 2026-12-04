@@ -6,6 +6,7 @@ import com.verdantartifice.primalmagick.common.advancements.criterion.CriteriaTr
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.mana.network.IManaConsumer;
 import com.verdantartifice.primalmagick.common.mana.network.RouteManager;
 import com.verdantartifice.primalmagick.common.mana.network.RouteTable;
@@ -117,12 +118,12 @@ public abstract class AutoChargerTileEntity extends AbstractTileSidedInventoryPM
     public static void tick(Level level, BlockPos pos, BlockState state, AutoChargerTileEntity entity) {
         if (!level.isClientSide()) {
             ItemStack chargeStack = entity.getItem(INPUT_INV_INDEX, 0);
-            if (entity.chargeTime % 5 == 0 && chargeStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
-                final ManaStorage manaStorage = chargeStack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY);
+            if (entity.chargeTime % 5 == 0 && chargeStack.has(DataComponentsPM.MANA_STORAGE.get())) {
+                final ManaStorageDataComponent manaStorage = chargeStack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
                 final int throughput = entity.getManaThroughput();
                 final int totalSiphoned = Sources.streamSorted()
                         .filter(manaStorage::canReceive)
-                        .mapToInt(s -> entity.doSiphon(entity.getTileOwner(), level, s, Math.min(throughput, manaStorage.getMaxManaStored(s) - manaStorage.getManaStored(s))))
+                        .mapToInt(s -> entity.doSiphon(entity.getTileOwner(), level, s, Math.min(throughput, manaStorage.manaCapacity(s) - manaStorage.manaStored(s))))
                         .sum();
                 if (entity.getTileOwner() instanceof ServerPlayer serverPlayer) {
                     CriteriaTriggersPM.MANA_NETWORK_SIPHON.get().trigger(serverPlayer, totalSiphoned);
@@ -177,7 +178,7 @@ public abstract class AutoChargerTileEntity extends AbstractTileSidedInventoryPM
         
         // Create input handler
         retVal.set(INPUT_INV_INDEX, Services.ITEM_HANDLERS.builder(this.inventories.get(INPUT_INV_INDEX), this)
-                .itemValidFunction((_, stack) -> stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()))
+                .itemValidFunction((_, stack) -> stack.has(DataComponentsPM.MANA_STORAGE.get()))
                 .contentsChangedFunction(this::onReplaceInput)
                 .build());
 

@@ -5,6 +5,7 @@ import com.verdantartifice.primalmagick.common.attunements.AttunementThreshold;
 import com.verdantartifice.primalmagick.common.attunements.AttunementType;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.effects.EffectsPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
@@ -40,7 +41,8 @@ public interface IManaContainer {
     DecimalFormat FRACTIONAL_MANA_FORMATTER = new DecimalFormat("######0.00");
     DecimalFormat WHOLE_MANA_FORMATTER = new DecimalFormat("#######");
 
-    ManaStorage getManaStorage(ItemStack stack);
+    @NotNull
+    ManaStorageDataComponent getManaStorage(ItemStack stack);
 
     /**
      * Get the amount of centimana for the given source which is contained in the given wand stack.
@@ -57,7 +59,7 @@ public interface IManaContainer {
             // Otherwise get the current centimana for that source from the stack's data
             int retVal = 0;
             if (stack != null && source != null) {
-                retVal = this.getManaStorage(stack).getManaStored(source);
+                retVal = this.getManaStorage(stack).manaStored(source);
             }
             return retVal;
         }
@@ -93,18 +95,7 @@ public interface IManaContainer {
      */
     @NotNull
     default SourceList getAllMana(@Nullable ItemStack stack) {
-        SourceList retVal = SourceList.EMPTY;
-        SourceList stored = this.getManaStorage(stack).getAllManaStored();
-        for (Source source : Sources.getAllSorted()) {
-            if (this.getMaxMana(stack, source) == IManaContainer.INFINITE_MANA) {
-                // If the stack has infinite mana, set that into the returned source list (not merge; it would keep the default zero)
-                retVal = retVal.set(source, IManaContainer.INFINITE_MANA);
-            } else {
-                // Otherwise, merge the current centimana into the returned source list
-                retVal = retVal.merge(source, stored.getAmount(source));
-            }
-        }
-        return retVal;
+        return this.getManaStorage(stack).manaStored().copy();
     }
 
     /**

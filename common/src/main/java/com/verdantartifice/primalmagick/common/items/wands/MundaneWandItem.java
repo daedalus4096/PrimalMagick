@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.items.wands;
 
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,7 @@ public abstract class MundaneWandItem extends AbstractWandItem {
     @Override
     public @NotNull ItemStack getDefaultInstance() {
         ItemStack retVal = super.getDefaultInstance();
-        retVal.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(MAX_MANA));
+        retVal.set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.emptyWand(MAX_MANA));
         return retVal;
     }
 

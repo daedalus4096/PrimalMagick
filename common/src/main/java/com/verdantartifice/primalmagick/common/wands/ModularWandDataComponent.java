@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -45,9 +46,9 @@ public record ModularWandDataComponent(@NotNull FormFactor formFactor, @NotNull 
         stack.set(DataComponentsPM.MODULAR_WAND.get(), this);
         stack.set(DataComponents.RARITY, this.composition.rarity());
         stack.set(DataComponents.ENCHANTABLE, new Enchantable(this.composition.enchantability()));
-        if (!stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
+        if (!stack.has(DataComponentsPM.MANA_STORAGE.get())) {
             // Only set mana storage if the stack doesn't already have one; this might just be a glamour update
-            stack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(this.composition.gem.getCapacity()));
+            stack.set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.emptyWand(this));
         }
         if (this.formFactor == FormFactor.STAFF) {
             // Apply tool and weapon components if the resulting item is a staff
@@ -62,7 +63,7 @@ public record ModularWandDataComponent(@NotNull FormFactor formFactor, @NotNull 
                 .set(DataComponentsPM.MODULAR_WAND.get(), this)
                 .set(DataComponents.RARITY, this.composition.rarity())
                 .set(DataComponents.ENCHANTABLE, new Enchantable(this.composition.enchantability()))
-                .set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(this.composition.gem.getCapacity()));
+                .set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.emptyWand(this));
         if (this.formFactor == FormFactor.STAFF) {
             builder.set(DataComponents.ATTRIBUTE_MODIFIERS, IStaff.createAttributes(5, -2.4));
             builder.set(DataComponents.TOOL, IStaff.createToolProperties());

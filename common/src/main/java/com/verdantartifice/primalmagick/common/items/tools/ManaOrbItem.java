@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.items.tools;
 
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.sources.Source;
@@ -52,16 +53,17 @@ public abstract class ManaOrbItem extends Item implements ITieredDevice, IManaCo
     }
 
     @Override
-    public ManaStorage getManaStorage(ItemStack stack) {
-        return stack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY);
+    @NotNull
+    public ManaStorageDataComponent getManaStorage(ItemStack stack) {
+        return stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
     }
 
     protected boolean isAttuned(ItemStack stack) {
-        return !this.getManaStorage(stack).equals(ManaStorage.EMPTY);
+        return !this.getManaStorage(stack).equals(ManaStorageDataComponent.EMPTY);
     }
 
     protected boolean isAttuned(ItemStack stack, Source source) {
-        return this.getManaStorage(stack).canStore(source);
+        return this.getManaStorage(stack).allowed().contains(source);
     }
 
     public static ItemStack attuneStorage(@NotNull ItemStack stack, @Nullable Source source) {
@@ -69,11 +71,11 @@ public abstract class ManaOrbItem extends Item implements ITieredDevice, IManaCo
             ItemStack retVal = stack.copy();
             if (source == null) {
                 // If no source is given, then de-attune the orb; any stored mana is lost
-                retVal.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY);
-            } else if (!stack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).canStore(source)) {
+                retVal.set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
+            } else if (!stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).allowed().contains(source)) {
                 // If attuning to a source other than the one currently used, replace the stack's mana storage component
                 // with one for the given source; any stored mana of other sources is lost.
-                retVal.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyManaOrb(source,
+                retVal.set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.emptyManaOrb(source,
                         getWandGemEquivalent(stack).map(WandGem::getCapacity).orElse(0)));
             }
             return retVal;
@@ -87,12 +89,12 @@ public abstract class ManaOrbItem extends Item implements ITieredDevice, IManaCo
         if (stack == null || source == null) {
             return 0;
         }
-        return this.getManaStorage(stack).getMaxManaStored(source);
+        return this.getManaStorage(stack).manaCapacity(source);
     }
 
     @Override
     public void setMana(@NotNull ItemStack stack, @NotNull Source source, int amount) {
-        stack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, mana -> mana.copyWith(source, amount));
+        stack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, mana -> mana.withStored(source, amount));
     }
 
     @Override
