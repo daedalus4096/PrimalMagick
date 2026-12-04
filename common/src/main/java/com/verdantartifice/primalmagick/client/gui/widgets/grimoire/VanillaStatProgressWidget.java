@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 public class VanillaStatProgressWidget extends AbstractWidget {
@@ -55,7 +56,7 @@ public class VanillaStatProgressWidget extends AbstractWidget {
         
         // Draw progress bar foreground
         Minecraft mc = Minecraft.getInstance();
-        int currentValue = this.requirement.getCurrentValue(mc.player);
+        int currentValue = Mth.clamp(this.requirement.getCurrentValue(mc.player), 0, this.requirement.getThreshold());
         int px = (int)(16.0D * ((double)currentValue / (double)this.requirement.getThreshold()));
         pGuiGraphics.pose().pushMatrix();
         pGuiGraphics.pose().translate(this.getX(), this.getY() + 17);
