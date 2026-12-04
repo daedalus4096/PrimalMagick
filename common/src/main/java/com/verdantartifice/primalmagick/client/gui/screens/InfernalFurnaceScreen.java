@@ -58,7 +58,7 @@ public class InfernalFurnaceScreen extends AbstractRecipeBookScreen<InfernalFurn
         // Animate supercharge burn indicator
         if (this.menu.isSupercharged()) {
             int burn = this.menu.getSuperchargeProgressionScaled();
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BURN_SPRITE, 14, 14, 0, 14 - burn, this.leftPos + 44, this.topPos + 48 - burn, 14, burn);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BURN_SPRITE, 14, 14, 0, 14 - burn, this.leftPos + 44, this.topPos + 50 - burn, 14, burn);
         }
 
         // Animate progress indicator
