@@ -19,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class FriendlyWitchRenderer extends MobRenderer<FriendlyWitchEntity, WitchRenderState, WitchModel> {
-    private static final Identifier WITCH_LOCATION = Identifier.withDefaultNamespace("textures/entity/witch.png");
+    private static final Identifier WITCH_LOCATION = Identifier.withDefaultNamespace("textures/entity/witch/witch.png");
 
     public FriendlyWitchRenderer(EntityRendererProvider.Context context) {
         super(context, new WitchModel(context.bakeLayer(ModelLayers.WITCH)), 0.5F);
