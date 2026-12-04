@@ -21,7 +21,7 @@ import java.util.Set;
  * @author Daedalus4096
  */
 public class ExperienceProjectMaterialWidget extends AbstractProjectMaterialWidget<ExperienceProjectMaterial> {
-    private static final Identifier EXPERIENCE_ORB_TEXTURES = Identifier.withDefaultNamespace("textures/entity/experience_orb.png");
+    private static final Identifier EXPERIENCE_ORB_TEXTURES = Identifier.withDefaultNamespace("textures/entity/experience/experience_orb.png");
 
     public ExperienceProjectMaterialWidget(ExperienceProjectMaterial material, int x, int y, Set<Block> surroundings) {
         super(material, x, y, surroundings);
@@ -33,14 +33,13 @@ public class ExperienceProjectMaterialWidget extends AbstractProjectMaterialWidg
 
         // Draw experience orb
         int textureIndex = this.getTextureIndexByXP(7 * this.material.getLevels());
-        int uMin = (textureIndex % 4 * 16) * 4;
-        int vMin = (textureIndex / 4 * 16) * 4;
+        int uMin = (textureIndex % 4 * 16);
+        int vMin = (textureIndex / 4 * 16);
         double approxTicks = (System.currentTimeMillis() / 50.0D);
         pGuiGraphics.pose().pushMatrix();
         pGuiGraphics.pose().translate(this.getX(), this.getY());
-        pGuiGraphics.pose().scale(0.25F, 0.25F);
         int color = ARGB.colorFromFloat(0.5F, (float)(Math.sin(approxTicks) + 1.0F) * 0.5F, 1F, (float)(Math.sin(approxTicks + 4.1887903F) + 1.0F) * 0.1F);
-        pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, EXPERIENCE_ORB_TEXTURES, 0, 0, uMin, vMin, 63, 63, 64, 64, color);
+        pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, EXPERIENCE_ORB_TEXTURES, 0, 0, uMin, vMin, 16, 16, 64, 64, color);
         pGuiGraphics.pose().popMatrix();
 
         // If applicable, draw level count string
