@@ -1,6 +1,7 @@
 package com.verdantartifice.primalmagick.common.capabilities;
 
 import com.mojang.serialization.Codec;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
@@ -52,7 +53,7 @@ public interface IManaStorage<T extends IManaStorage<T>> {
     int getManaStored(Source source);
     
     /**
-     * Returns the maxiumum amount of centimana of the given source that can be stored.
+     * Returns the maximum amount of centimana of the given source that can be stored.
      * 
      * @param source source of mana to be queried
      * @return the maximum amount of centimana currently stored
@@ -101,4 +102,11 @@ public interface IManaStorage<T extends IManaStorage<T>> {
     default boolean isFull() {
         return Sources.stream().filter(this::canStore).noneMatch(s -> this.getManaStored(s) < this.getMaxManaStored(s));
     }
+
+    /**
+     * Returns an immutable data component with this capability's values.
+     *
+     * @return an equivalent data component
+     */
+    ManaStorageDataComponent asDataComponent();
 }

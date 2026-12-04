@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.common.capabilities;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
@@ -17,7 +18,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -222,5 +222,10 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
         ManaStorage other = (ManaStorage) obj;
         return Objects.equals(allowedSources, other.allowedSources) && capacity == other.capacity
                 && Objects.equals(mana, other.mana) && maxExtract == other.maxExtract && maxReceive == other.maxReceive;
+    }
+
+    @Override
+    public ManaStorageDataComponent asDataComponent() {
+        return new ManaStorageDataComponent(SourceList.EMPTY.setAll(this.capacity), this.maxReceive, this.maxExtract, this.mana, this.allowedSources);
     }
 }
