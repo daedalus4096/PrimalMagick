@@ -621,7 +621,7 @@ public class ResearchManager {
                 // If the given itemstack has no affinities, consider it already scanned
                 return true;
             }
-            return new ItemScanKey(ItemStackTemplate.fromNonEmptyStack(stack)).isKnownBy(player);
+            return new ItemScanKey(stack).isKnownBy(player);
         } else {
             // If the affinities for the item are not ready yet, temporarily consider the item scanned
             return true;
@@ -638,7 +638,7 @@ public class ResearchManager {
                 // If the given itemstack has no affinities, consider it already scanned
                 return true;
             }
-            return new ItemScanKey(ItemStackTemplate.fromNonEmptyStack(stack)).isKnownBy(player);
+            return new ItemScanKey(stack).isKnownBy(player);
         });
     }
     
@@ -703,7 +703,7 @@ public class ResearchManager {
         checkScanTriggers(player, stack.getItem());
         
         // Generate a research key for the itemstack and add that research to the player
-        ItemScanKey key = new ItemScanKey(ItemStackTemplate.fromNonEmptyStack(stack));
+        ItemScanKey key = new ItemScanKey(stack);
         if (knowledge.addResearch(key)) {
             // Determine how many observation points the itemstack is worth and add those to the player's knowledge
             getObservationPointsAsync(stack, player.level()).thenAccept(obsPoints -> {
@@ -790,7 +790,7 @@ public class ResearchManager {
             // Generate a research key for the itemstack and add that research to the player
             stack = new ItemStack(item);
             if (!stack.isEmpty()) { // Skip over air
-                key = new ItemScanKey(ItemStackTemplate.fromNonEmptyStack(stack));
+                key = new ItemScanKey(stack);
                 if (knowledge.addResearch(key)) {
                     count++;
         

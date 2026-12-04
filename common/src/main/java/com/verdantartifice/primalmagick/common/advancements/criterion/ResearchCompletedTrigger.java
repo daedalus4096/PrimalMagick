@@ -57,10 +57,14 @@ public class ResearchCompletedTrigger extends SimpleCriterionTrigger<ResearchCom
             return CriteriaTriggersPM.RESEARCH_COMPLETED.get().createCriterion(new ResearchCompletedTrigger.TriggerInstance(Optional.empty(), new ItemScanKey(itemLike)));
         }
         
-        public static Criterion<ResearchCompletedTrigger.TriggerInstance> itemScanned(ItemStackTemplate stack) {
+        public static Criterion<ResearchCompletedTrigger.TriggerInstance> itemScanned(ItemStackTemplate stackTemplate) {
+            return CriteriaTriggersPM.RESEARCH_COMPLETED.get().createCriterion(new ResearchCompletedTrigger.TriggerInstance(Optional.empty(), new ItemScanKey(stackTemplate)));
+        }
+
+        public static Criterion<ResearchCompletedTrigger.TriggerInstance> itemScanned(ItemStack stack) {
             return CriteriaTriggersPM.RESEARCH_COMPLETED.get().createCriterion(new ResearchCompletedTrigger.TriggerInstance(Optional.empty(), new ItemScanKey(stack)));
         }
-        
+
         public static Criterion<ResearchCompletedTrigger.TriggerInstance> researchEntry(ResourceKey<ResearchEntry> rawKey) {
             return CriteriaTriggersPM.RESEARCH_COMPLETED.get().createCriterion(new ResearchCompletedTrigger.TriggerInstance(Optional.empty(), new ResearchEntryKey(rawKey)));
         }
