@@ -1287,7 +1287,7 @@
   "item.primalmagick.manafruit": "魔導果実",
   "item.primalmagick.modular_staff": "%1$s%3$s長杖 [%2$s]",
   "item.primalmagick.modular_wand": "%1$s%3$s魔杖 [%2$s]",
-  "item.primalmagick.modular_wand.invalid": "Invalid Wand",
+  "item.primalmagick.modular_wand.invalid": "無効な魔杖",
   "item.primalmagick.moonwood_staff_core_item": "幻月の木の長杖芯",
   "item.primalmagick.moonwood_wand_core_item": "幻月の木の杖芯",
   "item.primalmagick.mundane_wand": "ありふれた魔杖",
