@@ -288,11 +288,11 @@ public abstract class ManaBatteryTileEntity extends AbstractTileSidedInventoryPM
     
     protected void doOutput(ItemStack outputStack, Source source) {
         if (this.canOutputToWand(outputStack, source)) {
-            if (outputStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
-                outputStack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, stackManaStorage -> {
-                    ManaStorage newManaStorage = stackManaStorage.copy();
+            if (outputStack.has(DataComponentsPM.MANA_STORAGE.get())) {
+                outputStack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, stackManaStorage -> {
                     int centimanaToTransfer = Math.min(this.getBatteryTransferCap(), this.manaStorage.getManaStored(source));
-                    int transferredCentimana = newManaStorage.receiveMana(source, centimanaToTransfer, false);
+                    ManaStorageDataComponent newManaStorage = stackManaStorage.receive(source, centimanaToTransfer);
+                    int transferredCentimana = newManaStorage.manaStored(source) - stackManaStorage.manaStored(source);
                     this.manaStorage.extractMana(source, transferredCentimana, false);
                     return newManaStorage;
                 });

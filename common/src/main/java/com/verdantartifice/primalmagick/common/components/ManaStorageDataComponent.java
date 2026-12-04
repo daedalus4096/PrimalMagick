@@ -110,6 +110,26 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
     }
 
     @NotNull
+    public ManaStorageDataComponent receive(@NotNull Source source, int maxAmount) {
+        if (!this.canReceive(source) || this.manaCapacity(source) == INFINITE) {
+            return this;
+        } else {
+            int manaReceived = Math.min(this.manaCapacity(source) - this.manaStored(source), Math.min(this.maxReceive, maxAmount));
+            return this.withStored(source, this.manaStored(source) + manaReceived);
+        }
+    }
+
+    @NotNull
+    public ManaStorageDataComponent extract(@NotNull Source source, int maxAmount) {
+        if (!this.canExtract(source) || this.manaCapacity(source) == INFINITE) {
+            return this;
+        } else {
+            int manaExtracted = Math.min(this.manaStored(source), Math.min(this.maxExtract, maxAmount));
+            return this.withStored(source, this.manaStored(source) - manaExtracted);
+        }
+    }
+
+    @NotNull
     public ManaStorageDataComponent withStored(@NotNull Source source, int amount) {
         return new ManaStorageDataComponent(this.manaCapacity, this.maxReceive, this.maxExtract, this.manaStored.set(source, amount), this.allowed);
     }

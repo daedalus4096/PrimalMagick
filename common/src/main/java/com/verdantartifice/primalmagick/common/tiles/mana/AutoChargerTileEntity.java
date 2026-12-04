@@ -99,13 +99,12 @@ public abstract class AutoChargerTileEntity extends AbstractTileSidedInventoryPM
     public int receiveMana(@NotNull Source source, int maxReceive, boolean simulate) {
         Level level = this.getLevel();
         ItemStack chargeStack = this.getItem(INPUT_INV_INDEX, 0);
-        if (level != null && !level.isClientSide() && chargeStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
+        if (level != null && !level.isClientSide() && chargeStack.has(DataComponentsPM.MANA_STORAGE.get())) {
             MutableInt actualReceived = new MutableInt(0);
-            chargeStack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, manaCap -> {
-                ManaStorage newCap = manaCap.copy();
-                int received = newCap.receiveMana(source, maxReceive, simulate);
-                actualReceived.setValue(received);
-                return newCap;
+            chargeStack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, manaComponent -> {
+                ManaStorageDataComponent newComponent = manaComponent.receive(source, maxReceive);
+                actualReceived.setValue(newComponent.manaStored(source) - manaComponent.manaStored(source));
+                return simulate ? manaComponent : newComponent;
             });
             if (!simulate && actualReceived.intValue() > 0) {
                 this.setChanged();
