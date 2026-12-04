@@ -99,9 +99,7 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
 
     @NotNull
     public IManaStorage<?> asCapability() {
-        // FIXME Copy all capacity values once the capability supports receiving them
-        int capacity = this.allowed.stream().mapToInt(this.manaCapacity::getAmount).filter(i -> i != 0).sorted().findFirst().orElse(0);
-        return new ManaStorage(capacity, this.maxReceive, this.maxExtract, this.manaStored, this.allowed);
+        return new ManaStorage(this.manaCapacity, this.maxReceive, this.maxExtract, this.manaStored, this.allowed);
     }
 
     @NotNull

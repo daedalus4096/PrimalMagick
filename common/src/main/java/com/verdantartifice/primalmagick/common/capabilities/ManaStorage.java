@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -28,7 +29,7 @@ import java.util.Set;
  */
 public class ManaStorage implements IManaStorage<ManaStorage> {
     public static final Codec<ManaStorage> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.INT.fieldOf("capacity").forGetter(cap -> cap.capacity),
+            SourceList.CODEC.fieldOf("capacity").forGetter(cap -> cap.capacity),
             Codec.INT.fieldOf("maxReceive").forGetter(cap -> cap.maxReceive),
             Codec.INT.fieldOf("maxExtract").forGetter(cap -> cap.maxExtract),
             SourceList.CODEC.fieldOf("mana").forGetter(cap -> cap.mana),
@@ -36,17 +37,17 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
         ).apply(instance, ManaStorage::new));
     
     public static final StreamCodec<ByteBuf, ManaStorage> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, cap -> cap.capacity,
+            SourceList.STREAM_CODEC, cap -> cap.capacity,
             ByteBufCodecs.VAR_INT, cap -> cap.maxReceive,
             ByteBufCodecs.VAR_INT, cap -> cap.maxExtract,
             SourceList.STREAM_CODEC, cap -> cap.mana,
             Source.STREAM_CODEC.apply(ByteBufCodecs.collection(HashSet::new)), cap -> cap.allowedSources,
             ManaStorage::new);
     
-    public static final ManaStorage EMPTY = new ManaStorage(0, 0, 0, SourceList.EMPTY, ImmutableList.of());
+    public static final ManaStorage EMPTY = new ManaStorage(SourceList.EMPTY, 0, 0, SourceList.EMPTY, ImmutableList.of());
     public static final int INFINITE = -1;
     
-    protected int capacity;
+    protected SourceList capacity;
     protected int maxReceive;
     protected int maxExtract;
     protected SourceList mana;
@@ -67,9 +68,13 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
     public ManaStorage(int capacity, int maxReceive, int maxExtract, SourceList mana, Source... allowedSources) {
         this(capacity, maxReceive, maxExtract, mana, Arrays.asList(allowedSources));
     }
-    
+
     public ManaStorage(int capacity, int maxReceive, int maxExtract, SourceList mana, Collection<Source> allowedSources) {
-        this.capacity = capacity;
+        this(SourceList.EMPTY.setAll(capacity), maxReceive, maxExtract, mana, allowedSources);
+    }
+
+    public ManaStorage(SourceList capacity, int maxReceive, int maxExtract, SourceList mana, Collection<Source> allowedSources) {
+        this.capacity = capacity.copy();
         this.maxReceive = maxReceive;
         this.maxExtract = maxExtract;
         this.allowedSources = new HashSet<>(allowedSources);
@@ -96,7 +101,7 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
      * @return a new mana storage capability for use in a mana orb
      */
     public static @NotNull ManaStorage emptyManaOrb(Source source, int capacity) {
-        return new ManaStorage(capacity, Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, source);
+        return new ManaStorage(SourceList.EMPTY.set(source, capacity), Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, List.of(source));
     }
 
     @Override
@@ -132,17 +137,17 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
     }
     
     public void setMana(Source source, int amount) {
-        if (this.canStore(source) && this.capacity != INFINITE) {
-            this.mana = this.mana.set(source, Mth.clamp(amount, 0, this.capacity));
+        if (this.canStore(source) && this.capacity.getAmount(source) != INFINITE) {
+            this.mana = this.mana.set(source, Mth.clamp(amount, 0, this.capacity.getAmount(source)));
         }
     }
 
     @Override
     public int receiveMana(Source source, int maxReceive, boolean simulate) {
-        if (!this.canReceive(source) || this.capacity == INFINITE) {
+        if (!this.canReceive(source) || this.capacity.getAmount(source) == INFINITE) {
             return 0;
         }
-        int manaReceived = Math.min(this.capacity - this.mana.getAmount(source), Math.min(this.maxReceive, maxReceive));
+        int manaReceived = Math.min(this.capacity.getAmount(source) - this.mana.getAmount(source), Math.min(this.maxReceive, maxReceive));
         if (!simulate) {
             this.mana = this.mana.add(source, manaReceived);
             this.onManaChanged();
@@ -155,7 +160,7 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
         if (!this.canExtract(source)) {
             return 0;
         }
-        if (this.capacity == INFINITE) {
+        if (this.capacity.getAmount(source) == INFINITE) {
             return maxExtract;
         }
         int manaExtracted = Math.min(this.mana.getAmount(source), Math.min(this.maxExtract, maxExtract));
@@ -168,23 +173,25 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
 
     @Override
     public SourceList getAllManaStored() {
-        if (this.capacity == INFINITE) {
-            SourceList.Builder builder = SourceList.builder();
-            Sources.getAll().forEach(s -> builder.with(s, Integer.MAX_VALUE));
-            return builder.build();
-        } else {
-            return this.mana.copy();
-        }
+        SourceList.Builder builder = SourceList.builder();
+        Sources.getAll().forEach(s -> {
+            if (this.capacity.getAmount(s) == INFINITE) {
+                builder.with(s, Integer.MAX_VALUE);
+            } else {
+                builder.with(s, this.mana.getAmount(s));
+            }
+        });
+        return builder.build();
     }
 
     @Override
     public int getManaStored(Source source) {
-        return this.capacity == INFINITE ? Integer.MAX_VALUE : this.mana.getAmount(source);
+        return this.capacity.getAmount(source) == INFINITE ? Integer.MAX_VALUE : this.mana.getAmount(source);
     }
 
     @Override
     public int getMaxManaStored(Source source) {
-        return this.canStore(source) ? this.capacity : 0;
+        return this.canStore(source) ? this.capacity.getAmount(source) : 0;
     }
 
     @Override
@@ -226,6 +233,6 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
 
     @Override
     public ManaStorageDataComponent asDataComponent() {
-        return new ManaStorageDataComponent(SourceList.EMPTY.setAll(this.capacity), this.maxReceive, this.maxExtract, this.mana, this.allowedSources);
+        return new ManaStorageDataComponent(this.capacity, this.maxReceive, this.maxExtract, this.mana, this.allowedSources);
     }
 }
