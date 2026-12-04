@@ -29,7 +29,7 @@ import java.util.Set;
  */
 public class ManaStorage implements IManaStorage<ManaStorage> {
     public static final Codec<ManaStorage> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            SourceList.CODEC.fieldOf("capacity").forGetter(cap -> cap.capacity),
+            Codec.withAlternative(SourceList.CODEC, Codec.INT, SourceList.EMPTY::setAll).fieldOf("capacity").forGetter(cap -> cap.capacity),    // Upgrade from fixed capacity to per-source
             Codec.INT.fieldOf("maxReceive").forGetter(cap -> cap.maxReceive),
             Codec.INT.fieldOf("maxExtract").forGetter(cap -> cap.maxExtract),
             SourceList.CODEC.fieldOf("mana").forGetter(cap -> cap.mana),
