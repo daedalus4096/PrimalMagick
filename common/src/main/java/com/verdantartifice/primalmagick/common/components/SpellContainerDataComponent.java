@@ -6,12 +6,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.spells.SpellManager;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.platform.Services;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -201,10 +199,6 @@ public record SpellContainerDataComponent(int baseCapacity, @NotNull Optional<So
                     .map(SpellPackage::getDisplayName)
                     .orElse(Component.translatable("tooltip.primalmagick.none"));
             consumer.accept(Component.translatable("tooltip.primalmagick.spells.short_wand_header", activeSpellName));
-
-            // FIXME Only show under correct circumstances
-            // Add more info tooltip
-            consumer.accept(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         }
     }
 }

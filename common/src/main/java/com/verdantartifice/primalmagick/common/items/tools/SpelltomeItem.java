@@ -1,26 +1,15 @@
 package com.verdantartifice.primalmagick.common.items.tools;
 
-import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.MoreInfoDataComponent;
 import com.verdantartifice.primalmagick.common.components.SpellContainerDataComponent;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
-import com.verdantartifice.primalmagick.common.spells.SpellManager;
-import com.verdantartifice.primalmagick.platform.Services;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.Equippable;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.function.Consumer;
 
 public abstract class SpelltomeItem extends Item implements ITieredDevice {
     private final DeviceTier tier;
@@ -28,7 +17,8 @@ public abstract class SpelltomeItem extends Item implements ITieredDevice {
     public SpelltomeItem(DeviceTier tier, Item.Properties pProperties) {
         super(pProperties
                 .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.OFFHAND).setDamageOnHurt(false).setEquipSound(SoundsPM.PAGE.getHolder()).build())
-                .component(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.emptyContainer(getSpellCapacity(tier))));
+                .component(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.emptyContainer(getSpellCapacity(tier)))
+                .component(DataComponentsPM.MORE_INFO.get(), MoreInfoDataComponent.INSTANCE));
         this.tier = tier;
     }
 
@@ -44,14 +34,5 @@ public abstract class SpelltomeItem extends Item implements ITieredDevice {
             case FORBIDDEN -> 3;
             case HEAVENLY, CREATIVE -> 4;
         };
-    }
-
-    @Override
-    public void appendHoverText(@NotNull ItemStack pStack, @NotNull TooltipContext pContext, @NotNull TooltipDisplay pTooltipDisplay, @NotNull Consumer<Component> pTooltipComponents, @NotNull TooltipFlag pTooltipFlag) {
-        boolean showDetails = Services.PLATFORM.isClientDist() && ClientUtils.hasShiftDown();
-        if (!showDetails) {
-            // Add more info tooltip
-            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
-        }
     }
 }

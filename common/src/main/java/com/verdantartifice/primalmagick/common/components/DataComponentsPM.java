@@ -62,6 +62,7 @@ public class DataComponentsPM {
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ManaStorageDataComponent>> MANA_STORAGE = register("mana_storage", builder -> builder.persistent(ManaStorageDataComponent.CODEC).networkSynchronized(ManaStorageDataComponent.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<SpellContainerDataComponent>> SPELL_CONTAINER = register("spell_container", builder -> builder.persistent(SpellContainerDataComponent.codec()).networkSynchronized(SpellContainerDataComponent.streamCodec()));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<MoreInfoDataComponent>> MORE_INFO = register("more_info", builder -> builder.persistent(MoreInfoDataComponent.CODEC).networkSynchronized(MoreInfoDataComponent.STREAM_CODEC));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> WAND_USE_POSITION = register("wand_use_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_PRIMARY_POSITION = register("dowsing_primary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));

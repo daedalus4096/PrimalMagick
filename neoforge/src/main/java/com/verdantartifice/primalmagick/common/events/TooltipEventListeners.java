@@ -20,5 +20,6 @@ public class TooltipEventListeners {
         // FIXME Abstract this event listener into common code
         event.registerAppender(TooltipLocation.POST_CUSTOM, TooltipAppender.createComponentAppender(DataComponentsPM.MANA_STORAGE.get()));
         event.registerAppender(TooltipLocation.POST_CUSTOM, TooltipAppender.createComponentAppender(DataComponentsPM.SPELL_CONTAINER.get()));
+        event.registerAppender(TooltipLocation.POST_CUSTOM, TooltipAppender.createComponentAppender(DataComponentsPM.MORE_INFO.get()));
     }
 }

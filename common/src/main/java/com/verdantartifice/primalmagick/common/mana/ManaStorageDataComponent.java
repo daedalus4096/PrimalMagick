@@ -288,9 +288,6 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
                     .filter(source -> source.isDiscovered(player))
                     .map(source -> this.getManaText(source, true).withStyle(source.getChatColor()))
                     .toList(), Component.literal("/")));
-
-            // Add more info tooltip
-//            retVal.add(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         }
         return retVal;
     }
