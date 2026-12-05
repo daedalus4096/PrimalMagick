@@ -68,15 +68,6 @@ public class ClientRenderEvents {
             Component levelComponent = Component.translatable("enchantment.level." + WardingModuleItem.getAttachedWardLevel(stack));
             tooltip.add(Component.translatable("tooltip.primalmagick.warded").append(CommonComponents.SPACE).append(levelComponent).withStyle(ChatFormatting.DARK_AQUA));
         }
-        
-        // Show a tooltip entry if the item has attached mana storage but is not a wand or mana orb; they have their own special tooltips
-        if (!(stack.getItem() instanceof IManaContainer)) {
-            ManaStorageDataComponent manaStorage = stack.get(DataComponentsPM.MANA_STORAGE.get());
-            if (manaStorage != null) {
-                Sources.getAllSorted().stream().filter(source -> source.isDiscovered(player) && manaStorage.allowed().contains(source)).forEach(source ->
-                        tooltip.add(Component.translatable("tooltip.primalmagick.source.mana_container", source.getNameText(), (manaStorage.manaStored(source) / 100.0D))));
-            }
-        }
     }
     
     public static void onRenderTooltipGatherComponents(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements) {
