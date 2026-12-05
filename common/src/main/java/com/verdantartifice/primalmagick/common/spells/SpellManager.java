@@ -236,43 +236,4 @@ public class SpellManager {
             return !entity.getType().getCategory().equals(MobCategory.MISC);
         }
     }
-    
-    @NotNull
-    public static List<Component> getSpellPackageDetailTooltip(@Nullable SpellPackage spell, @NotNull ItemStack spellSource, @Nullable Player player, boolean indent, HolderLookup.Provider registries) {
-        List<Component> retVal = new ArrayList<>();
-        Component leader = indent ? Component.literal("    ") : Component.literal("");
-        if (spell != null) {
-            ConfiguredSpellVehicle<?> vehicle = spell.vehicle();
-            if (vehicle != null) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.vehicle", vehicle.getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            }
-            
-            ConfiguredSpellPayload<?> payload = spell.payload();
-            if (payload != null) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.payload", payload.getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            }
-            
-            Optional<ConfiguredSpellMod<?>> primary = spell.primaryMod();
-            Optional<ConfiguredSpellMod<?>> secondary = spell.secondaryMod();
-            if (primary.isPresent() && primary.get().getComponent().isActive() && secondary.isPresent() && secondary.get().getComponent().isActive()) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.double", primary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries),
-                        secondary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            } else if (primary.isPresent() && primary.get().getComponent().isActive()) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.single", primary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            } else if (secondary.isPresent() && secondary.get().getComponent().isActive()) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.single", secondary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            }
-            
-            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.cooldown", COOLDOWN_FORMATTER.format(spell.getCooldownTicks() / 20.0D))));
-            
-            if (spellSource.getItem() instanceof AbstractWandItem wandItem && player != null && payload != null) {
-                // Scale the spell's centimana cost down to whole mana points for display
-                Source source = payload.getComponent().getSource();
-                SourceList baseCost = spell.getManaCost();
-                SourceList modifiedCost = IManaContainer.getModifiedCost(spellSource, player, baseCost, registries);
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mana_cost", modifiedCost.getScaledText(0.01D))));
-            }
-        }
-        return retVal;
-    }
 }

@@ -58,8 +58,11 @@ public class SpellScrollItem extends Item {
     @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull TooltipDisplay tooltipDisplay, @NotNull Consumer<Component> tooltip, @NotNull TooltipFlag flag) {
-        SpellManager.getSpellPackageDetailTooltip(this.getSpell(stack), stack, null, false, context.registries()).forEach(tooltip);
-        tooltip.accept(TOOLTIP);
+        SpellPackage spell = this.getSpell(stack);
+        if (spell != null) {
+            spell.getDetailTooltip(stack, context.registries(), null, false).forEach(tooltip);
+            tooltip.accept(TOOLTIP);
+        }
     }
 
     @Override
