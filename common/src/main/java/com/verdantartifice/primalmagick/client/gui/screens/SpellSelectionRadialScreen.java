@@ -7,11 +7,11 @@ import com.verdantartifice.primalmagick.client.gui.radial.IRadialMenuHost;
 import com.verdantartifice.primalmagick.client.gui.radial.ImageRadialMenuItem;
 import com.verdantartifice.primalmagick.client.gui.radial.RadialMenuItem;
 import com.verdantartifice.primalmagick.client.gui.radial.SpellPackageRadialMenuItem;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
 import com.verdantartifice.primalmagick.common.network.packets.misc.SetActiveSpellPacket;
 import com.verdantartifice.primalmagick.common.spells.SpellManager;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
-import com.verdantartifice.primalmagick.common.wands.ISpellContainer;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -40,8 +40,8 @@ public class SpellSelectionRadialScreen extends Screen {
     public SpellSelectionRadialScreen() {
         super(Component.empty());
         Minecraft mc = Minecraft.getInstance();
-        this.mainHandStack = (mc.player.getMainHandItem().getItem() instanceof ISpellContainer) ? mc.player.getMainHandItem() : ItemStack.EMPTY;
-        this.offHandStack = (mc.player.getOffhandItem().getItem() instanceof ISpellContainer) ? mc.player.getOffhandItem() : ItemStack.EMPTY;
+        this.mainHandStack = (mc.player.getMainHandItem().has(DataComponentsPM.SPELL_CONTAINER.get())) ? mc.player.getMainHandItem() : ItemStack.EMPTY;
+        this.offHandStack = (mc.player.getOffhandItem().has(DataComponentsPM.SPELL_CONTAINER.get())) ? mc.player.getOffhandItem() : ItemStack.EMPTY;
         this.menu = new GenericRadialMenu(mc, new IRadialMenuHost() {
             @Override
             public void renderTooltip(GuiGraphicsExtractor guiGraphics, ItemStack stack, int mouseX, int mouseY)
@@ -103,15 +103,15 @@ public class SpellSelectionRadialScreen extends Screen {
         
         ItemStack inMainHand = this.minecraft.player.getMainHandItem();
         ItemStack inOffHand = this.minecraft.player.getOffhandItem();
-        if (!(inMainHand.getItem() instanceof ISpellContainer) && !(inOffHand.getItem() instanceof ISpellContainer)) {
+        if (!(inMainHand.has(DataComponentsPM.SPELL_CONTAINER.get())) && !(inOffHand.has(DataComponentsPM.SPELL_CONTAINER.get()))) {
             this.mainHandStack = ItemStack.EMPTY;
             this.offHandStack = ItemStack.EMPTY;
         } else {
-            if (inMainHand.getItem() instanceof ISpellContainer && this.mainHandStack != inMainHand) {  // Reference comparison intended
+            if (inMainHand.has(DataComponentsPM.SPELL_CONTAINER.get()) && this.mainHandStack != inMainHand) {  // Reference comparison intended
                 this.mainHandStack = inMainHand;
                 this.needsRecheckSpells = true;
             }
-            if (inOffHand.getItem() instanceof ISpellContainer && this.offHandStack != inOffHand) {     // Reference comparison intended
+            if (inOffHand.has(DataComponentsPM.SPELL_CONTAINER.get()) && this.offHandStack != inOffHand) {     // Reference comparison intended
                 this.offHandStack = inOffHand;
                 this.needsRecheckSpells = true;
             }
@@ -144,7 +144,7 @@ public class SpellSelectionRadialScreen extends Screen {
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
         guiGraphics.pose().popMatrix();
 
-        if (this.mainHandStack.getItem() instanceof ISpellContainer || this.offHandStack.getItem() instanceof ISpellContainer) {
+        if (this.mainHandStack.has(DataComponentsPM.SPELL_CONTAINER.get()) || this.offHandStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
             if (this.needsRecheckSpells) {
                 // Create and add radial menu items
                 this.cachedMenuItems.clear();
@@ -176,7 +176,7 @@ public class SpellSelectionRadialScreen extends Screen {
     private boolean trySwitch(int slotNumber) {
         ItemStack inMainHand = this.minecraft.player.getMainHandItem();
         ItemStack inOffHand = this.minecraft.player.getOffhandItem();
-        if (!(inMainHand.getItem() instanceof ISpellContainer) && !(inOffHand.getItem() instanceof ISpellContainer)) {
+        if (!(inMainHand.has(DataComponentsPM.SPELL_CONTAINER.get())) && !(inOffHand.has(DataComponentsPM.SPELL_CONTAINER.get()))) {
             return false;
         }
         

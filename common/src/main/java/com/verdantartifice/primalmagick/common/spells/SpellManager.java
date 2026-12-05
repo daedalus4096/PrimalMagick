@@ -3,6 +3,8 @@ package com.verdantartifice.primalmagick.common.spells;
 import com.google.common.collect.ImmutableList;
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerCooldowns;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.SpellContainerDataComponent;
 import com.verdantartifice.primalmagick.common.entities.projectiles.SpellMineEntity;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.wands.AbstractWandItem;
@@ -20,7 +22,6 @@ import com.verdantartifice.primalmagick.common.spells.payloads.SpellPayloadType;
 import com.verdantartifice.primalmagick.common.spells.vehicles.ConfiguredSpellVehicle;
 import com.verdantartifice.primalmagick.common.spells.vehicles.SpellVehicleType;
 import com.verdantartifice.primalmagick.common.tags.EntityTypeTagsPM;
-import com.verdantartifice.primalmagick.common.wands.ISpellContainer;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
@@ -108,10 +109,11 @@ public class SpellManager {
     }
 
     public static void appendSpellListingText(@Nullable Player pPlayer, ItemStack pStack, Item.TooltipContext pContext, Consumer<Component> pTooltipComponents) {
-        if (pStack.getItem() instanceof ISpellContainer spellContainer) {
-            List<SpellPackage> spells = spellContainer.getSpells(pStack);
-            int activeIndex = spellContainer.getActiveSpellIndex(pStack);
-            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.wand_header", spellContainer.getSpellCapacityText(pStack)));
+        if (pStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
+            SpellContainerDataComponent spellContainer = pStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY);
+            List<SpellPackage> spells = spellContainer.spells();
+            int activeIndex = spellContainer.activeIndex();
+            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.wand_header", spellContainer.capacityText()));
             if (spells.isEmpty()) {
                 pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.none"));
             } else {
@@ -129,11 +131,10 @@ public class SpellManager {
     }
 
     public static void appendActiveSpellText(ItemStack pStack, Consumer<Component> pTooltipComponents) {
-        if (pStack.getItem() instanceof ISpellContainer spellContainer) {
-            SpellPackage activeSpell = spellContainer.getActiveSpell(pStack);
-            Component activeSpellName = (activeSpell == null) ?
-                    Component.translatable("tooltip.primalmagick.none") :
-                    activeSpell.getDisplayName();
+        if (pStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
+            Component activeSpellName = pStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeSpell()
+                    .map(SpellPackage::getDisplayName)
+                    .orElse(Component.translatable("tooltip.primalmagick.none"));
             pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.short_wand_header", activeSpellName));
         }
     }
@@ -142,15 +143,11 @@ public class SpellManager {
         ImmutableList.Builder<SpellPackage> builder = ImmutableList.builder();
         if (mainHandStack.getItem() instanceof IWand mainHandWand && offHandStack.getItem() instanceof IWand) {
             // If both hands are holding wands, then only return spells from the main hand
-            builder.addAll(mainHandWand.getSpells(mainHandStack));
+            builder.addAll(mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells());
         } else {
             // Otherwise, combine the spell lists of the two containers, if applicable
-            if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) {
-                builder.addAll(mainHandContainer.getSpells(mainHandStack));
-            }
-            if (offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-                builder.addAll(offHandContainer.getSpells(offHandStack));
-            }
+            builder.addAll(mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells());
+            builder.addAll(offHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells());
         }
         return builder.build();
     }
@@ -160,59 +157,52 @@ public class SpellManager {
     }
 
     public static int getActiveSpellIndex(@NotNull ItemStack mainHandStack, @NotNull ItemStack offHandStack) {
-        if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) {
-            int mainHandSelection = mainHandContainer.getActiveSpellIndex(mainHandStack);
-            if (mainHandSelection != ISpellContainer.OTHER_HAND_SELECTED) {
+        if (mainHandStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
+            int mainHandSelection = mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeIndex();
+            if (mainHandSelection != SpellContainerDataComponent.OTHER_HAND_SELECTED) {
                 return mainHandSelection;
             }
         }
-        if (offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-            int offHandSelection = offHandContainer.getActiveSpellIndex(offHandStack);
-            if (offHandSelection != ISpellContainer.OTHER_HAND_SELECTED) {
-                int padding = (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) ? mainHandContainer.getSpellCount(mainHandStack) : 0;
+        if (offHandStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
+            int offHandSelection = offHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeIndex();
+            if (offHandSelection != SpellContainerDataComponent.OTHER_HAND_SELECTED) {
+                int padding = mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells().size();
                 return offHandSelection + padding;
             }
         }
-        return ISpellContainer.NO_SPELL_SELECTED;
+        return SpellContainerDataComponent.NO_SPELL_SELECTED;
     }
 
     public static @Nullable SpellPackage getActiveSpell(@NotNull ItemStack mainHandStack, @NotNull ItemStack offHandStack) {
-        if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) {
-            SpellPackage activeSpell = mainHandContainer.getActiveSpell(mainHandStack);
-            if (activeSpell != null) {
-                return activeSpell;
-            }
-        }
-        if (offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-            return offHandContainer.getActiveSpell(offHandStack);
-        }
-        return null;
+        return mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeSpell()
+                .or(offHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY)::activeSpell)
+                .orElse(null);
     }
 
     public static boolean setActiveSpellIndex(@Nullable Player player, @NotNull ItemStack mainHandStack, @NotNull ItemStack offHandStack, int index) {
         boolean retVal = false;
-        if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer && offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-            int mainHandCount = mainHandContainer.getSpellCount(mainHandStack);
-            if (index == ISpellContainer.NO_SPELL_SELECTED) {
-                mainHandContainer.setActiveSpellIndex(mainHandStack, index);
-                offHandContainer.setActiveSpellIndex(offHandStack, index);
+        SpellContainerDataComponent mainHandComponent = mainHandStack.get(DataComponentsPM.SPELL_CONTAINER.get());
+        SpellContainerDataComponent offHandComponent = offHandStack.get(DataComponentsPM.SPELL_CONTAINER.get());
+        if (mainHandComponent != null && offHandComponent != null) {
+            int mainHandCount = mainHandComponent.spells().size();
+            if (index == SpellContainerDataComponent.NO_SPELL_SELECTED) {
+                mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
+                offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
                 retVal = true;
             } else if (index >= 0 && index < mainHandCount) {
-                mainHandContainer.setActiveSpellIndex(mainHandStack, index);
-                offHandContainer.setActiveSpellIndex(offHandStack, ISpellContainer.OTHER_HAND_SELECTED);
+                mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
+                offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(SpellContainerDataComponent.OTHER_HAND_SELECTED));
                 retVal = true;
-            } else if (index >= mainHandCount && index < mainHandCount + offHandContainer.getSpellCount(offHandStack)) {
-                mainHandContainer.setActiveSpellIndex(mainHandStack, ISpellContainer.OTHER_HAND_SELECTED);
-                offHandContainer.setActiveSpellIndex(offHandStack, index - mainHandCount);
+            } else if (index >= mainHandCount && index < mainHandCount + offHandComponent.spells().size()) {
+                mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(SpellContainerDataComponent.OTHER_HAND_SELECTED));
+                offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
                 retVal = true;
             }
-        } else if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer &&
-                (index == ISpellContainer.NO_SPELL_SELECTED || (index >= 0 && index < mainHandContainer.getSpellCount(mainHandStack)))) {
-            mainHandContainer.setActiveSpellIndex(mainHandStack, index);
+        } else if (mainHandComponent != null && (index == SpellContainerDataComponent.NO_SPELL_SELECTED || (index >= 0 && index < mainHandComponent.spells().size()))) {
+            mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
             retVal = true;
-        } else if (offHandStack.getItem() instanceof ISpellContainer offHandContainer &&
-                (index == ISpellContainer.NO_SPELL_SELECTED || (index >= 0 && index < offHandContainer.getSpellCount(offHandStack)))) {
-            offHandContainer.setActiveSpellIndex(offHandStack, index);
+        } else if (offHandComponent != null && (index == SpellContainerDataComponent.NO_SPELL_SELECTED || (index >= 0 && index < offHandComponent.spells().size()))) {
+            offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
             retVal = true;
         }
 

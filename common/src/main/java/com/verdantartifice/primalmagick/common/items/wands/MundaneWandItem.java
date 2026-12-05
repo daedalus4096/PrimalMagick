@@ -1,18 +1,12 @@
 package com.verdantartifice.primalmagick.common.items.wands;
 
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.spells.SpellPackage;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Collections;
-import java.util.List;
 
 /**
  * Item definition for a mundane wand.  Unlike modular wands, mundane wands cannot be inscribed with
@@ -53,62 +47,8 @@ public abstract class MundaneWandItem extends AbstractWandItem {
     }
 
     @Override
-    public @NotNull List<SpellPackage> getSpells(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return Collections.emptyList();
-    }
-    
-    @Override
-    public int getSpellCount(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return 0;
-    }
-    
-    @Override
-    public Component getSpellCapacityText(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return Component.literal("0");
-    }
-
-    @Override
-    public int getActiveSpellIndex(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return -1;
-    }
-    
-    @Override
-    public SpellPackage getActiveSpell(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return null;
-    }
-
-    @Override
-    public boolean setActiveSpellIndex(ItemStack stack, int index) {
-        // Mundane wands can't carry spells
-        return false;
-    }
-    
-    @Override
-    public boolean canAddSpell(ItemStack stack, SpellPackage spell) {
-        // Mundane wands can't carry spells
-        return false;
-    }
-
-    @Override
-    public boolean addSpell(ItemStack stack, SpellPackage spell) {
-        // Mundane wands can't carry spells
-        return false;
-    }
-
-    @Override
-    public void clearSpells(ItemStack stack) {
-        // Mundane wands can't carry spells
-    }
-
-    @Override
     public boolean isGlamoured(@NotNull ItemStack stack) {
         // Mundane wands can't have glamours applied
         return false;
     }
-
 }

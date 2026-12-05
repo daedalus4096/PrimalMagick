@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.test.spells;
 
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.SpellContainerDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.wands.AbstractWandItem;
 import com.verdantartifice.primalmagick.common.research.ResearchDisciplines;
@@ -51,8 +53,11 @@ public class WandSpellcastTests extends AbstractBaseTest {
                 .build();
 
         // Cast the spell
-        assertTrue(helper, wand.addSpell(wandStack, spellPackage), "Spell was not added to the wand");
-        assertTrue(helper, wand.setActiveSpellIndex(wandStack, 0), "Spell was not set to active");
+        var spellContainer = wandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY,
+                container -> container.addSpell(spellPackage));
+        assertTrue(helper, spellContainer != null, "Spell container was null after update");
+        assertTrue(helper, spellContainer.spells().contains(spellPackage), "Spell was not added to the wand");
+        assertTrue(helper, spellContainer.activeSpell().isPresent() && spellContainer.activeSpell().get().equals(spellPackage), "Spell was not set to active");
         var result = wand.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         assertTrue(helper, result.consumesAction(), "Wand use result was not a success");
 

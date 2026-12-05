@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * 
  * @author Daedalus4096
  */
-public interface IWand extends ISpellContainer, IManaContainer {
+public interface IWand extends IManaContainer {
     /**
      * Get the amount of centimana to siphon from a mana font when channeling it.
      * 
