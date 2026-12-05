@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.items.tools;
 
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
@@ -10,6 +9,7 @@ import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.WandGem;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -95,12 +95,6 @@ public abstract class ManaOrbItem extends Item implements ITieredDevice, IManaCo
     @Override
     public void setMana(@NotNull ItemStack stack, @NotNull Source source, int amount) {
         stack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, mana -> mana.withStored(source, amount));
-    }
-
-    @Override
-    public int getBaseCostModifier(@Nullable ItemStack stack) {
-        // As mana orbs don't have wand cores, they don't provide a wand core discount to anything
-        return 0;
     }
 
     @Override

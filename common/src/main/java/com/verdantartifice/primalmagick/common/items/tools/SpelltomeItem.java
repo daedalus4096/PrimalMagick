@@ -48,15 +48,8 @@ public abstract class SpelltomeItem extends Item implements ITieredDevice {
 
     @Override
     public void appendHoverText(@NotNull ItemStack pStack, @NotNull TooltipContext pContext, @NotNull TooltipDisplay pTooltipDisplay, @NotNull Consumer<Component> pTooltipComponents, @NotNull TooltipFlag pTooltipFlag) {
-        Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
         boolean showDetails = Services.PLATFORM.isClientDist() && ClientUtils.hasShiftDown();
-        if (showDetails) {
-            // Add inscribed spell listing
-            SpellManager.appendSpellListingText(player, pStack, pContext, pTooltipComponents);
-        } else {
-            // Add active spell
-            SpellManager.appendActiveSpellText(pStack, pTooltipComponents);
-
+        if (!showDetails) {
             // Add more info tooltip
             pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         }

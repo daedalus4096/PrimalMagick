@@ -5,6 +5,7 @@ import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -36,21 +37,21 @@ public abstract class AbstractDamageSpellPayload<T extends AbstractDamageSpellPa
         return PROPERTIES.get();
     }
 
-    protected float getBaseDamage(SpellPackage spell, @Nullable ItemStack spellSource, @Nullable LivingEntity caster, HolderLookup.Provider registries) {
-        return 4.0F + (3.0F * this.getModdedPropertyValue(SpellPropertiesPM.POWER.get(), spell, spellSource, caster, registries));
+    protected float getBaseDamage(SpellPackage spell, @Nullable DataComponentGetter sourceComponents, @Nullable LivingEntity caster, HolderLookup.Provider registries) {
+        return 4.0F + (3.0F * this.getModdedPropertyValue(SpellPropertiesPM.POWER.get(), spell, sourceComponents, caster, registries));
     }
     
     /**
      * Compute the total amount of damage to be done by this payload.
      *
-     * @param target the target entity being damaged
-     * @param spell the spell package containing this payload
-     * @param spellSource the wand or scroll containing the spell package
-     * @param caster the entity casting the spell
+     * @param target           the target entity being damaged
+     * @param spell            the spell package containing this payload
+     * @param sourceComponents the wand or scroll containing the spell package
+     * @param caster           the entity casting the spell
      * @return the total amount of damage to be done
      */
-    protected float getTotalDamage(Entity target, SpellPackage spell, @Nullable ItemStack spellSource, @Nullable LivingEntity caster, HolderLookup.Provider registries) {
-        float damage = this.getBaseDamage(spell, spellSource, caster, registries);
+    protected float getTotalDamage(Entity target, SpellPackage spell, @Nullable DataComponentGetter sourceComponents, @Nullable LivingEntity caster, HolderLookup.Provider registries) {
+        float damage = this.getBaseDamage(spell, sourceComponents, caster, registries);
         if (target instanceof Player) {
             // Spells do half damage against other players
             damage *= 0.5F;
@@ -90,7 +91,7 @@ public abstract class AbstractDamageSpellPayload<T extends AbstractDamageSpellPa
         this.applySecondaryEffects(target, burstPoint, spell, world, caster, spellSource);
     }
     
-    protected void applySecondaryEffects(@Nullable HitResult target, @Nullable Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, @Nullable ItemStack spellSource) {
+    protected void applySecondaryEffects(@Nullable HitResult target, @Nullable Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, @Nullable DataComponentGetter sourceComponents) {
         // Do nothing by default
     }
 }

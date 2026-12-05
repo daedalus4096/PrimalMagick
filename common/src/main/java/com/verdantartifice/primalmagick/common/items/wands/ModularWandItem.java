@@ -12,6 +12,7 @@ import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
 import com.verdantartifice.primalmagick.common.wands.WandGem;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -53,17 +54,7 @@ public abstract class ModularWandItem extends AbstractWandItem {
             return gem.getCapacity();
         }
     }
-    
-    @Override
-    public int getBaseCostModifier(ItemStack stack) {
-        // The base mana cost modifier of a wand is determined by its cap
-        if (stack == null || !stack.has(DataComponentsPM.MODULAR_WAND.get())) {
-            return 0;
-        } else {
-            return stack.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC).composition().cap().getBaseCostModifier();
-        }
-    }
-    
+
     @Override
     public int getSiphonAmount(ItemStack stack) {
         // The siphon amount of a wand is determined by its cap

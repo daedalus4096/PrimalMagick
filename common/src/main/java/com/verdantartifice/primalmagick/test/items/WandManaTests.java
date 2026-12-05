@@ -4,6 +4,7 @@ import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
@@ -109,7 +110,7 @@ public class WandManaTests extends AbstractBaseTest {
         final int startingRealMana = 10;
         final int startingCentimana = 100 * startingRealMana;
         final int consumedCentimana = 100;
-        final int finalCost = wand.getModifiedCost(wandStack, player, source, consumedCentimana, helper.getLevel().registryAccess());
+        final int finalCost = IManaContainer.getModifiedCost(wandStack, player, source, consumedCentimana, helper.getLevel().registryAccess());
         final int expectedCentimana = startingCentimana - finalCost;
 
         // Add a point of real mana to the wand
@@ -154,7 +155,7 @@ public class WandManaTests extends AbstractBaseTest {
         final int startingRealMana = 10;
         final int startingCentimana = 100 * startingRealMana;
         final int consumedCentimana = 100;
-        final int finalCost = wand.getModifiedCost(wandStack, player, source, consumedCentimana, helper.getLevel().registryAccess());
+        final int finalCost = IManaContainer.getModifiedCost(wandStack, player, source, consumedCentimana, helper.getLevel().registryAccess());
         final int expectedCentimana = startingCentimana - finalCost;
 
         // Add a point of real mana to the wand for each source
@@ -254,7 +255,7 @@ public class WandManaTests extends AbstractBaseTest {
 
         final int startingRealMana = 10;
         final int startingCentimana = 100 * startingRealMana;
-        final double costModifier = 1 + (wand.getTotalCostModifier(wandStack, player, source, helper.getLevel().registryAccess()) / 100D);
+        final double costModifier = 1 + (IManaContainer.getTotalCostModifier(wandStack, player, source, helper.getLevel().registryAccess()) / 100D);
         final int exactCentimana = (int)(startingCentimana * costModifier);
         final int lessCentimana = exactCentimana - 10;
         final int greaterCentimana = exactCentimana + 10;
@@ -281,7 +282,7 @@ public class WandManaTests extends AbstractBaseTest {
 
         final int startingRealMana = 10;
         final int startingCentimana = startingRealMana * 100;
-        final double costModifier = 1 + (wand.getTotalCostModifier(wandStack, player, source, helper.getLevel().registryAccess()) / 100D);
+        final double costModifier = 1 + (IManaContainer.getTotalCostModifier(wandStack, player, source, helper.getLevel().registryAccess()) / 100D);
         final int modifiedCentimana = (int)(startingCentimana * costModifier);
 
         // Add some real mana to the wand for all sources except the test source

@@ -14,6 +14,7 @@ import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.wands.ModularWandItem;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
@@ -49,7 +50,7 @@ public class AttunementTests extends AbstractBaseTest {
 
         // Confirm that all sources have neither a discount nor penalty before attunement grant
         Sources.streamSorted().forEach(s -> {
-            int actual = wandItem.getTotalCostModifier(wandStack, player, s, helper.getLevel().registryAccess());
+            int actual = IManaContainer.getTotalCostModifier(wandStack, player, s, helper.getLevel().registryAccess());
             assertTrue(helper, actual == 20, "Base wand cost modifier is not as expected for source " + s.getId());
         });
 
@@ -59,7 +60,7 @@ public class AttunementTests extends AbstractBaseTest {
         // Confirm that the tested source has a 5% discount while all others are unmodified
         Sources.streamSorted().forEach(s -> {
             int expected = s.equals(source) ? 25 : 20;
-            int actual = wandItem.getTotalCostModifier(wandStack, player, s, helper.getLevel().registryAccess());
+            int actual = IManaContainer.getTotalCostModifier(wandStack, player, s, helper.getLevel().registryAccess());
             assertTrue(helper, actual == expected, "Final wand cost modifier is not as expected for source " + s.getId() + ": " + actual);
         });
 

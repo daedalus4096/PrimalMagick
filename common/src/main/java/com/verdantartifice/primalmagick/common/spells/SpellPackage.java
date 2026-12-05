@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.spells;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.common.items.wands.AbstractWandItem;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.spells.mods.AbstractSpellMod;
@@ -13,7 +14,9 @@ import com.verdantartifice.primalmagick.common.spells.vehicles.ConfiguredSpellVe
 import com.verdantartifice.primalmagick.common.stats.ExpertiseManager;
 import com.verdantartifice.primalmagick.common.stats.StatsManager;
 import com.verdantartifice.primalmagick.common.stats.StatsPM;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -30,9 +33,13 @@ import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -46,6 +53,7 @@ import java.util.Optional;
  * @see com.verdantartifice.primalmagick.common.spells.mods.ISpellMod
  */
 public record SpellPackage(String name, ConfiguredSpellVehicle<?> vehicle, ConfiguredSpellPayload<?> payload, Optional<ConfiguredSpellMod<?>> primaryMod, Optional<ConfiguredSpellMod<?>> secondaryMod) {
+    private static final DecimalFormat COOLDOWN_FORMATTER = new DecimalFormat("#######.##");
     private static final int BASE_COOLDOWN_TICKS = 30;
     private static final Logger LOGGER = LogManager.getLogger();
     
@@ -200,6 +208,44 @@ public record SpellPackage(String name, ConfiguredSpellVehicle<?> vehicle, Confi
             return this.payload.getComponent().getSource().getImage();
         }
         return null;
+    }
+
+    @NotNull
+    public List<Component> getDetailTooltip(@NotNull DataComponentGetter dataComponentGetter, @NotNull HolderLookup.Provider registries, @Nullable Player player, boolean indent) {
+        List<Component> retVal = new ArrayList<>();
+        Component leader = indent ? Component.literal("    ") : Component.literal("");
+
+        ConfiguredSpellVehicle<?> vehicle = this.vehicle;
+        if (vehicle != null) {
+            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.vehicle", vehicle.getComponent().getDetailTooltip(this, dataComponentGetter, null, registries))));
+        }
+
+        ConfiguredSpellPayload<?> payload = this.payload;
+        if (payload != null) {
+            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.payload", payload.getComponent().getDetailTooltip(this, dataComponentGetter, null, registries))));
+        }
+
+        Optional<ConfiguredSpellMod<?>> primary = this.primaryMod;
+        Optional<ConfiguredSpellMod<?>> secondary = this.secondaryMod;
+        if (primary.isPresent() && primary.get().getComponent().isActive() && secondary.isPresent() && secondary.get().getComponent().isActive()) {
+            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.double", primary.get().getComponent().getDetailTooltip(this, dataComponentGetter, null, registries),
+                    secondary.get().getComponent().getDetailTooltip(this, dataComponentGetter, null, registries))));
+        } else if (primary.isPresent() && primary.get().getComponent().isActive()) {
+            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.single", primary.get().getComponent().getDetailTooltip(this, dataComponentGetter, null, registries))));
+        } else if (secondary.isPresent() && secondary.get().getComponent().isActive()) {
+            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.single", secondary.get().getComponent().getDetailTooltip(this, dataComponentGetter, null, registries))));
+        }
+
+        retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.cooldown", COOLDOWN_FORMATTER.format(this.getCooldownTicks() / 20.0D))));
+
+        if (player != null && payload != null) {
+            // Scale the spell's centimana cost down to whole mana points for display
+            SourceList baseCost = this.getManaCost();
+            SourceList modifiedCost = IManaContainer.getModifiedCost(dataComponentGetter, player, baseCost, registries);
+            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mana_cost", modifiedCost.getScaledText(0.01D))));
+        }
+
+        return retVal;
     }
     
     public static Builder builder() {

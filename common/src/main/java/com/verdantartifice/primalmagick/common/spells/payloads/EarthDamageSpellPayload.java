@@ -14,11 +14,11 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -65,7 +65,7 @@ public class EarthDamageSpellPayload extends AbstractDamageSpellPayload<EarthDam
     }
     
     @Override
-    protected void applySecondaryEffects(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource) {
+    protected void applySecondaryEffects(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, DataComponentGetter sourceComponents) {
         if (target != null && target.getType() == HitResult.Type.ENTITY) {
             EntityHitResult entityTarget = (EntityHitResult)target;
             if (entityTarget.getEntity() instanceof LivingEntity livingTarget) {
@@ -79,7 +79,7 @@ public class EarthDamageSpellPayload extends AbstractDamageSpellPayload<EarthDam
                     Vec3 knockbackSource = burstPoint == null || burstPoint.equals(target.getLocation()) ? caster.getEyePosition(1.0F) : burstPoint;
                     knockbackVec = target.getLocation().subtract(knockbackSource).scale(-1.0D).normalize();
                 }
-                livingTarget.knockback(0.25F * this.getTotalDamage(entityTarget.getEntity(), spell, spellSource, null, world.registryAccess()), knockbackVec.x, knockbackVec.z);
+                livingTarget.knockback(0.25F * this.getTotalDamage(entityTarget.getEntity(), spell, sourceComponents, null, world.registryAccess()), knockbackVec.x, knockbackVec.z);
             }
         }
     }
@@ -96,7 +96,7 @@ public class EarthDamageSpellPayload extends AbstractDamageSpellPayload<EarthDam
     }
 
     @Override
-    public Component getDetailTooltip(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return Component.translatable("spells.primalmagick.payload." + this.getPayloadType() + ".detail_tooltip", DECIMAL_FORMATTER.format(this.getBaseDamage(spell, spellSource, null, registries)));
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.payload." + this.getPayloadType() + ".detail_tooltip", DECIMAL_FORMATTER.format(this.getBaseDamage(spell, sourceComponents, null, registries)));
     }
 }

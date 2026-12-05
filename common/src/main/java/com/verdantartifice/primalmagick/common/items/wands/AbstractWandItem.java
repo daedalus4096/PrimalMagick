@@ -15,6 +15,7 @@ import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellManager;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.wands.IInteractWithWand;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.common.wands.ManaManager;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -82,14 +83,11 @@ public abstract class AbstractWandItem extends Item implements IWand {
                 // Only include a mana source in the listing if it's been discovered
                 if (source.isDiscovered(player)) {
                     Component nameComp = source.getNameText();
-                    int modifier = this.getTotalCostModifier(stack, player, source, context.registries());
+                    int modifier = IManaContainer.getTotalCostModifier(stack, player, source, context.registries());
                     Component line = Component.translatable("tooltip.primalmagick.source.mana", nameComp, this.getManaText(stack, source, false), this.getMaxManaText(stack, source), modifier);
                     tooltip.accept(line);
                 }
             }
-            
-            // Add inscribed spell listing
-            SpellManager.appendSpellListingText(player, stack, context, tooltip);
         } else {
             // Add mana summary
             boolean first = true;
@@ -107,10 +105,7 @@ public abstract class AbstractWandItem extends Item implements IWand {
                 }
             }
             tooltip.accept(summaryText);
-            
-            // Add active spell
-            SpellManager.appendActiveSpellText(stack, tooltip);
-            
+
             // Add more info tooltip
             tooltip.accept(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         }

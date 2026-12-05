@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.client.gui.widgets;
 
 import com.google.common.collect.ImmutableList;
 import com.verdantartifice.primalmagick.common.sources.Source;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -35,7 +36,7 @@ public class ManaCostWidget extends AbstractSourceWidget {
     protected int getModifiedAmount() {
         Minecraft mc = Minecraft.getInstance();
         ItemStack wandStack = this.wandStackSupplier.get();
-        return wandStack.getItem() instanceof IWand wand ? wand.getModifiedCost(wandStack, this.player, this.source, this.getAmount(), mc.level.registryAccess()) : this.getAmount();
+        return wandStack.getItem() instanceof IWand ? IManaContainer.getModifiedCost(wandStack, this.player, this.source, this.getAmount(), mc.level.registryAccess()) : this.getAmount();
     }
 
     protected boolean hasModifiedAmount() {

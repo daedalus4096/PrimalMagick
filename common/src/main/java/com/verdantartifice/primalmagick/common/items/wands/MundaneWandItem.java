@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.common.items.wands;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.sources.Source;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -32,12 +33,6 @@ public abstract class MundaneWandItem extends AbstractWandItem {
     public int getMaxMana(ItemStack stack, @Nullable Source source) {
         // With no gem, a mundane wand's mana capacity is low and fixed
         return MAX_MANA;
-    }
-    
-    @Override
-    public int getBaseCostModifier(ItemStack stack) {
-        // With no cap, a mundane wand gets no bonus to mana effectiveness
-        return 0;
     }
 
     @Override

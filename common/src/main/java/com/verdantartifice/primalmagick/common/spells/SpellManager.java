@@ -22,10 +22,12 @@ import com.verdantartifice.primalmagick.common.spells.payloads.SpellPayloadType;
 import com.verdantartifice.primalmagick.common.spells.vehicles.ConfiguredSpellVehicle;
 import com.verdantartifice.primalmagick.common.spells.vehicles.SpellVehicleType;
 import com.verdantartifice.primalmagick.common.tags.EntityTypeTagsPM;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -105,37 +107,6 @@ public class SpellManager {
             player.getCooldowns().addCooldown(ItemsPM.MUNDANE_WAND.getId(), durationTicks);
             player.getCooldowns().addCooldown(ItemsPM.MODULAR_WAND.getId(), durationTicks);
             player.getCooldowns().addCooldown(ItemsPM.MODULAR_STAFF.getId(), durationTicks);
-        }
-    }
-
-    public static void appendSpellListingText(@Nullable Player pPlayer, ItemStack pStack, Item.TooltipContext pContext, Consumer<Component> pTooltipComponents) {
-        if (pStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
-            SpellContainerDataComponent spellContainer = pStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY);
-            List<SpellPackage> spells = spellContainer.spells();
-            int activeIndex = spellContainer.activeIndex();
-            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.wand_header", spellContainer.capacityText()));
-            if (spells.isEmpty()) {
-                pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.none"));
-            } else {
-                for (int index = 0; index < spells.size(); index++) {
-                    SpellPackage spell = spells.get(index);
-                    if (index == activeIndex) {
-                        pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.name_selected", spell.getDisplayName()));
-                        SpellManager.getSpellPackageDetailTooltip(spell, pStack, pPlayer, true, pContext.registries()).forEach(pTooltipComponents);
-                    } else {
-                        pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.name_unselected", spell.getDisplayName()));
-                    }
-                }
-            }
-        }
-    }
-
-    public static void appendActiveSpellText(ItemStack pStack, Consumer<Component> pTooltipComponents) {
-        if (pStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
-            Component activeSpellName = pStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeSpell()
-                    .map(SpellPackage::getDisplayName)
-                    .orElse(Component.translatable("tooltip.primalmagick.none"));
-            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.short_wand_header", activeSpellName));
         }
     }
 
@@ -298,7 +269,7 @@ public class SpellManager {
                 // Scale the spell's centimana cost down to whole mana points for display
                 Source source = payload.getComponent().getSource();
                 SourceList baseCost = spell.getManaCost();
-                SourceList modifiedCost = wandItem.getModifiedCost(spellSource, player, baseCost, registries);
+                SourceList modifiedCost = IManaContainer.getModifiedCost(spellSource, player, baseCost, registries);
                 retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mana_cost", modifiedCost.getScaledText(0.01D))));
             }
         }

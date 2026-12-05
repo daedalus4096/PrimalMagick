@@ -12,6 +12,7 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration
 import com.verdantartifice.primalmagick.common.util.VectorUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
@@ -96,21 +97,21 @@ public class ForkSpellMod extends AbstractSpellMod<ForkSpellMod> {
         return retVal;
     }
     
-    protected int getForkCount(SpellPackage spell, ItemStack spellSource) {
+    protected int getForkCount(SpellPackage spell, DataComponentGetter sourceComponents) {
         return spell.getMod(SpellModsPM.FORK.get()).orElseThrow().getPropertyValue(SpellPropertiesPM.FORKS.get());
     }
     
-    protected int getSpreadDegrees(SpellPackage spell, ItemStack spellSource) {
+    protected int getSpreadDegrees(SpellPackage spell, DataComponentGetter sourceComponents) {
         int precision = spell.getMod(SpellModsPM.FORK.get()).orElseThrow().getPropertyValue(SpellPropertiesPM.PRECISION.get());
         return 10 + (15 * (5 - precision));  // 85, 70, 55, 40, 25, 10 degrees max from the given direction
     }
     
-    protected String getSpreadDegreesText(SpellPackage spell, ItemStack spellSource) {
-        return "" + this.getSpreadDegrees(spell, spellSource) + "\u00B0";
+    protected String getSpreadDegreesText(SpellPackage spell, DataComponentGetter sourceComponents) {
+        return this.getSpreadDegrees(spell, sourceComponents) + "\u00B0";
     }
 
     @Override
-    public Component getDetailTooltip(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return Component.translatable("spells.primalmagick.mod." + this.getModType() + ".detail_tooltip", this.getForkCount(spell, spellSource), this.getSpreadDegreesText(spell, spellSource));
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.mod." + this.getModType() + ".detail_tooltip", this.getForkCount(spell, sourceComponents), this.getSpreadDegreesText(spell, sourceComponents));
     }
 }

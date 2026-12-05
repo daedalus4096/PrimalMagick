@@ -11,6 +11,7 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.payloads.SpellPayloadType;
 import com.verdantartifice.primalmagick.common.spells.vehicles.TouchSpellVehicle;
 import com.verdantartifice.primalmagick.common.stats.ExpertiseManager;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -66,7 +67,7 @@ public class WandSpellcastTests extends AbstractBaseTest {
         Sources.getAll().forEach(s -> {
             final int maxWandMana = wand.getMaxMana(wandStack, s);
             final int consumedCentimana = spellCost.getAmount(s);
-            final int finalCost = wand.getModifiedCost(wandStack, player, s, consumedCentimana, helper.getLevel().registryAccess());
+            final int finalCost = IManaContainer.getModifiedCost(wandStack, player, s, consumedCentimana, helper.getLevel().registryAccess());
             final int expectedCentimana = maxWandMana - finalCost;
             assertValueEqual(helper, wand.getMana(wandStack, s), expectedCentimana, "Final wand mana for " + s.getId());
         });

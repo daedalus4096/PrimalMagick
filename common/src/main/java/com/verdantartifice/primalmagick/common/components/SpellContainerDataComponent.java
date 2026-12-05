@@ -4,21 +4,31 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.sources.Source;
+import com.verdantartifice.primalmagick.common.spells.SpellManager;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
+import com.verdantartifice.primalmagick.platform.Services;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipProvider;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -30,7 +40,7 @@ import java.util.stream.Collectors;
  * @param activeIndex the list index of the currently selected spell in this container, if any
  * @author Daedalus4096
  */
-public record SpellContainerDataComponent(int baseCapacity, @NotNull Optional<Source> bonusCapacitySource, @NotNull List<SpellPackage> spells, int activeIndex) {
+public record SpellContainerDataComponent(int baseCapacity, @NotNull Optional<Source> bonusCapacitySource, @NotNull List<SpellPackage> spells, int activeIndex) implements TooltipProvider {
     public static Codec<SpellContainerDataComponent> codec() {
         return RecordCodecBuilder.create(instance -> instance.group(
                 Codec.INT.fieldOf("baseCapacity").forGetter(SpellContainerDataComponent::baseCapacity),
@@ -161,6 +171,40 @@ public record SpellContainerDataComponent(int baseCapacity, @NotNull Optional<So
             return this.withSpells(ImmutableList.<SpellPackage>builder().addAll(this.spells).add(spell).build()).withActiveIndex(newIndex);
         } else {
             return this;
+        }
+    }
+
+    @Override
+    public void addToTooltip(@NotNull Item.TooltipContext tooltipContext, @NotNull Consumer<Component> consumer,
+                             @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
+        Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
+        boolean showDetails = Services.PLATFORM.isClientDist() && ClientUtils.hasShiftDown();
+        if (showDetails) {
+            // Add inscribed spell listing
+            consumer.accept(Component.translatable("tooltip.primalmagick.spells.wand_header", this.capacityText()));
+            if (this.spells.isEmpty()) {
+                consumer.accept(Component.translatable("tooltip.primalmagick.spells.none"));
+            } else {
+                for (int index = 0; index < this.spells.size(); index++) {
+                    SpellPackage spell = this.spells.get(index);
+                    if (index == this.activeIndex) {
+                        consumer.accept(Component.translatable("tooltip.primalmagick.spells.name_selected", spell.getDisplayName()));
+                        spell.getDetailTooltip(dataComponentGetter, tooltipContext.registries(), player, true).forEach(consumer);
+                    } else {
+                        consumer.accept(Component.translatable("tooltip.primalmagick.spells.name_unselected", spell.getDisplayName()));
+                    }
+                }
+            }
+        } else {
+            // Add active spell
+            Component activeSpellName = this.activeSpell()
+                    .map(SpellPackage::getDisplayName)
+                    .orElse(Component.translatable("tooltip.primalmagick.none"));
+            consumer.accept(Component.translatable("tooltip.primalmagick.spells.short_wand_header", activeSpellName));
+
+            // FIXME Only show under correct circumstances
+            // Add more info tooltip
+            consumer.accept(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         }
     }
 }

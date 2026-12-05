@@ -8,8 +8,13 @@ import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipProvider;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -17,6 +22,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 
 /**
  * Data component for items that can carry a charge of mana, such as wands or warded armor.
@@ -28,7 +34,7 @@ import java.util.Set;
  * @param allowed which sources the component allows to be stored
  * @author Daedalus4096
  */
-public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, int maxExtract, SourceList manaStored, Set<Source> allowed) {
+public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, int maxExtract, SourceList manaStored, Set<Source> allowed) implements TooltipProvider {
     public static final Codec<ManaStorageDataComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             SourceList.CODEC.fieldOf("manaCapacity").forGetter(cap -> cap.manaCapacity),
             Codec.INT.fieldOf("maxReceive").forGetter(cap -> cap.maxReceive),
@@ -184,5 +190,11 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
 
     public boolean canExtract(@NotNull Source source) {
         return this.allowed.contains(source) && this.maxExtract > 0 && this.manaStored.getAmount(source) > 0;
+    }
+
+    @Override
+    public void addToTooltip(@NotNull Item.TooltipContext tooltipContext, @NotNull Consumer<Component> consumer,
+                             @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
+
     }
 }
