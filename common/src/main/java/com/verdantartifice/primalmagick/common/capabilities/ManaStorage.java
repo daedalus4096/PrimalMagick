@@ -3,7 +3,8 @@ package com.verdantartifice.primalmagick.common.capabilities;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
@@ -33,7 +34,8 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
             Codec.INT.fieldOf("maxReceive").forGetter(cap -> cap.maxReceive),
             Codec.INT.fieldOf("maxExtract").forGetter(cap -> cap.maxExtract),
             SourceList.CODEC.fieldOf("mana").forGetter(cap -> cap.mana),
-            Source.CODEC.listOf().fieldOf("allowedSources").<Set<Source>>xmap(HashSet::new, ArrayList::new).forGetter(cap -> cap.allowedSources)
+            Source.CODEC.listOf().fieldOf("allowedSources").<Set<Source>>xmap(HashSet::new, ArrayList::new).forGetter(cap -> cap.allowedSources),
+            TooltipStyle.CODEC.optionalFieldOf("style", TooltipStyle.BASIC).forGetter(cap -> cap.style)
         ).apply(instance, ManaStorage::new));
     
     public static final StreamCodec<ByteBuf, ManaStorage> STREAM_CODEC = StreamCodec.composite(
@@ -42,9 +44,10 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
             ByteBufCodecs.VAR_INT, cap -> cap.maxExtract,
             SourceList.STREAM_CODEC, cap -> cap.mana,
             Source.STREAM_CODEC.apply(ByteBufCodecs.collection(HashSet::new)), cap -> cap.allowedSources,
+            TooltipStyle.STREAM_CODEC, cap -> cap.style,
             ManaStorage::new);
     
-    public static final ManaStorage EMPTY = new ManaStorage(SourceList.EMPTY, 0, 0, SourceList.EMPTY, ImmutableList.of());
+    public static final ManaStorage EMPTY = new ManaStorage(SourceList.EMPTY, 0, 0, SourceList.EMPTY, ImmutableList.of(), TooltipStyle.BASIC);
     public static final int INFINITE = -1;
     
     protected SourceList capacity;
@@ -52,56 +55,36 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
     protected int maxExtract;
     protected SourceList mana;
     protected Set<Source> allowedSources;
+    protected TooltipStyle style;
     
-    public ManaStorage(int capacity, Source... allowedSources) {
-        this(capacity, capacity, capacity, SourceList.EMPTY, allowedSources);
+    public ManaStorage(int capacity, TooltipStyle style, Source... allowedSources) {
+        this(capacity, capacity, capacity, SourceList.EMPTY, style, allowedSources);
     }
     
-    public ManaStorage(int capacity, int maxTransfer, Source... allowedSources) {
-        this(capacity, maxTransfer, maxTransfer, SourceList.EMPTY, allowedSources);
+    public ManaStorage(int capacity, int maxTransfer, TooltipStyle style, Source... allowedSources) {
+        this(capacity, maxTransfer, maxTransfer, SourceList.EMPTY, style, allowedSources);
     }
     
-    public ManaStorage(int capacity, int maxReceive, int maxExtract, Source... allowedSources) {
-        this(capacity, maxReceive, maxExtract, SourceList.EMPTY, allowedSources);
+    public ManaStorage(int capacity, int maxReceive, int maxExtract, TooltipStyle style, Source... allowedSources) {
+        this(capacity, maxReceive, maxExtract, SourceList.EMPTY, style, allowedSources);
     }
     
-    public ManaStorage(int capacity, int maxReceive, int maxExtract, SourceList mana, Source... allowedSources) {
-        this(capacity, maxReceive, maxExtract, mana, Arrays.asList(allowedSources));
+    public ManaStorage(int capacity, int maxReceive, int maxExtract, SourceList mana, TooltipStyle style, Source... allowedSources) {
+        this(capacity, maxReceive, maxExtract, mana, Arrays.asList(allowedSources), style);
     }
 
-    public ManaStorage(int capacity, int maxReceive, int maxExtract, SourceList mana, Collection<Source> allowedSources) {
-        this(SourceList.EMPTY.setAll(capacity), maxReceive, maxExtract, mana, allowedSources);
+    public ManaStorage(int capacity, int maxReceive, int maxExtract, SourceList mana, Collection<Source> allowedSources, TooltipStyle style) {
+        this(SourceList.EMPTY.setAll(capacity), maxReceive, maxExtract, mana, allowedSources, style);
     }
 
-    public ManaStorage(SourceList capacity, int maxReceive, int maxExtract, SourceList mana, Collection<Source> allowedSources) {
+    public ManaStorage(SourceList capacity, int maxReceive, int maxExtract, SourceList mana, Collection<Source> allowedSources, TooltipStyle style) {
         this.capacity = capacity.copy();
         this.maxReceive = maxReceive;
         this.maxExtract = maxExtract;
         this.allowedSources = new HashSet<>(allowedSources);
         this.mana = SourceList.EMPTY;
         this.setMana(mana);
-    }
-
-    /**
-     * Creates and returns a new mana storage capability with the given capacity in centimana for attachment to a wand.
-     *
-     * @param capacity the max amount of centimana for the capability
-     * @return a new mana storage capability for use in a wand
-     */
-    public static @NotNull ManaStorage emptyWand(int capacity) {
-        return new ManaStorage(capacity, Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, Sources.getAllSorted());
-    }
-
-    /**
-     * Creates and returns a new mana storage capability with the given capacity for the given source, for attachment
-     * to a mana orb.
-     *
-     * @param source the allowed source for the capability
-     * @param capacity the max amount of centimana for the capability
-     * @return a new mana storage capability for use in a mana orb
-     */
-    public static @NotNull ManaStorage emptyManaOrb(Source source, int capacity) {
-        return new ManaStorage(SourceList.EMPTY.set(source, capacity), Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, List.of(source));
+        this.style = style;
     }
 
     @Override
@@ -120,7 +103,7 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
     }
 
     public ManaStorage copy() {
-        return new ManaStorage(this.capacity, this.maxReceive, this.maxExtract, this.mana, new HashSet<>(this.allowedSources));
+        return new ManaStorage(this.capacity, this.maxReceive, this.maxExtract, this.mana, new HashSet<>(this.allowedSources), this.style);
     }
 
     public ManaStorage copyWith(Source source, int amount) {
@@ -233,6 +216,6 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
 
     @Override
     public ManaStorageDataComponent asDataComponent() {
-        return new ManaStorageDataComponent(this.capacity, this.maxReceive, this.maxExtract, this.mana, this.allowedSources);
+        return new ManaStorageDataComponent(this.capacity, this.maxReceive, this.maxExtract, this.mana, this.allowedSources, this.style);
     }
 }

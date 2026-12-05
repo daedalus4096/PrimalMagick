@@ -5,8 +5,9 @@ import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
-import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.mana.network.IManaConsumer;
 import com.verdantartifice.primalmagick.common.mana.network.IManaNetworkNode;
 import com.verdantartifice.primalmagick.common.mana.network.IManaSupplier;
@@ -125,7 +126,7 @@ public abstract class ManaBatteryTileEntity extends AbstractTileSidedInventoryPM
     
     public ManaBatteryTileEntity(BlockPos pos, BlockState state) {
         super(BlockEntityTypesPM.MANA_BATTERY.get(), pos, state);
-        this.manaStorage = new ManaStorage(this.getBatteryCapacity(), this.getBatteryTransferCap(), Sources.getAllSorted().toArray(new Source[0]));
+        this.manaStorage = new ManaStorage(this.getBatteryCapacity(), this.getBatteryTransferCap(), TooltipStyle.BASIC, Sources.getAllSorted().toArray(Source[]::new));
     }
 
     public IManaStorage<?> getUncachedManaStorage() {

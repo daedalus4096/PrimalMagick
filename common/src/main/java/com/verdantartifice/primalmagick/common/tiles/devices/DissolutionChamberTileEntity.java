@@ -4,9 +4,10 @@ import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
-import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.crafting.IDissolutionRecipe;
 import com.verdantartifice.primalmagick.common.crafting.RecipeTypesPM;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.menus.DissolutionChamberMenu;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
@@ -95,7 +96,7 @@ public abstract class DissolutionChamberTileEntity extends AbstractTileSidedInve
     
     public DissolutionChamberTileEntity(BlockPos pos, BlockState state) {
         super(BlockEntityTypesPM.DISSOLUTION_CHAMBER.get(), pos, state);
-        this.manaStorage = new ManaStorage(10000, 1000, 1000, Sources.EARTH);
+        this.manaStorage = new ManaStorage(10000, 1000, 1000, TooltipStyle.BASIC, Sources.EARTH);
     }
 
     public IManaStorage<?> getUncachedManaStorage() {

@@ -4,7 +4,8 @@ import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
-import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.menus.InfernalFurnaceMenu;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
@@ -130,7 +131,7 @@ public abstract class InfernalFurnaceTileEntity extends AbstractTileSidedInvento
     
     public InfernalFurnaceTileEntity(BlockPos pos, BlockState state) {
         super(BlockEntityTypesPM.INFERNAL_FURNACE.get(), pos, state);
-        this.manaStorage = new ManaStorage(10000, 1000, 1000, Sources.INFERNAL);
+        this.manaStorage = new ManaStorage(10000, 1000, 1000, TooltipStyle.BASIC, Sources.INFERNAL);
     }
 
     public IManaStorage<?> getUncachedManaStorage() {

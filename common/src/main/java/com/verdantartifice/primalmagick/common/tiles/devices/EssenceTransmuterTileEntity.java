@@ -6,9 +6,10 @@ import com.verdantartifice.primalmagick.common.capabilities.ITileResearchCache;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.TileResearchCache;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
-import com.verdantartifice.primalmagick.common.components.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceType;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.menus.EssenceTransmuterMenu;
 import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.sources.Source;
@@ -107,7 +108,7 @@ public abstract class EssenceTransmuterTileEntity extends AbstractTileSidedInven
     
     public EssenceTransmuterTileEntity(BlockPos pos, BlockState state) {
         super(BlockEntityTypesPM.ESSENCE_TRANSMUTER.get(), pos, state);
-        this.manaStorage = new ManaStorage(2000, 200, 200, Sources.MOON);
+        this.manaStorage = new ManaStorage(2000, 200, 200, TooltipStyle.BASIC, Sources.MOON);
         this.researchCache = new TileResearchCache();
     }
 
