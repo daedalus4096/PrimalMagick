@@ -2,21 +2,28 @@ package com.verdantartifice.primalmagick.common.mana;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
+import com.verdantartifice.primalmagick.platform.Services;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 import org.jetbrains.annotations.NotNull;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -32,6 +39,7 @@ import java.util.function.Consumer;
  * @param maxExtract the maximum amount of centimana that can be extracted from the item each tick
  * @param manaStored the current amount of centimana stored for each source
  * @param allowed which sources the component allows to be stored
+ * @param style the style in which this data component should be rendered in tooltips
  * @author Daedalus4096
  */
 public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, int maxExtract, SourceList manaStored, Set<Source> allowed, TooltipStyle style) implements TooltipProvider {
@@ -55,6 +63,9 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
 
     public static final ManaStorageDataComponent EMPTY = new ManaStorageDataComponent(0, 0, 0, SourceList.EMPTY, List.of(), TooltipStyle.BASIC);
     public static final int INFINITE = -1;
+    private static final DecimalFormat FRACTIONAL_MANA_FORMATTER = new DecimalFormat("######0.00");
+    private static final DecimalFormat WHOLE_MANA_FORMATTER = new DecimalFormat("#######");
+
 
     public ManaStorageDataComponent {
         manaCapacity = manaCapacity.copy();
@@ -199,6 +210,45 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
         return this.allowed.contains(source) && this.maxExtract > 0 && this.manaStored.getAmount(source) > 0;
     }
 
+    /**
+     * Get the text representation of centimana for the given source which is contained in this component.
+     *
+     * @param source   the type of mana to be queried
+     * @param truncate whether to truncate any fractional part of the mana value
+     * @return the text representation of the amount of centimana contained
+     */
+    private MutableComponent getManaText(@NotNull Source source, boolean truncate) {
+        int mana = this.manaStored.getAmount(source);
+        int capacity = this.manaCapacity.getAmount(source);
+        if (mana == INFINITE || capacity == INFINITE) {
+            // If the given stack has infinite mana, show the infinity symbol
+            return Component.literal(Character.toString('\u221E'));
+        } else {
+            // Otherwise show the current whole mana value for that source from the stack's data
+            double wholeMana = mana / 100.0D;
+            double toDisplay = truncate ? (int)wholeMana : wholeMana;
+            DecimalFormat formatter = (toDisplay == (int)toDisplay) ? WHOLE_MANA_FORMATTER : FRACTIONAL_MANA_FORMATTER;
+            return Component.literal(formatter.format(toDisplay));
+        }
+    }
+
+    /**
+     * Get the text representation of the maximum amount of centimana that can be held by this component.
+     *
+     * @param source   the type of mana to be queried
+     * @return the text representation of the maximum amount of centimana that can be held by this component
+     */
+    private MutableComponent getCapacityText(@NotNull Source source) {
+        int capacity = this.manaCapacity.getAmount(source);
+        if (capacity == INFINITE) {
+            // If the given wand stack has infinite mana, show the infinity symbol
+            return Component.literal(Character.toString('\u221E'));
+        } else {
+            // Otherwise show the max centimana for that source from the stack's data
+            return Component.literal(WHOLE_MANA_FORMATTER.format(capacity / 100.0D));
+        }
+    }
+
     @Override
     public void addToTooltip(@NotNull Item.TooltipContext tooltipContext, @NotNull Consumer<Component> consumer,
                              @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
@@ -210,12 +260,38 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
     }
 
     private List<Component> getBasicTooltipLines(@NotNull Item.TooltipContext tooltipContext, @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
-        // TODO Stub
-        return List.of();
+        Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
+        return Sources.getAllSorted().stream()
+                .filter(source -> source.isDiscovered(player) && this.allowed.contains(source))
+                .<Component>map(source -> Component.translatable("tooltip.primalmagick.source.mana_container", source.getNameText(), this.getManaText(source, false)))
+                .toList();
     }
 
     private List<Component> getWandTooltipLines(@NotNull Item.TooltipContext tooltipContext, @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
-        // TODO Stub
-        return List.of();
+        List<Component> retVal = new ArrayList<>();
+        Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
+        boolean showDetails = Services.PLATFORM.isClientDist() && ClientUtils.hasShiftDown();
+        if (showDetails) {
+            // Add detailed mana information
+            for (Source source : Sources.getAllSorted()) {
+                // Only include a mana source in the listing if it's been discovered
+                if (source.isDiscovered(player)) {
+                    Component nameComp = source.getNameText();
+                    int modifier = IManaContainer.getTotalCostModifier(dataComponentGetter, player, source, tooltipContext.registries());
+                    Component line = Component.translatable("tooltip.primalmagick.source.mana", nameComp, this.getManaText(source, false), this.getCapacityText(source), modifier);
+                    retVal.add(line);
+                }
+            }
+        } else {
+            // Add mana summary
+            retVal.add(ComponentUtils.formatList(Sources.getAllSorted().stream()
+                    .filter(source -> source.isDiscovered(player))
+                    .map(source -> this.getManaText(source, true).withStyle(source.getChatColor()))
+                    .toList(), Component.literal("/")));
+
+            // Add more info tooltip
+//            retVal.add(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
+        }
+        return retVal;
     }
 }

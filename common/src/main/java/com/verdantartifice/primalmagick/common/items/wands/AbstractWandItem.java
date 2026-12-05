@@ -74,37 +74,8 @@ public abstract class AbstractWandItem extends Item implements IWand {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flagIn) {
-        Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
         boolean showDetails = Services.PLATFORM.isClientDist() && ClientUtils.hasShiftDown();
-        if (showDetails) {
-            // Add detailed mana information
-            for (Source source : Sources.getAllSorted()) {
-                // Only include a mana source in the listing if it's been discovered
-                if (source.isDiscovered(player)) {
-                    Component nameComp = source.getNameText();
-                    int modifier = IManaContainer.getTotalCostModifier(stack, player, source, context.registries());
-                    Component line = Component.translatable("tooltip.primalmagick.source.mana", nameComp, this.getManaText(stack, source, false), this.getMaxManaText(stack, source), modifier);
-                    tooltip.accept(line);
-                }
-            }
-        } else {
-            // Add mana summary
-            boolean first = true;
-            Component summaryText = Component.literal("");
-            for (Source source : Sources.getAllSorted()) {
-                // Only include a mana source in the summary if it's been discovered
-                if (source.isDiscovered(player)) {
-                    Component manaText = this.getManaText(stack, source, true).withStyle(source.getChatColor());
-                    if (first) {
-                        summaryText = manaText;
-                    } else {
-                        summaryText = Component.translatable("tooltip.primalmagick.source.mana_summary_fragment", summaryText, manaText);
-                    }
-                    first = false;
-                }
-            }
-            tooltip.accept(summaryText);
-
+        if (!showDetails) {
             // Add more info tooltip
             tooltip.accept(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         }
