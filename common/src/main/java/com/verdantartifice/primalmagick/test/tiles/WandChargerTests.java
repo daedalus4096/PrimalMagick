@@ -2,8 +2,8 @@ package com.verdantartifice.primalmagick.test.tiles;
 
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.menus.WandChargerMenu;
 import com.verdantartifice.primalmagick.common.tiles.mana.WandChargerTileEntity;
@@ -135,8 +135,8 @@ public class WandChargerTests extends AbstractBaseTest {
         tile.addItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0, stack);
 
         // Confirm that the test stack has mana storage and note its initial load of the relevant mana source
-        assertTrue(helper, stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()), "Stack has no starting mana storage");
-        var before = stack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).getManaStored(essenceItem.getSource());
+        assertTrue(helper, stack.has(DataComponentsPM.MANA_STORAGE.get()), "Stack has no starting mana storage");
+        var before = stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).manaStored(essenceItem.getSource());
 
         // Attempt the charge
         tile.doCharge();
@@ -146,9 +146,9 @@ public class WandChargerTests extends AbstractBaseTest {
         assertFalse(helper, tile.getItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0).isEmpty(), "Charge stack empty");
 
         // Confirm that the test stack's mana load for the relevant source has increased by the correct amount
-        assertTrue(helper, stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()), "Stack has no ending mana storage");
+        assertTrue(helper, stack.has(DataComponentsPM.MANA_STORAGE.get()), "Stack has no ending mana storage");
         assertValueEqual(helper, stack.getOrDefault(
-                        DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).getManaStored(essenceItem.getSource()),
+                        DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).manaStored(essenceItem.getSource()),
                 before + essenceItem.getEssenceType().getManaEquivalent(),
                 "Final mana load not as expected");
 

@@ -16,6 +16,7 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundSource;
@@ -81,8 +82,8 @@ public class SolarDamageSpellPayload extends AbstractDamageSpellPayload<SolarDam
     }
 
     @Override
-    protected void applySecondaryEffects(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource) {
-        int duration = this.getDurationSeconds(spell, spellSource, caster, world.registryAccess());
+    protected void applySecondaryEffects(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, DataComponentGetter sourceComponents) {
+        int duration = this.getDurationSeconds(spell, sourceComponents, caster, world.registryAccess());
         if (target != null && target.getType() == HitResult.Type.ENTITY && duration > 0) {
             EntityHitResult entityTarget = (EntityHitResult)target;
             if (entityTarget.getEntity() instanceof LivingEntity entity) {
@@ -102,13 +103,13 @@ public class SolarDamageSpellPayload extends AbstractDamageSpellPayload<SolarDam
         return (1 << Math.max(0, power - 1)) + (duration == 0 ? 0 : (1 << Math.max(0, duration - 1)) >> 1);
     }
 
-    protected int getDurationSeconds(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return 2 * this.getModdedPropertyValue(SpellPropertiesPM.DURATION.get(), spell, spellSource, caster, registries);
+    protected int getDurationSeconds(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return 2 * this.getModdedPropertyValue(SpellPropertiesPM.DURATION.get(), spell, sourceComponents, caster, registries);
     }
 
     @Override
-    public Component getDetailTooltip(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return Component.translatable("spells.primalmagick.payload." + this.getPayloadType() + ".detail_tooltip", DECIMAL_FORMATTER.format(this.getBaseDamage(spell, spellSource, null, registries)),
-                DECIMAL_FORMATTER.format(this.getDurationSeconds(spell, spellSource, caster, registries)));
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.payload." + this.getPayloadType() + ".detail_tooltip", DECIMAL_FORMATTER.format(this.getBaseDamage(spell, sourceComponents, null, registries)),
+                DECIMAL_FORMATTER.format(this.getDurationSeconds(spell, sourceComponents, caster, registries)));
     }
 }

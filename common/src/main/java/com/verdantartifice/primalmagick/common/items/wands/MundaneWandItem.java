@@ -1,17 +1,12 @@
 package com.verdantartifice.primalmagick.common.items.wands;
 
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.spells.SpellPackage;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Collections;
-import java.util.List;
 
 /**
  * Item definition for a mundane wand.  Unlike modular wands, mundane wands cannot be inscribed with
@@ -29,7 +24,7 @@ public abstract class MundaneWandItem extends AbstractWandItem {
     @Override
     public @NotNull ItemStack getDefaultInstance() {
         ItemStack retVal = super.getDefaultInstance();
-        retVal.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.emptyWand(MAX_MANA));
+        retVal.set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.emptyWand(MAX_MANA));
         return retVal;
     }
 
@@ -37,12 +32,6 @@ public abstract class MundaneWandItem extends AbstractWandItem {
     public int getMaxMana(ItemStack stack, @Nullable Source source) {
         // With no gem, a mundane wand's mana capacity is low and fixed
         return MAX_MANA;
-    }
-    
-    @Override
-    public int getBaseCostModifier(ItemStack stack) {
-        // With no cap, a mundane wand gets no bonus to mana effectiveness
-        return 0;
     }
 
     @Override
@@ -52,62 +41,8 @@ public abstract class MundaneWandItem extends AbstractWandItem {
     }
 
     @Override
-    public @NotNull List<SpellPackage> getSpells(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return Collections.emptyList();
-    }
-    
-    @Override
-    public int getSpellCount(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return 0;
-    }
-    
-    @Override
-    public Component getSpellCapacityText(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return Component.literal("0");
-    }
-
-    @Override
-    public int getActiveSpellIndex(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return -1;
-    }
-    
-    @Override
-    public SpellPackage getActiveSpell(ItemStack stack) {
-        // Mundane wands can't carry spells
-        return null;
-    }
-
-    @Override
-    public boolean setActiveSpellIndex(ItemStack stack, int index) {
-        // Mundane wands can't carry spells
-        return false;
-    }
-    
-    @Override
-    public boolean canAddSpell(ItemStack stack, SpellPackage spell) {
-        // Mundane wands can't carry spells
-        return false;
-    }
-
-    @Override
-    public boolean addSpell(ItemStack stack, SpellPackage spell) {
-        // Mundane wands can't carry spells
-        return false;
-    }
-
-    @Override
-    public void clearSpells(ItemStack stack) {
-        // Mundane wands can't carry spells
-    }
-
-    @Override
     public boolean isGlamoured(@NotNull ItemStack stack) {
         // Mundane wands can't have glamours applied
         return false;
     }
-
 }

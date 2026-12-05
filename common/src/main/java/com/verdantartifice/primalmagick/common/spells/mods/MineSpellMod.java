@@ -11,6 +11,7 @@ import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.LivingEntity;
@@ -73,13 +74,13 @@ public class MineSpellMod extends AbstractSpellMod<MineSpellMod> {
         return TYPE;
     }
     
-    public int getDurationMinutes(SpellPackage spell, ItemStack spellSource) {
+    public int getDurationMinutes(SpellPackage spell, DataComponentGetter sourceComponents) {
         int duration = spell.getMod(SpellModsPM.MINE.get()).orElseThrow().getPropertyValue(SpellPropertiesPM.NON_ZERO_DURATION.get());
         return 4 * duration;
     }
 
     @Override
-    public Component getDetailTooltip(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return Component.translatable("spells.primalmagick.mod." + this.getModType() + ".detail_tooltip", this.getDurationMinutes(spell, spellSource));
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.mod." + this.getModType() + ".detail_tooltip", this.getDurationMinutes(spell, sourceComponents));
     }
 }

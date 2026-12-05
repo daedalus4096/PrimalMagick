@@ -75,7 +75,7 @@ public class AutoChargerBlock extends BaseEntityBlock implements SimpleWaterlogg
         if (handIn == InteractionHand.MAIN_HAND) {
             BlockEntity tile = level.getBlockEntity(pos);
             if (tile instanceof AutoChargerTileEntity charger) {
-                if (charger.getItem().isEmpty() && stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
+                if (charger.getItem().isEmpty() && stack.has(DataComponentsPM.MANA_STORAGE.get())) {
                     // If a wand is in hand and the charger is empty, deposit the wand
                     charger.addItem(stack.copyWithCount(1));
                     stack.shrink(1);

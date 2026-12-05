@@ -11,9 +11,9 @@ import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.Arrays;
 import java.util.List;
@@ -64,7 +64,7 @@ public class AmplifySpellMod extends AbstractSpellMod<AmplifySpellMod> {
     }
     
     @Override
-    public int getModdedPropertyValue(SpellProperty property, SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
+    public int getModdedPropertyValue(SpellProperty property, SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
         // Don't amplify self or take amplification from wand enchantments
         return spell.getMod(this.getType()).orElseThrow().getPropertyValue(property);
     }

@@ -14,6 +14,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -151,17 +152,17 @@ public class BurstSpellMod extends AbstractSpellMod<BurstSpellMod> {
         return retVal;
     }
     
-    protected int getRadiusBlocks(SpellPackage spell, ItemStack spellSource) {
+    protected int getRadiusBlocks(SpellPackage spell, DataComponentGetter sourceComponents) {
         return spell.getMod(SpellModsPM.BURST.get()).orElseThrow().getPropertyValue(SpellPropertiesPM.RADIUS.get());
     }
     
-    protected int getBlastPower(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return 5 + (3 * this.getModdedPropertyValue(SpellPropertiesPM.BURST_POWER.get(), spell, spellSource, caster, registries));
+    protected int getBlastPower(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return 5 + (3 * this.getModdedPropertyValue(SpellPropertiesPM.BURST_POWER.get(), spell, sourceComponents, caster, registries));
     }
 
     @Override
-    public Component getDetailTooltip(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return Component.translatable("spells.primalmagick.mod." + this.getModType() + ".detail_tooltip", this.getRadiusBlocks(spell, spellSource),
-                this.getBlastPower(spell, spellSource, caster, registries));
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.mod." + this.getModType() + ".detail_tooltip", this.getRadiusBlocks(spell, sourceComponents),
+                this.getBlastPower(spell, sourceComponents, caster, registries));
     }
 }

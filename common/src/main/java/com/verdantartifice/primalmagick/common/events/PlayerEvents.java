@@ -12,8 +12,8 @@ import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.BooksPM;
 import com.verdantartifice.primalmagick.common.books.LinguisticsManager;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerCooldowns.CooldownType;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.effects.EffectsPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
@@ -48,7 +48,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket;
@@ -92,7 +91,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.Set;
@@ -360,12 +358,10 @@ public class PlayerEvents {
                 for (EquipmentSlot slot : wardCap.getApplicableSlots()) {
                     ItemStack slotStack = player.getItemBySlot(slot);
                     if (!slotStack.isEmpty()) {
-                        ManaStorage manaCap = slotStack.get(DataComponentsPM.CAPABILITY_MANA_STORAGE.get());
-                        if (manaCap != null && manaCap.getManaStored(Sources.EARTH) >= WardingModuleItem.REGEN_COST) {
+                        ManaStorageDataComponent manaComponent = slotStack.get(DataComponentsPM.MANA_STORAGE.get());
+                        if (manaComponent != null && manaComponent.manaStored(Sources.EARTH) >= WardingModuleItem.REGEN_COST) {
                             // Consume mana from warded armor stacks to regenerate a single point of ward
-                            ManaStorage updated = manaCap.copy();
-                            updated.extractMana(Sources.EARTH, WardingModuleItem.REGEN_COST, false);
-                            slotStack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), updated);
+                            slotStack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, comp -> comp.withStored(Sources.EARTH, comp.manaStored(Sources.EARTH) -  WardingModuleItem.REGEN_COST));
                             wardCap.incrementCurrentWard();
                             wardCap.sync(player);
                             player.connection.send(new ClientboundSetEquipmentPacket(player.getId(), List.of(Pair.of(slot, slotStack.copy()))));

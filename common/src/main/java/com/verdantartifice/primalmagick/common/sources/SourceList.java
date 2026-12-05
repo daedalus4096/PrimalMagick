@@ -317,6 +317,15 @@ public class SourceList {
             this.sources.put(source, amount);
         }
     }
+
+    @Nonnull
+    public SourceList setAll(int amount) {
+        SourceList retVal = new SourceList(this);
+        for (Source source : Sources.getAllSorted()) {
+            retVal.setInner(source, amount);
+        }
+        return retVal;
+    }
     
     /**
      * Returns a copy of this list with each source of mana scaled by the given multiplier.  Does not

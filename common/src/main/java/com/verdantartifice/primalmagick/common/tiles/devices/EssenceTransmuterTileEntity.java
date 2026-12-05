@@ -6,8 +6,10 @@ import com.verdantartifice.primalmagick.common.capabilities.ITileResearchCache;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.TileResearchCache;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceType;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.menus.EssenceTransmuterMenu;
 import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.sources.Source;
@@ -106,7 +108,7 @@ public abstract class EssenceTransmuterTileEntity extends AbstractTileSidedInven
     
     public EssenceTransmuterTileEntity(BlockPos pos, BlockState state) {
         super(BlockEntityTypesPM.ESSENCE_TRANSMUTER.get(), pos, state);
-        this.manaStorage = new ManaStorage(2000, 200, 200, Sources.MOON);
+        this.manaStorage = new ManaStorage(2000, 200, 200, TooltipStyle.BASIC, Sources.MOON);
         this.researchCache = new TileResearchCache();
     }
 
@@ -388,13 +390,13 @@ public abstract class EssenceTransmuterTileEntity extends AbstractTileSidedInven
     @Override
     protected void applyImplicitComponents(@NotNull DataComponentGetter pComponentInput) {
         super.applyImplicitComponents(pComponentInput);
-        pComponentInput.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).copyManaInto(this.manaStorage);
+        pComponentInput.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).asCapability().copyManaInto(this.manaStorage);
     }
 
     @Override
     protected void collectImplicitComponents(@NotNull DataComponentMap.Builder pComponents) {
         super.collectImplicitComponents(pComponents);
-        pComponents.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), this.manaStorage.copy());
+        pComponents.set(DataComponentsPM.MANA_STORAGE.get(), this.manaStorage.asDataComponent());
     }
 
     @SuppressWarnings("deprecation")

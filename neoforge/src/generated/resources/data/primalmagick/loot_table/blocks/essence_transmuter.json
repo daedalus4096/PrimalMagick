@@ -15,7 +15,7 @@
             {
               "function": "minecraft:copy_components",
               "include": [
-                "primalmagick:capability_mana_storage"
+                "primalmagick:mana_storage"
               ],
               "source": "block_entity"
             }

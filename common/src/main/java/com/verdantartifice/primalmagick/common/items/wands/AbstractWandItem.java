@@ -1,11 +1,10 @@
 package com.verdantartifice.primalmagick.common.items.wands;
 
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
-import com.verdantartifice.primalmagick.client.util.ClientUtils;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.crafting.IWandTransform;
 import com.verdantartifice.primalmagick.common.crafting.WandTransforms;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
@@ -16,7 +15,6 @@ import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.wands.IInteractWithWand;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.common.wands.ManaManager;
-import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -27,8 +25,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -38,7 +34,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import java.text.DecimalFormat;
-import java.util.function.Consumer;
 
 /**
  * Base item definition for a wand.  Wands store mana for use in crafting and, optionally, casting spells.
@@ -55,12 +50,14 @@ public abstract class AbstractWandItem extends Item implements IWand {
         super(properties);
     }
 
-    public ManaStorage getManaStorage(ItemStack stack) {
-        return stack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY);
+    @Override
+    @NotNull
+    public ManaStorageDataComponent getManaStorage(ItemStack stack) {
+        return stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
     }
 
     private void updateManaStorageWith(ItemStack stack, Source source, int amount) {
-        stack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, mana -> mana.copyWith(source, amount));
+        stack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, mana -> mana.withStored(source, amount));
     }
 
     @Override
@@ -69,50 +66,6 @@ public abstract class AbstractWandItem extends Item implements IWand {
         this.updateManaStorageWith(stack, source, amount);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flagIn) {
-        Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
-        boolean showDetails = Services.PLATFORM.isClientDist() && ClientUtils.hasShiftDown();
-        if (showDetails) {
-            // Add detailed mana information
-            for (Source source : Sources.getAllSorted()) {
-                // Only include a mana source in the listing if it's been discovered
-                if (source.isDiscovered(player)) {
-                    Component nameComp = source.getNameText();
-                    int modifier = this.getTotalCostModifier(stack, player, source, context.registries());
-                    Component line = Component.translatable("tooltip.primalmagick.source.mana", nameComp, this.getManaText(stack, source, false), this.getMaxManaText(stack, source), modifier);
-                    tooltip.accept(line);
-                }
-            }
-            
-            // Add inscribed spell listing
-            SpellManager.appendSpellListingText(player, stack, context, tooltip);
-        } else {
-            // Add mana summary
-            boolean first = true;
-            Component summaryText = Component.literal("");
-            for (Source source : Sources.getAllSorted()) {
-                // Only include a mana source in the summary if it's been discovered
-                if (source.isDiscovered(player)) {
-                    Component manaText = this.getManaText(stack, source, true).withStyle(source.getChatColor());
-                    if (first) {
-                        summaryText = manaText;
-                    } else {
-                        summaryText = Component.translatable("tooltip.primalmagick.source.mana_summary_fragment", summaryText, manaText);
-                    }
-                    first = false;
-                }
-            }
-            tooltip.accept(summaryText);
-            
-            // Add active spell
-            SpellManager.appendActiveSpellText(stack, tooltip);
-            
-            // Add more info tooltip
-            tooltip.accept(Component.translatable("tooltip.primalmagick.more_info").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
-        }
-    }
-    
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
         return ItemUseAnimation.BOW;

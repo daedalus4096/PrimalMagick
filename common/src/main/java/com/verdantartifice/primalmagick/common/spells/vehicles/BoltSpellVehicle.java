@@ -14,6 +14,7 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -87,13 +88,13 @@ public class BoltSpellVehicle extends AbstractRaycastSpellVehicle<BoltSpellVehic
         }
     }
     
-    protected int getRangeBlocks(SpellPackage spell, ItemStack spellSource) {
+    protected int getRangeBlocks(SpellPackage spell, DataComponentGetter sourceComponents) {
         return 6 + (2 * spell.vehicle().getPropertyValue(SpellPropertiesPM.RANGE.get()));
     }
 
     @Override
-    public Component getDetailTooltip(SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
-        return Component.translatable("spells.primalmagick.vehicle." + this.getVehicleType() + ".detail_tooltip", this.getRangeBlocks(spell, spellSource));
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.vehicle." + this.getVehicleType() + ".detail_tooltip", this.getRangeBlocks(spell, sourceComponents));
     }
 
     @Override

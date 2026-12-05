@@ -2,10 +2,11 @@ package com.verdantartifice.primalmagick.common.tiles.mana;
 
 import com.google.common.collect.ImmutableSet;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.menus.WandChargerMenu;
+import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.base.AbstractTileSidedInventoryPM;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -148,10 +149,10 @@ public abstract class WandChargerTileEntity extends AbstractTileSidedInventoryPM
         ItemStack inputStack = this.getItem(INPUT_INV_INDEX, 0);
         ItemStack chargeStack = this.getItem(CHARGE_INV_INDEX, 0);
         if (inputStack != null && !inputStack.isEmpty() && inputStack.getItem() instanceof EssenceItem essence && chargeStack != null && !chargeStack.isEmpty()) {
-            if (chargeStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
+            if (chargeStack.has(DataComponentsPM.MANA_STORAGE.get())) {
                 // The mana storage item can be charged if it and an essence are slotted, and the storage is not at max mana for the essence's source
-                ManaStorage manaCap = chargeStack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY);
-                return (manaCap.getManaStored(essence.getSource()) < manaCap.getMaxManaStored(essence.getSource()));
+                ManaStorageDataComponent manaCap = chargeStack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
+                return (manaCap.manaStored(essence.getSource()) < manaCap.manaCapacity(essence.getSource()));
             }
         }
         return false;
@@ -161,14 +162,11 @@ public abstract class WandChargerTileEntity extends AbstractTileSidedInventoryPM
     public void doCharge() {
         ItemStack inputStack = this.getItem(INPUT_INV_INDEX, 0);
         ItemStack chargeStack = this.getItem(CHARGE_INV_INDEX, 0);
-        if (this.canCharge()) {
-            EssenceItem essence = (EssenceItem)inputStack.getItem();
-            if (chargeStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
-                chargeStack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, manaCap -> {
-                    ManaStorage newCap = manaCap.copy();
-                    newCap.receiveMana(essence.getSource(), essence.getEssenceType().getManaEquivalent(), false);
-                    return newCap;
-                });
+        if (this.canCharge() && inputStack.getItem() instanceof EssenceItem essence) {
+            Source essenceSource = essence.getSource();
+            if (chargeStack.has(DataComponentsPM.MANA_STORAGE.get())) {
+                chargeStack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY,
+                        manaComponent -> manaComponent.receive(essenceSource, essence.getEssenceType().getManaEquivalent()));
             }
             inputStack.shrink(1);
         }
@@ -217,7 +215,7 @@ public abstract class WandChargerTileEntity extends AbstractTileSidedInventoryPM
         
         // Create charge handler
         retVal.set(CHARGE_INV_INDEX, Services.ITEM_HANDLERS.builder(this.inventories.get(CHARGE_INV_INDEX), this)
-                .itemValidFunction((_, stack) -> stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()))
+                .itemValidFunction((_, stack) -> stack.has(DataComponentsPM.MANA_STORAGE.get()))
                 .build());
 
         return retVal;

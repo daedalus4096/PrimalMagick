@@ -3,13 +3,12 @@ package com.verdantartifice.primalmagick.common.components;
 import com.mojang.serialization.Codec;
 import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.concoctions.ConcoctionType;
 import com.verdantartifice.primalmagick.common.concoctions.FuseType;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.registries.IRegistryItem;
 import com.verdantartifice.primalmagick.common.runes.Rune;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
@@ -54,8 +53,6 @@ public class DataComponentsPM {
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<List<Rune>>> INSCRIBED_RUNES = register("inscribed_runes", builder -> builder.persistent(Rune.CODEC.listOf()).networkSynchronized(Rune.STREAM_CODEC.apply(ByteBufCodecs.list())));
     
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<SpellPackage>> SPELL_PACKAGE = register("spell_package", builder -> builder.persistent(SpellPackage.codec()).networkSynchronized(SpellPackage.streamCodec()));
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<List<SpellPackage>>> SPELL_PACKAGE_LIST = register("spell_package_list", builder -> builder.persistent(SpellPackage.codec().listOf()).networkSynchronized(SpellPackage.streamCodec().apply(ByteBufCodecs.list())));
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> ACTIVE_SPELL_INDEX = register("active_spell_index", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ModularWandDataComponent>> MODULAR_WAND = register("modular_wand", builder -> builder.persistent(ModularWandDataComponent.CODEC).networkSynchronized(ModularWandDataComponent.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<FormFactor>> PROVIDES_FORM_FACTOR = register("provides_form_factor", builder -> builder.persistent(FormFactor.CODEC).networkSynchronized(FormFactor.STREAM_CODEC));
@@ -63,16 +60,16 @@ public class DataComponentsPM {
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandCap>> PROVIDES_WAND_CAP = register("provides_wand_cap", builder -> builder.persistent(WandCap.CODEC).networkSynchronized(WandCap.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<WandGem>> PROVIDES_WAND_GEM = register("provides_wand_gem", builder -> builder.persistent(WandGem.CODEC).networkSynchronized(WandGem.STREAM_CODEC));
 
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<ManaStorageDataComponent>> MANA_STORAGE = register("mana_storage", builder -> builder.persistent(ManaStorageDataComponent.CODEC).networkSynchronized(ManaStorageDataComponent.STREAM_CODEC));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<SpellContainerDataComponent>> SPELL_CONTAINER = register("spell_container", builder -> builder.persistent(SpellContainerDataComponent.codec()).networkSynchronized(SpellContainerDataComponent.streamCodec()));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<MoreInfoDataComponent>> MORE_INFO = register("more_info", builder -> builder.persistent(MoreInfoDataComponent.CODEC).networkSynchronized(MoreInfoDataComponent.STREAM_CODEC));
+
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> WAND_USE_POSITION = register("wand_use_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_PRIMARY_POSITION = register("dowsing_primary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_SECONDARY_POSITION = register("dowsing_secondary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> WARD_LEVEL = register("ward_level", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<ManaStorage>> CAPABILITY_MANA_STORAGE = register("capability_mana_storage", builder -> builder.persistent(ManaStorage.CODEC).networkSynchronized(ManaStorage.STREAM_CODEC));
-    
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<Long>> LAST_UPDATED = register("last_updated", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
-
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Source>> SOURCE_TINT = register("source_tint", builder -> builder.persistent(Source.CODEC).networkSynchronized(Source.STREAM_CODEC));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Float>> ANTENNA_ANGLE = register("antenna_angle", builder -> builder.persistent(Codec.FLOAT));

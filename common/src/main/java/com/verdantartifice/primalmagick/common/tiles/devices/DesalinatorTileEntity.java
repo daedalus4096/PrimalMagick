@@ -5,8 +5,10 @@ import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.fluids.IFluidStackPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.menus.DesalinatorMenu;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
@@ -100,7 +102,7 @@ public abstract class DesalinatorTileEntity extends AbstractTileSidedInventoryPM
 
     public DesalinatorTileEntity(BlockPos pos, BlockState state) {
         super(BlockEntityTypesPM.DESALINATOR.get(), pos, state);
-        this.manaStorage = new ManaStorage(2000, 200, 200, Sources.SUN);
+        this.manaStorage = new ManaStorage(2000, 200, 200, TooltipStyle.BASIC, Sources.SUN);
         this.waterTank = Services.FLUID_HANDLERS.create(1, 4000, fs -> fs.is(Fluids.WATER));
     }
 
@@ -379,13 +381,13 @@ public abstract class DesalinatorTileEntity extends AbstractTileSidedInventoryPM
     @Override
     protected void applyImplicitComponents(@NotNull DataComponentGetter pComponentGetter) {
         super.applyImplicitComponents(pComponentGetter);
-        pComponentGetter.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).copyManaInto(this.manaStorage);
+        pComponentGetter.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).asCapability().copyManaInto(this.manaStorage);
     }
 
     @Override
     protected void collectImplicitComponents(@NotNull DataComponentMap.Builder pComponents) {
         super.collectImplicitComponents(pComponents);
-        pComponents.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), this.manaStorage.copy());
+        pComponents.set(DataComponentsPM.MANA_STORAGE.get(), this.manaStorage.asDataComponent());
     }
 
     @SuppressWarnings("deprecation")

@@ -2,11 +2,13 @@ package com.verdantartifice.primalmagick.common.items.armor;
 
 import com.google.common.collect.ImmutableList;
 import com.verdantartifice.primalmagick.Constants;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
+import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.tags.ItemTagsPM;
 import net.minecraft.world.item.Item;
@@ -74,9 +76,10 @@ public class WardingModuleItem extends Item implements ITieredDevice {
     public ItemStack applyWard(ItemStack stack) {
         if (this.hasWard() && canApplyWard(stack)) {
             stack.set(DataComponentsPM.WARD_LEVEL.get(), this.getWardLevel());
-            if (!stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
+            if (!stack.has(DataComponentsPM.MANA_STORAGE.get())) {
                 // TODO Properly handle case where item already has a mana storage component; shouldn't be any items that do that yet
-                stack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), new ManaStorage(MANA_CAPACITY, CHARGE_RATE, REGEN_COST, Sources.EARTH));
+                stack.set(DataComponentsPM.MANA_STORAGE.get(),
+                        new ManaStorageDataComponent(SourceList.EMPTY.set(Sources.EARTH, MANA_CAPACITY), CHARGE_RATE, REGEN_COST, SourceList.EMPTY, List.of(Sources.EARTH), TooltipStyle.BASIC));
             }
         }
         return stack;

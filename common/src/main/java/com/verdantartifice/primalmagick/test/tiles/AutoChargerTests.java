@@ -2,8 +2,8 @@ package com.verdantartifice.primalmagick.test.tiles;
 
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.tiles.mana.AbstractManaFontTileEntity;
@@ -171,8 +171,8 @@ public class AutoChargerTests extends AbstractBaseTest {
         // Confirm initial state
         var beforeStack = handler.getStackInSlot(0);
         assertFalse(helper, beforeStack.isEmpty(), "Stack not successfully inserted into charger");
-        assertTrue(helper, beforeStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()), "Before stack has no mana storage");
-        assertValueEqual(helper, beforeStack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).getManaStored(Sources.EARTH), 0, "Before stack not initially empty");
+        assertTrue(helper, beforeStack.has(DataComponentsPM.MANA_STORAGE.get()), "Before stack has no mana storage");
+        assertValueEqual(helper, beforeStack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).manaStored(Sources.EARTH), 0, "Before stack not initially empty");
         assertValueEqual(helper, fontTile.getMana(), startFontMana, "Before font mana not as expected");
 
         // Confirm that mana was successfully siphoned
@@ -180,8 +180,8 @@ public class AutoChargerTests extends AbstractBaseTest {
         helper.succeedOnTickWhen(1, () -> {
             var afterStack = handler.getStackInSlot(0);
             assertFalse(helper, afterStack.isEmpty(), "After stack empty");
-            assertTrue(helper, afterStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()), "After stack has no mana storage");
-            int afterStackMana = afterStack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).getManaStored(Sources.EARTH);
+            assertTrue(helper, afterStack.has(DataComponentsPM.MANA_STORAGE.get()), "After stack has no mana storage");
+            int afterStackMana = afterStack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).manaStored(Sources.EARTH);
             int fontMana = fontTile.getMana();
             assertValueEqual(helper, afterStackMana, expectedSiphonAmount, "After stack mana total not as expected");
             assertValueEqual(helper, fontMana, startFontMana - expectedSiphonAmount + fontTile.getManaRechargedPerTick(), "After font mana not as expected");

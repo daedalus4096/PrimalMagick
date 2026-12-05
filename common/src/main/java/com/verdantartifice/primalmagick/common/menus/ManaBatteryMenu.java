@@ -70,7 +70,7 @@ public class ManaBatteryMenu extends AbstractTileSidedInventoryMenu<ManaBatteryT
         
         // Slot 1: charge slot
         this.chargeSlot = this.addSlot(Services.MENU.makeFilteredSlot(this.getTileInventory(Direction.NORTH), 0, 206, 34, 
-                new FilteredSlotProperties().filter(stack -> stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())).tooltip(CHARGE_SLOT_TOOLTIP)));
+                new FilteredSlotProperties().filter(stack -> stack.has(DataComponentsPM.MANA_STORAGE.get())).tooltip(CHARGE_SLOT_TOOLTIP)));
 
         // Slots 2-28: player backpack
         for (int i = 0; i < 3; i++) {
@@ -89,7 +89,7 @@ public class ManaBatteryMenu extends AbstractTileSidedInventoryMenu<ManaBatteryT
     
     @Override
     public void setSynchronizer(ContainerSynchronizer pSynchronizer) {
-        // The data slot values anticipated by this menu are too large to be transfered by the vanilla synchronizer,
+        // The data slot values anticipated by this menu are too large to be transferred by the vanilla synchronizer,
         // which transmits data slot values as shorts.  Assuming that this menu is on the server side, ignore the
         // given synchronizer and substitute in one which can handle larger values.
         if (this.player instanceof ServerPlayer serverPlayer) {

@@ -10,12 +10,12 @@ import com.verdantartifice.primalmagick.common.spells.mods.SpellModsPM;
 import com.verdantartifice.primalmagick.common.tags.SpellPropertyTagsPM;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.jetbrains.annotations.NotNull;
 
@@ -65,7 +65,7 @@ public abstract class AbstractSpellPayload<T extends AbstractSpellPayload<T>> im
         return this.getPropertiesInner().stream().filter(prop -> prop.id().equals(id)).findFirst().orElse(null);
     }
     
-    public int getModdedPropertyValue(@Nonnull SpellProperty property, @Nonnull SpellPackage spell, @Nullable ItemStack spellSource, @Nullable LivingEntity caster, HolderLookup.Provider registries) {
+    public int getModdedPropertyValue(@Nonnull SpellProperty property, @Nonnull SpellPackage spell, @Nullable DataComponentGetter sourceComponents, @Nullable LivingEntity caster, HolderLookup.Provider registries) {
         MutableInt retVal = new MutableInt(spell.payload().getPropertyValue(property));
         if (retVal.intValue() > 0 && !SpellPropertiesPM.AMPLIFY_POWER.get().equals(property) && property.is(SpellPropertyTagsPM.AMPLIFIABLE)) {
             // For power or duration properties greater than zero, increase the total result by

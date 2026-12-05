@@ -22,8 +22,8 @@
           "value": 12
         },
         "minecraft:rarity": "common",
-        "primalmagick:capability_mana_storage": {
-          "allowedSources": [
+        "primalmagick:mana_storage": {
+          "allowed": [
             "primalmagick:hallowed",
             "primalmagick:sun",
             "primalmagick:blood",
@@ -34,8 +34,20 @@
             "primalmagick:void",
             "primalmagick:earth"
           ],
-          "capacity": 7500,
-          "mana": {
+          "manaCapacity": {
+            "sources": {
+              "primalmagick:blood": 7500,
+              "primalmagick:earth": 7500,
+              "primalmagick:hallowed": 7500,
+              "primalmagick:infernal": 7500,
+              "primalmagick:moon": 7500,
+              "primalmagick:sea": 7500,
+              "primalmagick:sky": 7500,
+              "primalmagick:sun": 7500,
+              "primalmagick:void": 7500
+            }
+          },
+          "manaStored": {
             "sources": {}
           },
           "maxExtract": 2147483647,

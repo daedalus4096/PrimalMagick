@@ -4,7 +4,6 @@ import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.wands.FormFactor;
 import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.IStaff;
@@ -26,10 +25,7 @@ import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 /**
  * Item definition for a modular wand.  Modular wands are made up of cores, caps, and gems, and their
@@ -57,17 +53,7 @@ public abstract class ModularWandItem extends AbstractWandItem {
             return gem.getCapacity();
         }
     }
-    
-    @Override
-    public int getBaseCostModifier(ItemStack stack) {
-        // The base mana cost modifier of a wand is determined by its cap
-        if (stack == null || !stack.has(DataComponentsPM.MODULAR_WAND.get())) {
-            return 0;
-        } else {
-            return stack.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC).composition().cap().getBaseCostModifier();
-        }
-    }
-    
+
     @Override
     public int getSiphonAmount(ItemStack stack) {
         // The siphon amount of a wand is determined by its cap
@@ -126,58 +112,4 @@ public abstract class ModularWandItem extends AbstractWandItem {
             }
         }
     }
-    
-    protected int getCoreSpellSlotCount(@Nullable WandCore core) {
-        return (core == null) ? 0 : core.getSpellSlots();
-    }
-
-    @Override
-    public Component getSpellCapacityText(ItemStack stack) {
-        if (stack == null || !stack.has(DataComponentsPM.MODULAR_WAND.get())) {
-            return Component.translatable("tooltip.primalmagick.spells.capacity", 0);
-        } else {
-            WandCore core = stack.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC).composition().core();
-            int baseSlots = this.getCoreSpellSlotCount(core);
-            Source bonusSlot = core.getBonusSlot();
-            if (bonusSlot == null) {
-                return Component.translatable("tooltip.primalmagick.spells.capacity", baseSlots);
-            } else {
-                Component bonusText = Component.translatable(bonusSlot.getNameTranslationKey());
-                return Component.translatable("tooltip.primalmagick.spells.capacity_with_bonus", baseSlots, bonusText);
-            }
-        }
-    }
-
-    @Override
-    public boolean canAddSpell(ItemStack stack, SpellPackage spell) {
-        if (stack == null || spell == null || spell.payload() == null) {
-            return false;
-        }
-        
-        // The number of spells which can be inscribed onto a wand is determined by its core
-        if (!stack.has(DataComponentsPM.MODULAR_WAND.get())) {
-            return false;
-        }
-
-        // Determine the payload sources of all spells to be included in the given wand
-        List<Source> spellSources = this.getSpells(stack).stream()
-                .filter(p -> (p != null && p.payload() != null))
-                .map(p -> p.payload().getComponent().getSource())
-                .collect(Collectors.toCollection(ArrayList::new));
-        spellSources.add(spell.payload().getComponent().getSource());
-
-        WandCore core = stack.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC).composition().core();
-        int coreSlots = this.getCoreSpellSlotCount(core);
-        if (spellSources.size() < coreSlots + 1) {
-            // If the spells fit in the base slots without the bonus, then it's fine
-            return true;
-        } else if (spellSources.size() > coreSlots + 1) {
-            // If the bonus slot wouldn't be enough to make them fit, then reject
-            return false;
-        } else {
-            // If using exactly the slot count plus bonus slot, only allow if one of the spells is of the same source as the bonus
-            return core.getBonusSlot() != null && spellSources.contains(core.getBonusSlot());
-        }
-    }
-
 }

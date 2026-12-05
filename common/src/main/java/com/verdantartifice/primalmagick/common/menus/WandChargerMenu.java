@@ -10,7 +10,6 @@ import com.verdantartifice.primalmagick.common.research.requirements.ResearchReq
 import com.verdantartifice.primalmagick.common.tags.ItemTagsPM;
 import com.verdantartifice.primalmagick.common.tiles.mana.WandChargerTileEntity;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
-import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -61,7 +60,7 @@ public class WandChargerMenu extends AbstractTileSidedInventoryMenu<WandChargerT
         
         // Slot 1: wand input/output
         this.wandSlot = this.addSlot(Services.MENU.makeFilteredSlot(this.getTileInventory(Direction.NORTH), 0, 108, 35, 
-                new FilteredSlotProperties().filter(stack -> stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())).tooltip(WAND_SLOT_TOOLTIP)));
+                new FilteredSlotProperties().filter(stack -> stack.has(DataComponentsPM.MANA_STORAGE.get())).tooltip(WAND_SLOT_TOOLTIP)));
         
         // Slots 2-28: player backpack
         for (int i = 0; i < 3; i++) {

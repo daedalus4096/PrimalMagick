@@ -3,6 +3,8 @@ package com.verdantartifice.primalmagick.common.spells;
 import com.google.common.collect.ImmutableList;
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerCooldowns;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.SpellContainerDataComponent;
 import com.verdantartifice.primalmagick.common.entities.projectiles.SpellMineEntity;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.wands.AbstractWandItem;
@@ -20,11 +22,12 @@ import com.verdantartifice.primalmagick.common.spells.payloads.SpellPayloadType;
 import com.verdantartifice.primalmagick.common.spells.vehicles.ConfiguredSpellVehicle;
 import com.verdantartifice.primalmagick.common.spells.vehicles.SpellVehicleType;
 import com.verdantartifice.primalmagick.common.tags.EntityTypeTagsPM;
-import com.verdantartifice.primalmagick.common.wands.ISpellContainer;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -107,50 +110,15 @@ public class SpellManager {
         }
     }
 
-    public static void appendSpellListingText(@Nullable Player pPlayer, ItemStack pStack, Item.TooltipContext pContext, Consumer<Component> pTooltipComponents) {
-        if (pStack.getItem() instanceof ISpellContainer spellContainer) {
-            List<SpellPackage> spells = spellContainer.getSpells(pStack);
-            int activeIndex = spellContainer.getActiveSpellIndex(pStack);
-            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.wand_header", spellContainer.getSpellCapacityText(pStack)));
-            if (spells.isEmpty()) {
-                pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.none"));
-            } else {
-                for (int index = 0; index < spells.size(); index++) {
-                    SpellPackage spell = spells.get(index);
-                    if (index == activeIndex) {
-                        pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.name_selected", spell.getDisplayName()));
-                        SpellManager.getSpellPackageDetailTooltip(spell, pStack, pPlayer, true, pContext.registries()).forEach(pTooltipComponents);
-                    } else {
-                        pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.name_unselected", spell.getDisplayName()));
-                    }
-                }
-            }
-        }
-    }
-
-    public static void appendActiveSpellText(ItemStack pStack, Consumer<Component> pTooltipComponents) {
-        if (pStack.getItem() instanceof ISpellContainer spellContainer) {
-            SpellPackage activeSpell = spellContainer.getActiveSpell(pStack);
-            Component activeSpellName = (activeSpell == null) ?
-                    Component.translatable("tooltip.primalmagick.none") :
-                    activeSpell.getDisplayName();
-            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.spells.short_wand_header", activeSpellName));
-        }
-    }
-
     public static @NotNull List<SpellPackage> getSpells(@NotNull ItemStack mainHandStack, @NotNull ItemStack offHandStack) {
         ImmutableList.Builder<SpellPackage> builder = ImmutableList.builder();
         if (mainHandStack.getItem() instanceof IWand mainHandWand && offHandStack.getItem() instanceof IWand) {
             // If both hands are holding wands, then only return spells from the main hand
-            builder.addAll(mainHandWand.getSpells(mainHandStack));
+            builder.addAll(mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells());
         } else {
             // Otherwise, combine the spell lists of the two containers, if applicable
-            if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) {
-                builder.addAll(mainHandContainer.getSpells(mainHandStack));
-            }
-            if (offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-                builder.addAll(offHandContainer.getSpells(offHandStack));
-            }
+            builder.addAll(mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells());
+            builder.addAll(offHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells());
         }
         return builder.build();
     }
@@ -160,59 +128,52 @@ public class SpellManager {
     }
 
     public static int getActiveSpellIndex(@NotNull ItemStack mainHandStack, @NotNull ItemStack offHandStack) {
-        if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) {
-            int mainHandSelection = mainHandContainer.getActiveSpellIndex(mainHandStack);
-            if (mainHandSelection != ISpellContainer.OTHER_HAND_SELECTED) {
+        if (mainHandStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
+            int mainHandSelection = mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeIndex();
+            if (mainHandSelection != SpellContainerDataComponent.OTHER_HAND_SELECTED) {
                 return mainHandSelection;
             }
         }
-        if (offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-            int offHandSelection = offHandContainer.getActiveSpellIndex(offHandStack);
-            if (offHandSelection != ISpellContainer.OTHER_HAND_SELECTED) {
-                int padding = (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) ? mainHandContainer.getSpellCount(mainHandStack) : 0;
+        if (offHandStack.has(DataComponentsPM.SPELL_CONTAINER.get())) {
+            int offHandSelection = offHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeIndex();
+            if (offHandSelection != SpellContainerDataComponent.OTHER_HAND_SELECTED) {
+                int padding = mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).spells().size();
                 return offHandSelection + padding;
             }
         }
-        return ISpellContainer.NO_SPELL_SELECTED;
+        return SpellContainerDataComponent.NO_SPELL_SELECTED;
     }
 
     public static @Nullable SpellPackage getActiveSpell(@NotNull ItemStack mainHandStack, @NotNull ItemStack offHandStack) {
-        if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer) {
-            SpellPackage activeSpell = mainHandContainer.getActiveSpell(mainHandStack);
-            if (activeSpell != null) {
-                return activeSpell;
-            }
-        }
-        if (offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-            return offHandContainer.getActiveSpell(offHandStack);
-        }
-        return null;
+        return mainHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY).activeSpell()
+                .or(offHandStack.getOrDefault(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY)::activeSpell)
+                .orElse(null);
     }
 
     public static boolean setActiveSpellIndex(@Nullable Player player, @NotNull ItemStack mainHandStack, @NotNull ItemStack offHandStack, int index) {
         boolean retVal = false;
-        if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer && offHandStack.getItem() instanceof ISpellContainer offHandContainer) {
-            int mainHandCount = mainHandContainer.getSpellCount(mainHandStack);
-            if (index == ISpellContainer.NO_SPELL_SELECTED) {
-                mainHandContainer.setActiveSpellIndex(mainHandStack, index);
-                offHandContainer.setActiveSpellIndex(offHandStack, index);
+        SpellContainerDataComponent mainHandComponent = mainHandStack.get(DataComponentsPM.SPELL_CONTAINER.get());
+        SpellContainerDataComponent offHandComponent = offHandStack.get(DataComponentsPM.SPELL_CONTAINER.get());
+        if (mainHandComponent != null && offHandComponent != null) {
+            int mainHandCount = mainHandComponent.spells().size();
+            if (index == SpellContainerDataComponent.NO_SPELL_SELECTED) {
+                mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
+                offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
                 retVal = true;
             } else if (index >= 0 && index < mainHandCount) {
-                mainHandContainer.setActiveSpellIndex(mainHandStack, index);
-                offHandContainer.setActiveSpellIndex(offHandStack, ISpellContainer.OTHER_HAND_SELECTED);
+                mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
+                offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(SpellContainerDataComponent.OTHER_HAND_SELECTED));
                 retVal = true;
-            } else if (index >= mainHandCount && index < mainHandCount + offHandContainer.getSpellCount(offHandStack)) {
-                mainHandContainer.setActiveSpellIndex(mainHandStack, ISpellContainer.OTHER_HAND_SELECTED);
-                offHandContainer.setActiveSpellIndex(offHandStack, index - mainHandCount);
+            } else if (index >= mainHandCount && index < mainHandCount + offHandComponent.spells().size()) {
+                mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(SpellContainerDataComponent.OTHER_HAND_SELECTED));
+                offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
                 retVal = true;
             }
-        } else if (mainHandStack.getItem() instanceof ISpellContainer mainHandContainer &&
-                (index == ISpellContainer.NO_SPELL_SELECTED || (index >= 0 && index < mainHandContainer.getSpellCount(mainHandStack)))) {
-            mainHandContainer.setActiveSpellIndex(mainHandStack, index);
+        } else if (mainHandComponent != null && (index == SpellContainerDataComponent.NO_SPELL_SELECTED || (index >= 0 && index < mainHandComponent.spells().size()))) {
+            mainHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
             retVal = true;
-        } else if (offHandStack.getItem() instanceof ISpellContainer offHandContainer &&
-                (index == ISpellContainer.NO_SPELL_SELECTED || (index >= 0 && index < offHandContainer.getSpellCount(offHandStack)))) {
-            offHandContainer.setActiveSpellIndex(offHandStack, index);
+        } else if (offHandComponent != null && (index == SpellContainerDataComponent.NO_SPELL_SELECTED || (index >= 0 && index < offHandComponent.spells().size()))) {
+            offHandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.withActiveIndex(index));
             retVal = true;
         }
 
@@ -274,44 +235,5 @@ public class SpellManager {
             // Don't allow misc entities like arrows and fishing bobbers unless explicitly allow-listed
             return !entity.getType().getCategory().equals(MobCategory.MISC);
         }
-    }
-    
-    @NotNull
-    public static List<Component> getSpellPackageDetailTooltip(@Nullable SpellPackage spell, @NotNull ItemStack spellSource, @Nullable Player player, boolean indent, HolderLookup.Provider registries) {
-        List<Component> retVal = new ArrayList<>();
-        Component leader = indent ? Component.literal("    ") : Component.literal("");
-        if (spell != null) {
-            ConfiguredSpellVehicle<?> vehicle = spell.vehicle();
-            if (vehicle != null) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.vehicle", vehicle.getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            }
-            
-            ConfiguredSpellPayload<?> payload = spell.payload();
-            if (payload != null) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.payload", payload.getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            }
-            
-            Optional<ConfiguredSpellMod<?>> primary = spell.primaryMod();
-            Optional<ConfiguredSpellMod<?>> secondary = spell.secondaryMod();
-            if (primary.isPresent() && primary.get().getComponent().isActive() && secondary.isPresent() && secondary.get().getComponent().isActive()) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.double", primary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries),
-                        secondary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            } else if (primary.isPresent() && primary.get().getComponent().isActive()) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.single", primary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            } else if (secondary.isPresent() && secondary.get().getComponent().isActive()) {
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mods.single", secondary.get().getComponent().getDetailTooltip(spell, spellSource, null, registries))));
-            }
-            
-            retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.cooldown", COOLDOWN_FORMATTER.format(spell.getCooldownTicks() / 20.0D))));
-            
-            if (spellSource.getItem() instanceof AbstractWandItem wandItem && player != null && payload != null) {
-                // Scale the spell's centimana cost down to whole mana points for display
-                Source source = payload.getComponent().getSource();
-                SourceList baseCost = spell.getManaCost();
-                SourceList modifiedCost = wandItem.getModifiedCost(spellSource, player, baseCost, registries);
-                retVal.add(leader.copy().append(Component.translatable("tooltip.primalmagick.spells.details.mana_cost", modifiedCost.getScaledText(0.01D))));
-            }
-        }
-        return retVal;
     }
 }

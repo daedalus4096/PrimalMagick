@@ -227,7 +227,7 @@ public class ManaManager {
             return true;
         }
 
-        int modifiedAmount = wandStack.getItem() instanceof IWand wand ? wand.getModifiedCost(wandStack, player, source, amount, registries) : amount;
+        int modifiedAmount = wandStack.getItem() instanceof IWand ? IManaContainer.getModifiedCost(wandStack, player, source, amount, registries) : amount;
         if (modifiedAmount > 0) {
             // Deduct mana from equipment in reverse priority order (i.e. wand last)
             int leftover = deductManaInner(player, wandStack, source, modifiedAmount);
@@ -258,7 +258,7 @@ public class ManaManager {
         for (Source source : sources.getSources()) {
             int rawAmount = sources.getAmount(source);
             if (getMana(player, source) != IManaContainer.INFINITE_MANA) {
-                int modifiedAmount = wandStack.getItem() instanceof IWand wand ? wand.getModifiedCost(wandStack, player, source, rawAmount, registries) : rawAmount;
+                int modifiedAmount = wandStack.getItem() instanceof IWand ? IManaContainer.getModifiedCost(wandStack, player, source, rawAmount, registries) : rawAmount;
                 if (modifiedAmount > 0) {
                     // Deduct mana from equipment in reverse priority order (i.e. wand last)
                     int leftover = deductManaInner(player, wandStack, source, modifiedAmount);
@@ -325,9 +325,9 @@ public class ManaManager {
      * @return true if sufficient mana is present, false otherwise
      */
     public static boolean containsMana(@Nullable Player player, @Nullable ItemStack wandStack, @Nullable Source source, int amount, HolderLookup.Provider registries) {
-        if (player != null && wandStack != null && source != null && wandStack.getItem() instanceof IWand wand) {
+        if (player != null && wandStack != null && source != null && wandStack.getItem() instanceof IWand) {
             int totalMana = getMana(player, source);
-            return totalMana == IManaContainer.INFINITE_MANA || totalMana >= wand.getModifiedCost(wandStack, player, source, amount, registries);
+            return totalMana == IManaContainer.INFINITE_MANA || totalMana >= IManaContainer.getModifiedCost(wandStack, player, source, amount, registries);
         }
         return false;
     }

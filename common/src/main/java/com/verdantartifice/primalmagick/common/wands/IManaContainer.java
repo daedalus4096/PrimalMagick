@@ -3,19 +3,19 @@ package com.verdantartifice.primalmagick.common.wands;
 import com.verdantartifice.primalmagick.common.attunements.AttunementManager;
 import com.verdantartifice.primalmagick.common.attunements.AttunementThreshold;
 import com.verdantartifice.primalmagick.common.attunements.AttunementType;
-import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.effects.EffectsPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
 import com.verdantartifice.primalmagick.common.items.armor.IManaDiscountGear;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
-import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.stats.StatsManager;
 import com.verdantartifice.primalmagick.common.stats.StatsPM;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
@@ -40,7 +40,8 @@ public interface IManaContainer {
     DecimalFormat FRACTIONAL_MANA_FORMATTER = new DecimalFormat("######0.00");
     DecimalFormat WHOLE_MANA_FORMATTER = new DecimalFormat("#######");
 
-    ManaStorage getManaStorage(ItemStack stack);
+    @NotNull
+    ManaStorageDataComponent getManaStorage(ItemStack stack);
 
     /**
      * Get the amount of centimana for the given source which is contained in the given wand stack.
@@ -57,7 +58,7 @@ public interface IManaContainer {
             // Otherwise get the current centimana for that source from the stack's data
             int retVal = 0;
             if (stack != null && source != null) {
-                retVal = this.getManaStorage(stack).getManaStored(source);
+                retVal = this.getManaStorage(stack).manaStored(source);
             }
             return retVal;
         }
@@ -93,18 +94,7 @@ public interface IManaContainer {
      */
     @NotNull
     default SourceList getAllMana(@Nullable ItemStack stack) {
-        SourceList retVal = SourceList.EMPTY;
-        SourceList stored = this.getManaStorage(stack).getAllManaStored();
-        for (Source source : Sources.getAllSorted()) {
-            if (this.getMaxMana(stack, source) == IManaContainer.INFINITE_MANA) {
-                // If the stack has infinite mana, set that into the returned source list (not merge; it would keep the default zero)
-                retVal = retVal.set(source, IManaContainer.INFINITE_MANA);
-            } else {
-                // Otherwise, merge the current centimana into the returned source list
-                retVal = retVal.merge(source, stored.getAmount(source));
-            }
-        }
-        return retVal;
+        return this.getManaStorage(stack).manaStored().copy();
     }
 
     /**
@@ -217,7 +207,7 @@ public interface IManaContainer {
             // If the wand stack contains enough mana, process the consumption and return success
             if (this.getMaxMana(stack, source) != IManaContainer.INFINITE_MANA) {
                 // Only actually consume something if the wand doesn't have infinite mana
-                this.setMana(stack, source, this.getMana(stack, source) - (amount == 0 ? 0 : Math.max(1, this.getModifiedCost(stack, player, source, amount, registries))));
+                this.setMana(stack, source, this.getMana(stack, source) - (amount == 0 ? 0 : Math.max(1, IManaContainer.getModifiedCost(stack, player, source, amount, registries))));
             }
 
             if (player != null) {
@@ -252,7 +242,7 @@ public interface IManaContainer {
                 int realAmount = amount / 100;
                 if (this.getMaxMana(stack, source) != IManaContainer.INFINITE_MANA) {
                     // Only actually consume something if the wand doesn't have infinite mana
-                    this.setMana(stack, source, this.getMana(stack, source) - this.getModifiedCost(stack, player, source, amount, registries));
+                    this.setMana(stack, source, this.getMana(stack, source) - IManaContainer.getModifiedCost(stack, player, source, amount, registries));
                 }
 
                 if (player != null) {
@@ -314,7 +304,7 @@ public interface IManaContainer {
      */
     default boolean containsMana(ItemStack stack, Player player, Source source, int amount, HolderLookup.Provider registries) {
         // A wand stack with infinite mana always contains the requested amount of mana
-        return this.getMaxMana(stack, source) == IManaContainer.INFINITE_MANA || this.getMana(stack, source) >= this.getModifiedCost(stack, player, source, amount, registries);
+        return this.getMaxMana(stack, source) == IManaContainer.INFINITE_MANA || this.getMana(stack, source) >= IManaContainer.getModifiedCost(stack, player, source, amount, registries);
     }
 
     /**
@@ -352,27 +342,19 @@ public interface IManaContainer {
     }
 
     /**
-     * Get the base mana cost modifier to be applied to mana consumption, in whole percentage points, as determined by
-     * the cap of the wand, if any.
-     *
-     * @param stack the wand stack to be queried
-     * @return the base mana cost modifier to be applied to mana consumption
-     */
-    int getBaseCostModifier(@Nullable ItemStack stack);
-
-    /**
      * Get the total mana cost modifier to be applied to mana consumption, in whole percentage points, from all factors
      * (e.g. wand cap, player gear, attunement).
      *
-     * @param stack      the wand stack to be queried
-     * @param player     the player consuming the mana
-     * @param source     the type of mana being consumed
-     * @param registries a registry lookup provider
+     * @param componentGetter the wand stack to be queried
+     * @param player          the player consuming the mana
+     * @param source          the type of mana being consumed
+     * @param registries      a registry lookup provider
      * @return the total mana cost modifier to be applied to mana consumption
      */
-    default int getTotalCostModifier(ItemStack stack, @Nullable Player player, Source source, HolderLookup.Provider registries) {
+    static int getTotalCostModifier(@NotNull DataComponentGetter componentGetter, @Nullable Player player, Source source, HolderLookup.Provider registries) {
         // Start with the base modifier, as determined by wand cap
-        int modifier = this.getBaseCostModifier(stack);
+        ModularWandDataComponent modularWandDataComponent = componentGetter.get(DataComponentsPM.MODULAR_WAND.get());
+        int modifier = modularWandDataComponent == null ? 0 : modularWandDataComponent.composition().cap().getBaseCostModifier();
 
         if (player != null) {
             // Add discounts from equipped player gear and enchantments
@@ -414,9 +396,9 @@ public interface IManaContainer {
             }
         }
 
-        if (stack.has(DataComponentsPM.MODULAR_WAND.get())) {
+        if (modularWandDataComponent != null) {
             // Add discount for wand core alignment, if any
-            WandCore core = stack.getOrDefault(DataComponentsPM.MODULAR_WAND.get(), ModularWandDataComponent.BASIC).composition().core();
+            WandCore core = modularWandDataComponent.composition().core();
             if (core.getAlignedSources().contains(source)) {
                 modifier += 5;
             }
@@ -428,30 +410,30 @@ public interface IManaContainer {
     /**
      * Compute the final, fully-modified mana cost for the given base cost.
      *
-     * @param stack the wand stack to be queried
+     * @param componentGetter the wand stack to be queried
      * @param player the player consuming the mana
      * @param source the type of mana being consumed
      * @param baseCost the base amount of mana being consumed
      * @param registries a registry lookup provider
      * @return the final mana cost modified from the given base cost
      */
-    default int getModifiedCost(@Nullable ItemStack stack, @Nullable Player player, @Nullable Source source, int baseCost, HolderLookup.Provider registries) {
-        return (int)Math.floor(baseCost / (1 + (this.getTotalCostModifier(stack, player, source, registries) / 100.0D)));
+    static int getModifiedCost(@NotNull DataComponentGetter componentGetter, @Nullable Player player, @Nullable Source source, int baseCost, HolderLookup.Provider registries) {
+        return (int)Math.floor(baseCost / (1 + (IManaContainer.getTotalCostModifier(componentGetter, player, source, registries) / 100.0D)));
     }
 
     /**
      * Compute the final, fully-modified mana cost for the given base cost.
      *
-     * @param stack the wand stack to be queried
+     * @param componentGetter the wand stack to be queried
      * @param player the player consuming the mana
      * @param baseCost the base amount of mana being consumed for each source
      * @param registries a registry lookup provider
      * @return the final mana cost modified from the given base costs
      */
-    default SourceList getModifiedCost(@Nullable ItemStack stack, @Nullable Player player, SourceList baseCost, HolderLookup.Provider registries) {
+    static SourceList getModifiedCost(@NotNull DataComponentGetter componentGetter, @Nullable Player player, SourceList baseCost, HolderLookup.Provider registries) {
         SourceList retVal = SourceList.EMPTY;
         for (Source s : baseCost.getSources()) {
-            retVal = retVal.set(s, this.getModifiedCost(stack, player, s, baseCost.getAmount(s), registries));
+            retVal = retVal.set(s, IManaContainer.getModifiedCost(componentGetter, player, s, baseCost.getAmount(s), registries));
         }
         return retVal;
     }

@@ -2,12 +2,12 @@ package com.verdantartifice.primalmagick.common.menus;
 
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.crafting.WandInscriptionRecipe;
 import com.verdantartifice.primalmagick.common.items.wands.SpellScrollItem;
 import com.verdantartifice.primalmagick.common.menus.slots.FilteredSlotProperties;
 import com.verdantartifice.primalmagick.common.menus.slots.IWandSlot;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
-import com.verdantartifice.primalmagick.common.wands.ISpellContainer;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
@@ -62,7 +62,7 @@ public class WandInscriptionTableMenu extends AbstractContainerMenu {
         
         // Slot 1: Input wand
         this.wandSlot = this.addSlot(Services.MENU.makeFilteredSlot(componentInvWrapper, 0, 30, 35,
-                new FilteredSlotProperties().typeOf(ISpellContainer.class).tooltip(CASTER_SLOT_TOOLTIP)
+                new FilteredSlotProperties().filter(stack -> stack.has(DataComponentsPM.SPELL_CONTAINER.get())).tooltip(CASTER_SLOT_TOOLTIP)
                         .background(IWandSlot.TEXTURE).background(TOME_BACKGROUND)));
         
         // Slot 2: Input scroll
