@@ -2,32 +2,29 @@ package com.verdantartifice.primalmagick.common.items.tools;
 
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.WandGem;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.Equippable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.function.Consumer;
 
 public abstract class ManaOrbItem extends Item implements ITieredDevice, IManaContainer {
     private final DeviceTier tier;
 
     public ManaOrbItem(DeviceTier tier, Item.Properties pProperties) {
-        super(pProperties.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.OFFHAND).setDamageOnHurt(false).build()));
+        super(pProperties
+                .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.OFFHAND).setDamageOnHurt(false).build())
+                .component(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY.withStyle(TooltipStyle.MANA_ORB)));
         this.tier = tier;
     }
 
@@ -57,20 +54,12 @@ public abstract class ManaOrbItem extends Item implements ITieredDevice, IManaCo
         return stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
     }
 
-    protected boolean isAttuned(ItemStack stack) {
-        return !this.getManaStorage(stack).equals(ManaStorageDataComponent.EMPTY);
-    }
-
-    protected boolean isAttuned(ItemStack stack, Source source) {
-        return this.getManaStorage(stack).allowed().contains(source);
-    }
-
     public static ItemStack attuneStorage(@NotNull ItemStack stack, @Nullable Source source) {
         if (stack.getItem() instanceof ManaOrbItem) {
             ItemStack retVal = stack.copy();
             if (source == null) {
                 // If no source is given, then de-attune the orb; any stored mana is lost
-                retVal.set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
+                retVal.set(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY.withStyle(TooltipStyle.MANA_ORB));
             } else if (!stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).allowed().contains(source)) {
                 // If attuning to a source other than the one currently used, replace the stack's mana storage component
                 // with one for the given source; any stored mana of other sources is lost.
@@ -94,22 +83,5 @@ public abstract class ManaOrbItem extends Item implements ITieredDevice, IManaCo
     @Override
     public void setMana(@NotNull ItemStack stack, @NotNull Source source, int amount) {
         stack.update(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY, mana -> mana.withStored(source, amount));
-    }
-
-    @Override
-    public void appendHoverText(@NotNull ItemStack pStack, @NotNull TooltipContext pContext, @NotNull TooltipDisplay pTooltipDisplay, @NotNull Consumer<Component> pTooltipComponents, @NotNull TooltipFlag pTooltipFlag) {
-        if (this.isAttuned(pStack)) {
-            // Add detailed mana information
-            for (Source source : Sources.getAllSorted()) {
-                // Only include a mana source in the listing if this orb is attuned to it
-                if (this.isAttuned(pStack, source)) {
-                    Component nameComp = source.getNameText();
-                    Component line = Component.translatable("tooltip.primalmagick.source.mana_gauge", nameComp, this.getManaText(pStack, source, false), this.getMaxManaText(pStack, source));
-                    pTooltipComponents.accept(line);
-                }
-            }
-        } else {
-            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.mana_orb.unattuned").withStyle(ChatFormatting.GRAY));
-        }
     }
 }

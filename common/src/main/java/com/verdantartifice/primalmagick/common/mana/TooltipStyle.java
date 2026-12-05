@@ -12,7 +12,8 @@ import java.util.function.IntFunction;
 
 public enum TooltipStyle implements StringRepresentable {
     BASIC(0, "basic"),
-    WAND(1, "wand");
+    WAND(1, "wand"),
+    MANA_ORB(2, "mana_orb");
 
     private static final IntFunction<TooltipStyle> BY_ID = ByIdMap.continuous(TooltipStyle::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
     public static final Codec<TooltipStyle> CODEC = StringRepresentable.fromValues(TooltipStyle::values);

@@ -11,6 +11,7 @@ import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.common.wands.ModularWandDataComponent;
 import com.verdantartifice.primalmagick.platform.Services;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
@@ -112,7 +113,7 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
      */
     @NotNull
     public static ManaStorageDataComponent emptyManaOrb(@NotNull Source source, int capacity) {
-        return new ManaStorageDataComponent(SourceList.EMPTY.set(source, capacity), Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, List.of(source), TooltipStyle.BASIC);
+        return new ManaStorageDataComponent(SourceList.EMPTY.set(source, capacity), Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, List.of(source), TooltipStyle.MANA_ORB);
     }
 
     @NotNull
@@ -255,6 +256,7 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
         List<Component> lines = switch (this.style) {
             case BASIC -> this.getBasicTooltipLines(tooltipContext, tooltipFlag, dataComponentGetter);
             case WAND -> this.getWandTooltipLines(tooltipContext, tooltipFlag, dataComponentGetter);
+            case MANA_ORB -> this.getManaOrbTooltipLines(tooltipContext, tooltipFlag, dataComponentGetter);
         };
         lines.forEach(consumer);
     }
@@ -288,6 +290,24 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
                     .filter(source -> source.isDiscovered(player))
                     .map(source -> this.getManaText(source, true).withStyle(source.getChatColor()))
                     .toList(), Component.literal("/")));
+        }
+        return retVal;
+    }
+
+    private List<Component> getManaOrbTooltipLines(@NotNull Item.TooltipContext tooltipContext, @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
+        List<Component> retVal = new ArrayList<>();
+        if (!this.allowed.isEmpty()) {
+            // Add detailed mana information
+            for (Source source : Sources.getAllSorted()) {
+                // Only include a mana source in the listing if this orb is attuned to it
+                if (this.allowed.contains(source)) {
+                    Component nameComp = source.getNameText();
+                    Component line = Component.translatable("tooltip.primalmagick.source.mana_gauge", nameComp, this.getManaText(source, false), this.getCapacityText(source));
+                    retVal.add(line);
+                }
+            }
+        } else {
+            retVal.add(Component.translatable("tooltip.primalmagick.mana_orb.unattuned").withStyle(ChatFormatting.GRAY));
         }
         return retVal;
     }
