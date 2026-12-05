@@ -53,8 +53,8 @@ public class WandSpellcastTests extends AbstractBaseTest {
                 .build();
 
         // Cast the spell
-        var spellContainer = wandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY,
-                container -> container.addSpell(spellPackage));
+        wandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.addSpell(spellPackage));
+        var spellContainer = wandStack.get(DataComponentsPM.SPELL_CONTAINER.get());
         assertTrue(helper, spellContainer != null, "Spell container was null after update");
         assertTrue(helper, spellContainer.spells().contains(spellPackage), "Spell was not added to the wand");
         assertTrue(helper, spellContainer.activeSpell().isPresent() && spellContainer.activeSpell().get().equals(spellPackage), "Spell was not set to active");
