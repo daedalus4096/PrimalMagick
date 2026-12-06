@@ -53,11 +53,6 @@ public class ClientRenderEvents {
                     () -> tooltip.add(Component.translatable("tooltip.primalmagick.mana_discount", discount).withStyle(ChatFormatting.DARK_AQUA)));
         }
         
-        // Show a tooltip entry if the item stack is runescribed
-        if (RuneManager.hasRunes(stack)) {
-            tooltip.add(Component.translatable("tooltip.primalmagick.runescribed").withStyle(ChatFormatting.DARK_AQUA));
-        }
-        
         // Show a tooltip entry if the item is a glamoured wand (this code is here instead of in AbstractWandItem for tooltip ordering reasons)
         if (stack.getItem() instanceof IWand wand && wand.isGlamoured(stack)) {
             tooltip.add(Component.translatable("tooltip.primalmagick.glamoured").withStyle(ChatFormatting.DARK_AQUA));

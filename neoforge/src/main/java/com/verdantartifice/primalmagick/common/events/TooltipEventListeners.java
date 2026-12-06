@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.events;
 
 import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import net.minecraft.core.component.DataComponents;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.tooltip.TooltipAppender;
@@ -20,5 +21,6 @@ public class TooltipEventListeners {
         event.registerComponentAppenderBeforeAll(DataComponentsPM.MANA_STORAGE.get(), TooltipAppender.createComponentAppender(DataComponentsPM.MANA_STORAGE.get()));
         event.registerComponentAppenderBeforeAll(DataComponentsPM.SPELL_CONTAINER.get(), TooltipAppender.createComponentAppender(DataComponentsPM.SPELL_CONTAINER.get()));
         event.registerComponentAppenderBeforeAll(DataComponentsPM.MORE_INFO.get(), TooltipAppender.createComponentAppender(DataComponentsPM.MORE_INFO.get()));
+        event.registerComponentAppenderAfter(DataComponentsPM.INSCRIBED_RUNES.get(), DataComponents.ENCHANTMENTS, TooltipAppender.createComponentAppender(DataComponentsPM.INSCRIBED_RUNES.get()));
     }
 }

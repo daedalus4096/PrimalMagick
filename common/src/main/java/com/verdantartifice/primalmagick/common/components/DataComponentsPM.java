@@ -7,6 +7,7 @@ import com.verdantartifice.primalmagick.common.concoctions.ConcoctionType;
 import com.verdantartifice.primalmagick.common.concoctions.FuseType;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.registries.IRegistryItem;
+import com.verdantartifice.primalmagick.common.runes.InscribedRunesDataComponent;
 import com.verdantartifice.primalmagick.common.runes.Rune;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
@@ -50,7 +51,7 @@ public class DataComponentsPM {
     
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> MANA_DISCOUNT = register("mana_discount", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<List<Rune>>> INSCRIBED_RUNES = register("inscribed_runes", builder -> builder.persistent(Rune.CODEC.listOf()).networkSynchronized(Rune.STREAM_CODEC.apply(ByteBufCodecs.list())));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<InscribedRunesDataComponent>> INSCRIBED_RUNES = register("inscribed_runes", builder -> builder.persistent(InscribedRunesDataComponent.CODEC).networkSynchronized(InscribedRunesDataComponent.STREAM_CODEC));
     
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<SpellPackage>> SPELL_PACKAGE = register("spell_package", builder -> builder.persistent(SpellPackage.codec()).networkSynchronized(SpellPackage.streamCodec()));
 

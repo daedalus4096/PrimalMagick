@@ -184,7 +184,7 @@ public class RuneManager {
      * @return true if the item stack has one or more runes applied, false otherwise
      */
     public static boolean hasRunes(@Nullable ItemStack stack) {
-        return !getRunes(stack).isEmpty();
+        return stack != null && stack.has(DataComponentsPM.INSCRIBED_RUNES.get());
     }
     
     /**
@@ -195,7 +195,13 @@ public class RuneManager {
      */
     @Nonnull
     public static List<Rune> getRunes(@Nullable ItemStack stack) {
-        return stack == null ? ImmutableList.of() : stack.getOrDefault(DataComponentsPM.INSCRIBED_RUNES.get(), ImmutableList.of());
+        if (stack != null) {
+            InscribedRunesDataComponent component = stack.get(DataComponentsPM.INSCRIBED_RUNES.get());
+            if (component != null) {
+                return component.runes();
+            }
+        }
+        return List.of();
     }
     
     /**
@@ -206,7 +212,7 @@ public class RuneManager {
      */
     public static void setRunes(@Nullable ItemStack stack, @Nullable List<Rune> runes) {
         if (stack != null && !stack.isEmpty() && runes != null && !runes.isEmpty()) {
-            stack.set(DataComponentsPM.INSCRIBED_RUNES.get(), runes);
+            stack.set(DataComponentsPM.INSCRIBED_RUNES.get(), new InscribedRunesDataComponent(runes));
         }
     }
     
