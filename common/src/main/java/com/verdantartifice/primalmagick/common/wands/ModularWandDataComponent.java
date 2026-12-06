@@ -6,6 +6,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.components.SpellContainerDataComponent;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -16,10 +18,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.item.enchantment.Enchantable;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * Data component identifying an item as a modularly constructed wand.
@@ -28,7 +33,7 @@ import java.util.Optional;
  * @param composition the components making up the wand
  * @param glamour the appearance-altering glamours applied to the wand
  */
-public record ModularWandDataComponent(@NotNull FormFactor formFactor, @NotNull Composition composition, @NotNull Glamour glamour) {
+public record ModularWandDataComponent(@NotNull FormFactor formFactor, @NotNull Composition composition, @NotNull Glamour glamour) implements TooltipProvider {
     public static final ModularWandDataComponent BASIC = new ModularWandDataComponent(FormFactor.WAND, Composition.BASIC, Glamour.EMPTY);
 
     public static final Codec<ModularWandDataComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -116,6 +121,14 @@ public record ModularWandDataComponent(@NotNull FormFactor formFactor, @NotNull 
     @NotNull
     public ModularWandDataComponent with(@NotNull Glamour glamour) {
         return new ModularWandDataComponent(this.formFactor, this.composition, Preconditions.checkNotNull(glamour));
+    }
+
+    @Override
+    public void addToTooltip(@NotNull Item.TooltipContext tooltipContext, @NotNull Consumer<Component> consumer,
+                             @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
+        if (!this.glamour.isEmpty()) {
+            consumer.accept(Component.translatable("tooltip.primalmagick.glamoured").withStyle(ChatFormatting.DARK_AQUA));
+        }
     }
 
     /**
