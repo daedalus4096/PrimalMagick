@@ -52,12 +52,6 @@ public class ClientRenderEvents {
                     source -> tooltip.add(Component.translatable("tooltip.primalmagick.mana_discount_attuned", discount, source.getNameText(ChatFormatting.DARK_AQUA)).withStyle(ChatFormatting.DARK_AQUA)),
                     () -> tooltip.add(Component.translatable("tooltip.primalmagick.mana_discount", discount).withStyle(ChatFormatting.DARK_AQUA)));
         }
-
-        // Show a tooltip entry if the item has a warding module attached
-        if (WardingModuleItem.hasWardAttached(stack)) {
-            Component levelComponent = Component.translatable("enchantment.level." + WardingModuleItem.getAttachedWardLevel(stack));
-            tooltip.add(Component.translatable("tooltip.primalmagick.warded").append(CommonComponents.SPACE).append(levelComponent).withStyle(ChatFormatting.DARK_AQUA));
-        }
     }
     
     public static void onRenderTooltipGatherComponents(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements) {

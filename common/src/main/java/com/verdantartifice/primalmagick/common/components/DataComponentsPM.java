@@ -69,7 +69,7 @@ public class DataComponentsPM {
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_PRIMARY_POSITION = register("dowsing_primary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<BlockPos>> DOWSING_SECONDARY_POSITION = register("dowsing_secondary_position", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
 
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> WARD_LEVEL = register("ward_level", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<WardDataComponent>> WARD_LEVEL = register("ward", builder -> builder.persistent(WardDataComponent.CODEC).networkSynchronized(WardDataComponent.STREAM_CODEC));
     
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Source>> SOURCE_TINT = register("source_tint", builder -> builder.persistent(Source.CODEC).networkSynchronized(Source.STREAM_CODEC));
 

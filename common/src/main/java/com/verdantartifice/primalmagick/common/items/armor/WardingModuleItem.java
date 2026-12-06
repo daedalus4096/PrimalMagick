@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.common.items.armor;
 import com.google.common.collect.ImmutableList;
 import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.WardDataComponent;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
@@ -75,7 +76,7 @@ public class WardingModuleItem extends Item implements ITieredDevice {
 
     public ItemStack applyWard(ItemStack stack) {
         if (this.hasWard() && canApplyWard(stack)) {
-            stack.set(DataComponentsPM.WARD_LEVEL.get(), this.getWardLevel());
+            stack.set(DataComponentsPM.WARD_LEVEL.get(), new WardDataComponent(this.getWardLevel()));
             if (!stack.has(DataComponentsPM.MANA_STORAGE.get())) {
                 // TODO Properly handle case where item already has a mana storage component; shouldn't be any items that do that yet
                 stack.set(DataComponentsPM.MANA_STORAGE.get(),
@@ -91,11 +92,15 @@ public class WardingModuleItem extends Item implements ITieredDevice {
     }
     
     public static boolean hasWardAttached(ItemStack stack) {
-        return stack.is(ItemTagsPM.WARDABLE_ARMOR) && stack.getOrDefault(DataComponentsPM.WARD_LEVEL.get(), 0) > 0;
+        return stack.is(ItemTagsPM.WARDABLE_ARMOR) && stack.has(DataComponentsPM.WARD_LEVEL.get());
     }
     
     public static int getAttachedWardLevel(ItemStack stack) {
-        return stack.getOrDefault(DataComponentsPM.WARD_LEVEL.get(), 0);
+        WardDataComponent component = stack.get(DataComponentsPM.WARD_LEVEL.get());
+        if (component != null) {
+            return component.level();
+        }
+        return 0;
     }
     
     public static List<Supplier<? extends Item>> getApplicableItems() {
