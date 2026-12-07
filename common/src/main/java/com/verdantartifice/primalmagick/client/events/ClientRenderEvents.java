@@ -18,7 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityReference;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
@@ -31,10 +30,6 @@ import java.util.List;
  * @author Daedalus4096
  */
 public class ClientRenderEvents {
-    public static void renderTooltip(ItemStack stack, Player player, List<Component> tooltip) {
-        // FIXME Remove
-    }
-    
     public static void onRenderTooltipGatherComponents(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements) {
         Minecraft mc = Minecraft.getInstance();
         Screen gui = mc.screen;

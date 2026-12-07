@@ -6,7 +6,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * Neoforge listeners for client-only rendering events.
@@ -15,11 +14,6 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  */
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class ClientRenderEventListeners {
-    @SubscribeEvent
-    public static void renderTooltip(ItemTooltipEvent event) {
-        ClientRenderEvents.renderTooltip(event.getItemStack(), event.getEntity(), event.getToolTip());
-    }
-    
     @SubscribeEvent
     public static void onRenderTooltipGatherComponents(RenderTooltipEvent.GatherComponents event) {
         ClientRenderEvents.onRenderTooltipGatherComponents(event.getItemStack(), event.getTooltipElements());
