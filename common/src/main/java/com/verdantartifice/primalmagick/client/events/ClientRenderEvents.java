@@ -6,25 +6,14 @@ import com.verdantartifice.primalmagick.client.config.KeyBindings;
 import com.verdantartifice.primalmagick.client.util.GuiUtils;
 import com.verdantartifice.primalmagick.common.affinities.AffinityManager;
 import com.verdantartifice.primalmagick.common.affinities.AffinityTooltipComponent;
-import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
-import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
-import com.verdantartifice.primalmagick.common.items.armor.IManaDiscountGear;
-import com.verdantartifice.primalmagick.common.items.armor.WardingModuleItem;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
-import com.verdantartifice.primalmagick.common.runes.RuneManager;
-import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.sources.Sources;
-import com.verdantartifice.primalmagick.common.wands.IManaContainer;
-import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.platform.Services;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.entity.Entity;
@@ -35,7 +24,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Respond to client-only rendering events.
@@ -44,14 +32,7 @@ import java.util.Optional;
  */
 public class ClientRenderEvents {
     public static void renderTooltip(ItemStack stack, Player player, List<Component> tooltip) {
-        // Show a tooltip entry if the item stack grants a mana discount
-        if (stack.getItem() instanceof IManaDiscountGear discountItem) {
-            int discount = discountItem.getBestManaDiscount(stack, player);
-            Optional<Source> attunedSource = discountItem.getAttunedSource(stack, player);
-            attunedSource.ifPresentOrElse(
-                    source -> tooltip.add(Component.translatable("tooltip.primalmagick.mana_discount_attuned", discount, source.getNameText(ChatFormatting.DARK_AQUA)).withStyle(ChatFormatting.DARK_AQUA)),
-                    () -> tooltip.add(Component.translatable("tooltip.primalmagick.mana_discount", discount).withStyle(ChatFormatting.DARK_AQUA)));
-        }
+        // FIXME Remove
     }
     
     public static void onRenderTooltipGatherComponents(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements) {

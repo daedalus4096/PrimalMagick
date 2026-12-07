@@ -49,7 +49,7 @@ public class DataComponentsPM {
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> STORED_EXPERIENCE = register("stored_experience", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Boolean>> ENABLED = register("enabled", builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
     
-    public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> MANA_DISCOUNT = register("mana_discount", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<ManaDiscountDataComponent>> MANA_DISCOUNT = register("mana_discount", builder -> builder.persistent(ManaDiscountDataComponent.CODEC).networkSynchronized(ManaDiscountDataComponent.STREAM_CODEC));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<InscribedRunesDataComponent>> INSCRIBED_RUNES = register("inscribed_runes", builder -> builder.persistent(InscribedRunesDataComponent.CODEC).networkSynchronized(InscribedRunesDataComponent.STREAM_CODEC));
     

@@ -4,11 +4,11 @@ import com.verdantartifice.primalmagick.common.attunements.AttunementManager;
 import com.verdantartifice.primalmagick.common.attunements.AttunementThreshold;
 import com.verdantartifice.primalmagick.common.attunements.AttunementType;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.ManaDiscountDataComponent;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.effects.EffectsPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
-import com.verdantartifice.primalmagick.common.items.armor.IManaDiscountGear;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.stats.StatsManager;
@@ -361,8 +361,9 @@ public interface IManaContainer {
             int gearDiscount = 0;
             for (EquipmentSlot slot : EquipmentSlot.values()) {
                 ItemStack gearStack = player.getItemBySlot(slot);
-                if (gearStack.getItem() instanceof IManaDiscountGear discountItem) {
-                    gearDiscount += discountItem.getManaDiscount(gearStack, player, source);
+                ManaDiscountDataComponent component = gearStack.get(DataComponentsPM.MANA_DISCOUNT.get());
+                if (component != null) {
+                    gearDiscount += component.getDiscount(gearStack, source);
                 }
                 gearDiscount += (2 * EnchantmentHelperPM.getEnchantmentLevel(gearStack, EnchantmentsPM.MANA_EFFICIENCY, registries));
             }
