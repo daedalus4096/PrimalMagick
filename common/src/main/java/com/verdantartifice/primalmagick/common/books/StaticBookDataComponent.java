@@ -85,6 +85,19 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
         return new BookView(Either.left(this.contents), this.language, comprehension);
     }
 
+    public StaticBookDataComponent transcribe(int playerComprehension) {
+        if (this.generation >= MAX_GENERATION) {
+            return this;
+        } else {
+            StaticBookDataComponent retVal = this.withGeneration(this.generation + 1);
+            int maxComprehension = Math.max(playerComprehension, this.translatedComprehension.orElse(0));
+            if (maxComprehension > 0) {
+                retVal = retVal.withTranslatedComprehension(maxComprehension);
+            }
+            return retVal;
+        }
+    }
+
     public StaticBookDataComponent withGeneration(int generation) {
         return new StaticBookDataComponent(this.contents, this.language, generation, this.authorOverride, this.translatedComprehension);
     }
