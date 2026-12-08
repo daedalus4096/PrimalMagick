@@ -5,9 +5,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
+import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -71,6 +73,12 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
         this(contents, language, MIN_GENERATION, Optional.empty(), Optional.empty());
     }
 
+    public static StaticBookDataComponent empty(HolderGetter.Provider registries) {
+        Holder<BookDefinition> defaultContents = registries.lookupOrThrow(RegistryKeysPM.BOOKS).getOrThrow(BooksPM.TEST_BOOK);
+        Holder<BookLanguage> defaultLanguage = registries.lookupOrThrow(RegistryKeysPM.BOOK_LANGUAGES).getOrThrow(BookLanguagesPM.DEFAULT);
+        return new StaticBookDataComponent(defaultContents, defaultLanguage);
+    }
+
     public Component authorText() {
         return this.authorOverride.map(Component::literal)
                 .orElseGet(() -> this.contents.unwrapKey()
@@ -109,6 +117,14 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
             }
             return retVal;
         }
+    }
+
+    public StaticBookDataComponent withContents(@NotNull Holder<BookDefinition> contents) {
+        return new StaticBookDataComponent(contents, this.language, this.generation, this.authorOverride, this.translatedComprehension);
+    }
+
+    public StaticBookDataComponent withLanguage(@NotNull Holder<BookLanguage> language) {
+        return new StaticBookDataComponent(this.contents, language, this.generation, this.authorOverride, this.translatedComprehension);
     }
 
     public StaticBookDataComponent withGeneration(int generation) {
