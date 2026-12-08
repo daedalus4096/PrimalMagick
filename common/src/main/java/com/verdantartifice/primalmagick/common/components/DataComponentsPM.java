@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.common.components;
 import com.mojang.serialization.Codec;
 import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
+import com.verdantartifice.primalmagick.common.books.StaticBookDataComponent;
 import com.verdantartifice.primalmagick.common.concoctions.ConcoctionType;
 import com.verdantartifice.primalmagick.common.concoctions.FuseType;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
@@ -36,6 +37,7 @@ public class DataComponentsPM {
         Services.DATA_COMPONENT_TYPES_REGISTRY.init();
     }
 
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<StaticBookDataComponent>> STATIC_BOOK = register("static_book", builder -> builder.persistent(StaticBookDataComponent.CODEC).networkSynchronized(StaticBookDataComponent.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Holder<BookDefinition>>> BOOK_DEFINITION = register("book_definition", builder -> builder.persistent(BookDefinition.HOLDER_CODEC).networkSynchronized(BookDefinition.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Holder<BookLanguage>>> BOOK_LANGUAGE = register("book_language", builder -> builder.persistent(BookLanguage.HOLDER_CODEC).networkSynchronized(BookLanguage.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<String>> AUTHOR_OVERRIDE = register("author_override", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));

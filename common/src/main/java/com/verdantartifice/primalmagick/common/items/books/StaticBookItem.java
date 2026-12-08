@@ -77,7 +77,7 @@ public class StaticBookItem extends Item {
         return getStaticAttribute(bookId, "title");
     }
     
-    protected static MutableComponent getAuthorFromBookId(ResourceKey<BookDefinition> bookId) {
+    public static MutableComponent getAuthorFromBookId(ResourceKey<BookDefinition> bookId) {
         return getStaticAttribute(bookId, "author");
     }
     
@@ -179,39 +179,6 @@ public class StaticBookItem extends Item {
         } else {
             return super.getName(pStack);
         }
-    }
-    
-    @Override
-    public void appendHoverText(ItemStack pStack, Item.TooltipContext pContext, TooltipDisplay pTooltipDisplay, Consumer<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
-        if (Services.PLATFORM.isClientDist() && hasAuthor(pStack)) {
-            Component authorText = BookHelper.getAuthorText(makeBookView(pStack, pContext.registries()), getAuthor(pStack));
-            pTooltipComponents.accept(Component.translatable("book.byAuthor", authorText).withStyle(ChatFormatting.GRAY));
-        }
-        getBookDefinition(pStack).ifPresent(defHolder -> {
-            getBookLanguage(pStack).ifPresent(langHolder -> {
-                pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.written_language.header", langHolder.value().getName()).withStyle(ChatFormatting.GRAY));
-                pTooltipComponents.accept(Component.translatable("book.generation." + getGeneration(pStack)).withStyle(ChatFormatting.GRAY));
-                if (Services.PLATFORM.isClientDist() && hasBookDefinition(pStack) && hasBookLanguage(pStack) && langHolder.value().isComplex()) {
-                    Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
-                    Optional<Integer> translatedComprehension = getTranslatedComprehension(pStack);
-                    int comprehension = Math.max(translatedComprehension.orElse(0), LinguisticsManager.getComprehension(player, langHolder));
-                    double percentage = BookHelper.getBookComprehension(new BookView(Either.left(defHolder), langHolder, comprehension));
-                    pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.written_language.comprehension", COMPREHENSION_FORMATTER.format(100 * percentage)).withStyle(ChatFormatting.GRAY));
-                    if (translatedComprehension.isPresent()) {
-                        if (translatedComprehension.get() >= langHolder.value().complexity()) {
-                            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.written_language.translated.full").withStyle(ChatFormatting.DARK_AQUA));
-                        } else if (translatedComprehension.get() > 0) {
-                            pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.written_language.translated.partial").withStyle(ChatFormatting.DARK_AQUA));
-                        }
-                    }
-                    
-                    int timesStudied = LinguisticsManager.getTimesStudied(player, defHolder, langHolder);
-                    if (timesStudied > 0) {
-                        pTooltipComponents.accept(Component.translatable("tooltip.primalmagick.written_language.times_studied", timesStudied).withStyle(ChatFormatting.DARK_AQUA));
-                    }
-                }
-            });
-        });
     }
 
     @Override

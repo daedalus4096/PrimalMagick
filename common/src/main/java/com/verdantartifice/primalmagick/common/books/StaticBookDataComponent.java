@@ -1,7 +1,12 @@
 package com.verdantartifice.primalmagick.common.books;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.client.util.ClientUtils;
+import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
+import com.verdantartifice.primalmagick.platform.Services;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -9,11 +14,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringUtil;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 import org.jetbrains.annotations.NotNull;
 
+import java.text.DecimalFormat;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -27,6 +34,7 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
                                       @NotNull Optional<String> authorOverride, @NotNull Optional<Integer> translatedComprehension) implements TooltipProvider {
     public static final int MIN_GENERATION = 0;
     public static final int MAX_GENERATION = 2;
+    private static final DecimalFormat COMPREHENSION_FORMATTER = new DecimalFormat("###.#");
 
     public static final Codec<StaticBookDataComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BookDefinition.HOLDER_CODEC.fieldOf("contents").forGetter(StaticBookDataComponent::contents),
@@ -63,6 +71,20 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
         this(contents, language, MIN_GENERATION, Optional.empty(), Optional.empty());
     }
 
+    public Component authorText() {
+        return this.authorOverride.map(Component::literal)
+                .orElseGet(() -> this.contents.unwrapKey()
+                        .map(StaticBookItem::getAuthorFromBookId)
+                        .orElse(Component.translatable("tooltip.primalmagick.written_book.author.unknown")));
+    }
+
+    public BookView view() {
+        Player player = Services.PLATFORM.isClientDist() ? ClientUtils.getCurrentPlayer() : null;
+        int playerComprehension = player != null ? LinguisticsManager.getComprehension(player, this.language) : 0;
+        int comprehension = Math.max(playerComprehension, this.translatedComprehension.orElse(0));
+        return new BookView(Either.left(this.contents), this.language, comprehension);
+    }
+
     public StaticBookDataComponent withGeneration(int generation) {
         return new StaticBookDataComponent(this.contents, this.language, generation, this.authorOverride, this.translatedComprehension);
     }
@@ -78,6 +100,28 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
     @Override
     public void addToTooltip(@NotNull Item.TooltipContext tooltipContext, @NotNull Consumer<Component> consumer,
                              @NotNull TooltipFlag tooltipFlag, @NotNull DataComponentGetter dataComponentGetter) {
-        // TODO Stub
+        if (Services.PLATFORM.isClientDist()) {
+            Component authorText = BookHelper.getAuthorText(this.view(), this.authorText());
+            consumer.accept(Component.translatable("book.byAuthor", authorText).withStyle(ChatFormatting.GRAY));
+        }
+        consumer.accept(Component.translatable("tooltip.primalmagick.written_language.header", this.language.value().getName()).withStyle(ChatFormatting.GRAY));
+        consumer.accept(Component.translatable("book.generation." + this.generation).withStyle(ChatFormatting.GRAY));
+        if (Services.PLATFORM.isClientDist() && this.language.value().isComplex()) {
+            Player player = ClientUtils.getCurrentPlayer();
+            double percentage = BookHelper.getBookComprehension(this.view());
+            consumer.accept(Component.translatable("tooltip.primalmagick.written_language.comprehension", COMPREHENSION_FORMATTER.format(100 * percentage)).withStyle(ChatFormatting.GRAY));
+            if (this.translatedComprehension.isPresent()) {
+                if (this.translatedComprehension.get() >= this.language.value().complexity()) {
+                    consumer.accept(Component.translatable("tooltip.primalmagick.written_language.translated.full").withStyle(ChatFormatting.DARK_AQUA));
+                } else if (this.translatedComprehension.get() > 0) {
+                    consumer.accept(Component.translatable("tooltip.primalmagick.written_language.translated.partial").withStyle(ChatFormatting.DARK_AQUA));
+                }
+            }
+
+            int timesStudied = LinguisticsManager.getTimesStudied(player, this.contents, this.language);
+            if (timesStudied > 0) {
+                consumer.accept(Component.translatable("tooltip.primalmagick.written_language.times_studied", timesStudied).withStyle(ChatFormatting.DARK_AQUA));
+            }
+        }
     }
 }
