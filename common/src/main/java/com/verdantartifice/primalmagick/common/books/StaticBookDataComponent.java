@@ -85,6 +85,19 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
         return new BookView(Either.left(this.contents), this.language, comprehension);
     }
 
+    /**
+     * Creates a copy of this component with its generation value incremented by one, if it can still be copied.
+     *
+     * @return a new generation of component, or the original if copying is not possible
+     */
+    public StaticBookDataComponent copyBook() {
+        if (this.generation >= MAX_GENERATION) {
+            return this;
+        } else {
+            return this.withGeneration(this.generation + 1);
+        }
+    }
+
     public StaticBookDataComponent transcribe(int playerComprehension) {
         if (this.generation >= MAX_GENERATION) {
             return this;

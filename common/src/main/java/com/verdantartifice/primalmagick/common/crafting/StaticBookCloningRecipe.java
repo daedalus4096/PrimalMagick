@@ -3,6 +3,8 @@ package com.verdantartifice.primalmagick.common.crafting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.common.books.StaticBookDataComponent;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
 import com.verdantartifice.primalmagick.common.tags.ItemTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
@@ -66,7 +68,8 @@ public class StaticBookCloningRecipe extends CustomRecipe {
     }
 
     private boolean canCraftCopy(ItemStack bookStack) {
-        return StaticBookItem.getBookId(bookStack).isPresent() && this.allowedGenerations.matches(StaticBookItem.getGeneration(bookStack));
+        StaticBookDataComponent component = bookStack.get(DataComponentsPM.STATIC_BOOK.get());
+        return component != null && this.allowedGenerations.matches(component.generation());
     }
 
     @Override
@@ -80,7 +83,7 @@ public class StaticBookCloningRecipe extends CustomRecipe {
             for (int index = 0; index < pContainer.size(); index++) {
                 ItemStack slotStack = pContainer.getItem(index);
                 if (!slotStack.isEmpty()) {
-                    if (this.source.test(slotStack) && slotStack.is(ItemTagsPM.STATIC_BOOKS)) {
+                    if (this.source.test(slotStack) && slotStack.has(DataComponentsPM.STATIC_BOOK.get())) {
                         if (hasSource) {
                             return false;
                         }
@@ -109,7 +112,7 @@ public class StaticBookCloningRecipe extends CustomRecipe {
         for (int index = 0; index < pContainer.size(); index++) {
             ItemStack slotStack = pContainer.getItem(index);
             if (!slotStack.isEmpty()) {
-                if (this.source.test(slotStack) && slotStack.is(ItemTagsPM.STATIC_BOOKS)) {
+                if (this.source.test(slotStack) && slotStack.has(DataComponentsPM.STATIC_BOOK.get())) {
                     if (!originalStack.isEmpty()) {
                         return ItemStack.EMPTY;
                     }
@@ -125,8 +128,13 @@ public class StaticBookCloningRecipe extends CustomRecipe {
         // FIXME Use consolidated data component for static book contents
         if (!originalStack.isEmpty() && count > 0 && this.canCraftCopy(originalStack)) {
             ItemStack copyStack = TransmuteRecipe.createWithOriginalComponents(this.result, originalStack, count - 1);
-            StaticBookItem.setGeneration(copyStack, StaticBookItem.getGeneration(originalStack) + 1);
-            return copyStack;
+            StaticBookDataComponent component = copyStack.get(DataComponentsPM.STATIC_BOOK.get());
+            if (component == null) {
+                return ItemStack.EMPTY;
+            } else {
+                copyStack.set(DataComponentsPM.STATIC_BOOK.get(), component.withGeneration(component.generation() + 1));
+                return copyStack;
+            }
         } else {
             return ItemStack.EMPTY;
         }
