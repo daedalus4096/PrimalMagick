@@ -50,4 +50,9 @@ public class SetStaticBookLanguageFunction extends LootItemConditionalFunction {
                 () -> LOGGER.warn("Cannot find book language {} with which to set static book component data", this.languageKey));
         return itemStack;
     }
+
+    @NotNull
+    public static LootItemConditionalFunction.Builder<?> setLanguage(@NotNull ResourceKey<BookLanguage> languageKey) {
+        return simpleBuilder(conditions -> new SetStaticBookLanguageFunction(conditions, languageKey));
+    }
 }

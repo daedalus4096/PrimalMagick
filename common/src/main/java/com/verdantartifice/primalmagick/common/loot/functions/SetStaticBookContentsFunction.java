@@ -50,4 +50,9 @@ public class SetStaticBookContentsFunction extends LootItemConditionalFunction {
                 () -> LOGGER.warn("Cannot find book definition {} with which to set static book component data", this.contentsKey));
         return itemStack;
     }
+
+    @NotNull
+    public static LootItemConditionalFunction.Builder<?> setContents(@NotNull ResourceKey<BookDefinition> contentsKey) {
+        return simpleBuilder(conditions -> new SetStaticBookContentsFunction(conditions, contentsKey));
+    }
 }
