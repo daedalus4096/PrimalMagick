@@ -1,0 +1,9 @@
+{
+  "type": "primalmagick:item",
+  "set": {
+    "sources": {
+      "primalmagick:void": 25
+    }
+  },
+  "target": "primalmagick:void_notes"
+}

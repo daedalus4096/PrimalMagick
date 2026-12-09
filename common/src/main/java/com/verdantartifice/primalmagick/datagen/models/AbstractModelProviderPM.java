@@ -524,6 +524,8 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         itemModels.generateFlatItem(ItemsPM.MYSTICAL_RELIC.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsPM.MYSTICAL_RELIC_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsPM.BLOOD_NOTES.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsPM.INFERNAL_NOTES.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsPM.VOID_NOTES.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsPM.SHEEP_TOME.get(), ModelTemplates.FLAT_ITEM);
 
         // Generate essence items

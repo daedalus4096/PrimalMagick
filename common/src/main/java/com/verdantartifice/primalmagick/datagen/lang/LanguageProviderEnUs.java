@@ -885,6 +885,8 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.item(ItemsPM.MYSTICAL_RELIC).name("Mystical Relic").tooltip("Use to gain an arcane theory, or keep to trade").build();
         this.item(ItemsPM.MYSTICAL_RELIC_FRAGMENT).name("Mystical Relic Fragment").build();
         this.item(ItemsPM.BLOOD_NOTES).name("Blood-Scrawled Ravings").tooltip("Dare you decipher it?").build();
+        this.item(ItemsPM.INFERNAL_NOTES).name("Diabolic Screed").tooltip("Dare you decipher it?").build();
+        this.item(ItemsPM.VOID_NOTES).name("Eldritch Scribbles").tooltip("Dare you decipher it?").build();
         this.item(ItemsPM.IGNYX).name("Ignyx").build();
         this.item(ItemsPM.DOWSING_ROD).name("Dowsing Rod").build();
         this.item(ItemsPM.FOUR_LEAF_CLOVER).name("Four-Leaf Clover").build();
@@ -1639,7 +1641,9 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.event("discover_source").sub("blood").output("Your blood sings with power as warmth spreads through you. You believe this may be a new primal source!").end().build();
         this.event("discover_source").sub("blood").sub("alternate").output("Your blood sings with power as you absorb the knowledge within. You believe this may be a new primal source!").end().build();
         this.event("discover_source").sub("infernal").output("The fiery aura of this place seethes with magick. You believe this may be a new primal source!").end().build();
+        this.event("discover_source").sub("infernal").sub("alternate").output("Fiery rage calls to you as you absorb the knowledge within. You believe this may be a new primal source!").end().build();
         this.event("discover_source").sub("void").output("The emptiness of this place nonetheless teems with magick. You believe this may be a new primal source!").end().build();
+        this.event("discover_source").sub("void").sub("alternate").output("An empty chill claws at your mind as you absorb the knowledge within. You believe this may be a new primal source!").end().build();
         this.event("discover_source").sub("hallowed").output("This object seems to radiate a magick of harmony. You believe this may be a new primal source!").end().build();
         this.event("cycle_spell").name("Active spell changed to: %1$s").build();
         this.event("cycle_spell").sub("none").output("Active spell changed to: none").end().build();

@@ -6,6 +6,7 @@ v7.0.0-beta
 * Drained pixies may now be placed directly into Pixie Houses
 * Knowledge gain items, such as Mystical Relics and Blood-Scrawled Ravings, now have a short usage time
 * Fixed a bug where Infernal Furnaces could not accept Ignyx fuel through their side faces
+* Added creative-mode items to unlock Infernal and Void sources without traveling to other dimensions
 * Added Japanese and Russian localizations
 
 v6.0.7

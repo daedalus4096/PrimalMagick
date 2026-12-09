@@ -880,6 +880,8 @@ public class AffinityProvider implements DataProvider {
         ItemAffinityBuilder.emptyAffinity(ItemsPM.MODULAR_STAFF.get()).build(consumer); // Wands have no affinities
         ItemAffinityBuilder.itemAffinity(ItemsPM.BLOODY_FLESH.get()).set(Sources.BLOOD, 25).build(consumer);
         ItemAffinityBuilder.itemAffinity(ItemsPM.BLOOD_NOTES.get()).set(Sources.BLOOD, 25).build(consumer);
+        ItemAffinityBuilder.itemAffinity(ItemsPM.INFERNAL_NOTES.get()).set(Sources.INFERNAL, 25).build(consumer);
+        ItemAffinityBuilder.itemAffinity(ItemsPM.VOID_NOTES.get()).set(Sources.VOID, 25).build(consumer);
         ItemAffinityBuilder.itemAffinity(ItemsPM.HALLOWED_ORB.get()).set(Sources.HALLOWED, 25).build(consumer);
         ItemAffinityBuilder.itemAffinity(ItemsPM.ENCHANTED_INK.get()).set(Sources.SEA, 3).set(Sources.MOON, 3).build(consumer);
         ItemAffinityBuilder.itemAffinity(ItemsPM.ROCK_SALT.get()).set(Sources.EARTH, 5).build(consumer);
