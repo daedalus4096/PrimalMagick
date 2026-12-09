@@ -41,7 +41,7 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
     public static final Codec<StaticBookDataComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BookDefinition.HOLDER_CODEC.fieldOf("contents").forGetter(StaticBookDataComponent::contents),
             BookLanguage.HOLDER_CODEC.fieldOf("language").forGetter(StaticBookDataComponent::language),
-            Codec.INT.fieldOf("generation").forGetter(StaticBookDataComponent::generation),
+            Codec.INT.optionalFieldOf("generation", MIN_GENERATION).forGetter(StaticBookDataComponent::generation),
             Codec.STRING.optionalFieldOf("authorOverride").forGetter(StaticBookDataComponent::authorOverride),
             Codec.INT.optionalFieldOf("translatedComprehension").forGetter(StaticBookDataComponent::translatedComprehension)
         ).apply(instance, StaticBookDataComponent::new));

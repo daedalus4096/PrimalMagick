@@ -11,7 +11,6 @@
               "components": {
                 "primalmagick:static_book": {
                   "contents": "primalmagick:welcome",
-                  "generation": 0,
                   "language": "primalmagick:babeltongue"
                 }
               },
