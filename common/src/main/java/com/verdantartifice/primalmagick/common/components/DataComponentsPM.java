@@ -33,7 +33,8 @@ public class DataComponentsPM {
     }
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<StaticBookDataComponent>> STATIC_BOOK = register("static_book", builder -> builder.persistent(StaticBookDataComponent.CODEC).networkSynchronized(StaticBookDataComponent.STREAM_CODEC));
-    
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<ResearchDiscoveryDataComponent>> RESEARCH_DISCOVERY = register("research_discovery", builder -> builder.persistent(ResearchDiscoveryDataComponent.CODEC).networkSynchronized(ResearchDiscoveryDataComponent.STREAM_CODEC));
+
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ConcoctionType>> CONCOCTION_TYPE = register("concoction_type", builder -> builder.persistent(ConcoctionType.CODEC).networkSynchronized(ConcoctionType.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> CONCOCTION_DOSES = register("concoction_doses", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<FuseType>> FUSE_TYPE = register("fuse_type", builder -> builder.persistent(FuseType.CODEC).networkSynchronized(FuseType.STREAM_CODEC));
