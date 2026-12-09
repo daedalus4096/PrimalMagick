@@ -38,7 +38,6 @@ import com.verdantartifice.primalmagick.common.items.misc.DrainedPixieItem;
 import com.verdantartifice.primalmagick.common.items.misc.DreamVisionTalismanItem;
 import com.verdantartifice.primalmagick.common.items.misc.EnchantedInkAndQuillItem;
 import com.verdantartifice.primalmagick.common.items.misc.GrimoireItem;
-import com.verdantartifice.primalmagick.common.items.misc.HallowedOrbItem;
 import com.verdantartifice.primalmagick.common.items.misc.HummingArtifactItem;
 import com.verdantartifice.primalmagick.common.items.misc.IgnyxItem;
 import com.verdantartifice.primalmagick.common.items.misc.KnowledgeGainItem;
@@ -643,7 +642,7 @@ public class ItemsPM {
     public static final IRegistryItem<Item, Item> MAGNIFYING_GLASS = registerSimpleItemSupplier("magnifying_glass");
     public static final IRegistryItem<Item, Item> ALCHEMICAL_WASTE = registerSimpleItemSupplier("alchemical_waste");
     public static final IRegistryItem<Item, Item> BLOODY_FLESH = registerSimpleItemSupplier("bloody_flesh", () -> new Item.Properties().rarity(Rarity.UNCOMMON).food(FoodsPM.BLOODY_FLESH).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(ResearchEntries.DISCOVER_BLOOD, Component.translatable("event.primalmagick.discover_source.blood").withStyle(ChatFormatting.GREEN), true)).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.bloody_flesh.tooltip.1"), Component.translatable("item.primalmagick.bloody_flesh.tooltip.2")), Style.EMPTY.withColor(Sources.BLOOD.getChatColor()).withItalic(true))));
-    public static final IRegistryItem<Item, HallowedOrbItem> HALLOWED_ORB = registerSupplier("hallowed_orb", HallowedOrbItem::new, () -> new Item.Properties().rarity(Rarity.RARE));
+    public static final IRegistryItem<Item, Item> HALLOWED_ORB = registerSimpleItemSupplier("hallowed_orb", () -> new Item.Properties().rarity(Rarity.RARE).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.hallowed_orb.tooltip.1"), Component.translatable("item.primalmagick.hallowed_orb.tooltip.2")), Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(true))));
     public static final IRegistryItem<Item, Item> HEARTWOOD = registerSimpleItemSupplier("heartwood");
     public static final IRegistryItem<Item, Item> ENCHANTED_INK = registerSimpleItemSupplier("enchanted_ink");
     public static final IRegistryItem<Item, Item> ENCHANTED_INK_AND_QUILL = registerSupplier("enchanted_ink_and_quill", EnchantedInkAndQuillItem::new, () -> new Item.Properties().durability(63));
