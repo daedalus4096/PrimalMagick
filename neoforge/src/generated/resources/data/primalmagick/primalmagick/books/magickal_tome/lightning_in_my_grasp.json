@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:magickal_tome.lightning_in_my_grasp"
+  "authorKey": "written_book.primalmagick.magickal_tome.lightning_in_my_grasp.author",
+  "bookId": "primalmagick:magickal_tome.lightning_in_my_grasp",
+  "titleKey": "written_book.primalmagick.magickal_tome.lightning_in_my_grasp.title"
 }

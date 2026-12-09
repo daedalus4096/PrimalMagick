@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:source_primer"
+  "authorKey": "written_book.primalmagick.source_primer.author",
+  "bookId": "primalmagick:source_primer",
+  "titleKey": "written_book.primalmagick.source_primer.title"
 }

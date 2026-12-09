@@ -2,6 +2,8 @@ package com.verdantartifice.primalmagick.test.ftux;
 
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.BooksPM;
+import com.verdantartifice.primalmagick.common.books.StaticBookDataComponent;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.crafting.WandTransforms;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
@@ -71,11 +73,14 @@ public class FtuxTests extends AbstractBaseTest {
         helper.succeedWhen(() -> {
             assertTrue(helper, ResearchManager.isResearchComplete(player, ResearchEntries.GOT_DREAM), "Got Dream research not complete");
             NonNullList<ItemStack> stacks = InventoryUtils.find(player, ItemTagsPM.STATIC_BOOKS);
-            assertTrue(helper, stacks.size() == 1, "No potential Dream Journals found");
+            assertTrue(helper, !stacks.isEmpty(), "No potential Dream Journals found");
+            assertTrue(helper, stacks.size() < 2, "Too many Dream Journals found");
             assertTrue(helper, stacks.stream().anyMatch(stack -> {
-                return StaticBookItem.getBookId(stack).filter(BooksPM.DREAM_JOURNAL::equals).isPresent() &&
-                        StaticBookItem.getBookLanguageId(stack).filter(BookLanguagesPM.DEFAULT::equals).isPresent() &&
-                        StaticBookItem.getAuthor(stack).equals(player.getName());
+                StaticBookDataComponent component = stack.get(DataComponentsPM.STATIC_BOOK.get());
+                return component != null &&
+                        component.contents().unwrapKey().filter(BooksPM.DREAM_JOURNAL::equals).isPresent() &&
+                        component.language().unwrapKey().filter(BookLanguagesPM.DEFAULT::equals).isPresent() &&
+                        component.authorText().equals(player.getName());
             }), "Dream Journal components are not a match to expected");
         });
     }

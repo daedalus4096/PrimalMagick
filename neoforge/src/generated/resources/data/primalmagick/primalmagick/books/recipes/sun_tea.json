@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:recipes.sun_tea"
+  "authorKey": "written_book.primalmagick.recipes.sun_tea.author",
+  "bookId": "primalmagick:recipes.sun_tea",
+  "titleKey": "written_book.primalmagick.recipes.sun_tea.title"
 }

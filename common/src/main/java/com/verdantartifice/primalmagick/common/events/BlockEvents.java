@@ -175,7 +175,7 @@ public class BlockEvents {
             } else if (lecternEntity.getBook().is(ItemTagsPM.STATIC_BOOKS)) {
                 // Open the static book screen
                 if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
-                    PacketHandler.sendToPlayer(new OpenStaticBookScreenPacket(lecternEntity.getBook(), BookType.BOOK, player.registryAccess()), serverPlayer);
+                    PacketHandler.sendToPlayer(new OpenStaticBookScreenPacket(lecternEntity.getBook(), BookType.BOOK), serverPlayer);
                 }
                 return InteractionResult.SUCCESS;
             } else if (lecternEntity.getBook().is(Items.ENCHANTED_BOOK)) {

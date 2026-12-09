@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:recipes.seaweed"
+  "authorKey": "written_book.primalmagick.recipes.seaweed.author",
+  "bookId": "primalmagick:recipes.seaweed",
+  "titleKey": "written_book.primalmagick.recipes.seaweed.title"
 }

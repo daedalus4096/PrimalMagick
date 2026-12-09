@@ -8,10 +8,8 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:our_failure"
-              },
-              "function": "minecraft:set_components"
+              "contents": "primalmagick:our_failure",
+              "function": "primalmagick:set_static_book_contents"
             }
           ],
           "name": "primalmagick:static_tablet"

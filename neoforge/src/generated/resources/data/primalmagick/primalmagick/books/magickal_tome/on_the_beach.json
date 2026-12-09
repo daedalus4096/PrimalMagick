@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:magickal_tome.on_the_beach"
+  "authorKey": "written_book.primalmagick.magickal_tome.on_the_beach.author",
+  "bookId": "primalmagick:magickal_tome.on_the_beach",
+  "titleKey": "written_book.primalmagick.magickal_tome.on_the_beach.title"
 }

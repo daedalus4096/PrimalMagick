@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:five_cultures.sky_innovations"
+  "authorKey": "written_book.primalmagick.five_cultures.sky_innovations.author",
+  "bookId": "primalmagick:five_cultures.sky_innovations",
+  "titleKey": "written_book.primalmagick.five_cultures.sky_innovations.title"
 }

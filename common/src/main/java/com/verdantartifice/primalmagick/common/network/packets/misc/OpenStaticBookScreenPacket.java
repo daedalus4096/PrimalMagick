@@ -4,13 +4,11 @@ import com.google.common.base.Preconditions;
 import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.books.BookType;
 import com.verdantartifice.primalmagick.common.books.BookView;
-import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.network.packets.IMessageToClient;
-import com.verdantartifice.primalmagick.common.tags.ItemTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import commonnetwork.networking.data.PacketContext;
 import commonnetwork.networking.data.Side;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -30,9 +28,9 @@ public class OpenStaticBookScreenPacket implements IMessageToClient {
     protected final BookView view;
     protected final BookType bookType;
     
-    public OpenStaticBookScreenPacket(ItemStack bookStack, BookType bookType, HolderLookup.Provider registries) {
-        Preconditions.checkArgument(bookStack.is(ItemTagsPM.STATIC_BOOKS), "Packet item stack must be a static book or tablet");
-        this.view = StaticBookItem.makeBookView(bookStack, registries);
+    public OpenStaticBookScreenPacket(ItemStack bookStack, BookType bookType) {
+        Preconditions.checkArgument(bookStack.has(DataComponentsPM.STATIC_BOOK.get()), "Packet item stack must have a static book data component");
+        this.view = bookStack.get(DataComponentsPM.STATIC_BOOK.get()).view();
         this.bookType = bookType;
     }
     

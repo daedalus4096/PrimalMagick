@@ -8,10 +8,8 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:end_of_all_things"
-              },
-              "function": "minecraft:set_components"
+              "contents": "primalmagick:end_of_all_things",
+              "function": "primalmagick:set_static_book_contents"
             }
           ],
           "name": "primalmagick:static_tablet"

@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:journeys.motion"
+  "authorKey": "written_book.primalmagick.journeys.motion.author",
+  "bookId": "primalmagick:journeys.motion",
+  "titleKey": "written_book.primalmagick.journeys.motion.title"
 }

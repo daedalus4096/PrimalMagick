@@ -4,10 +4,13 @@ import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.BooksPM;
+import com.verdantartifice.primalmagick.common.books.StaticBookDataComponent;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
 import com.verdantartifice.primalmagick.common.loot.LootTablesPM;
+import com.verdantartifice.primalmagick.common.loot.functions.SetStaticBookContentsFunction;
+import com.verdantartifice.primalmagick.common.loot.functions.SetStaticBookLanguageFunction;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -244,8 +247,7 @@ public class LibraryLootTables extends AbstractGameplayLootTableSubProvider {
     }
     
     protected static LootPoolEntryContainer.Builder<?> catalog(HolderLookup.Provider registries, ResourceKey<LootTable> lootTable, ResourceKey<BookLanguage> languageKey, int weight) {
-        Holder<BookLanguage> langHolder = registries.lookupOrThrow(RegistryKeysPM.BOOK_LANGUAGES).getOrThrow(languageKey);
-        return NestedLootTable.lootTableReference(lootTable).setWeight(weight).apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_LANGUAGE.get(), langHolder));
+        return NestedLootTable.lootTableReference(lootTable).setWeight(weight).apply(SetStaticBookLanguageFunction.setLanguage(languageKey));
     }
     
     protected static LootPoolEntryContainer.Builder<?> book(HolderLookup.Provider registries, ResourceKey<BookDefinition> bookDefKey, Rarity rarity, int weight) {
@@ -255,8 +257,7 @@ public class LibraryLootTables extends AbstractGameplayLootTableSubProvider {
             case EPIC -> ItemsPM.STATIC_TABLET;
             default -> ItemsPM.STATIC_BOOK;
         };
-        Holder<BookDefinition> bookHolder = registries.lookupOrThrow(RegistryKeysPM.BOOKS).getOrThrow(bookDefKey);
-        return LootItem.lootTableItem(itemSupplier.get()).setWeight(weight).apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_DEFINITION.get(), bookHolder));
+        return LootItem.lootTableItem(itemSupplier.get()).setWeight(weight).apply(SetStaticBookContentsFunction.setContents(bookDefKey));
     }
     
     protected static LootPoolEntryContainer.Builder<?> enchantedBook(Holder<Enchantment> ench) {
@@ -266,8 +267,8 @@ public class LibraryLootTables extends AbstractGameplayLootTableSubProvider {
     protected static LootPoolEntryContainer.Builder<?> autoTranslatingBook(HolderLookup.Provider registries, ResourceKey<BookDefinition> bookKey) {
         Holder<BookDefinition> bookHolder = registries.lookupOrThrow(RegistryKeysPM.BOOKS).getOrThrow(bookKey);
         Holder<BookLanguage> langHolder = registries.lookupOrThrow(RegistryKeysPM.BOOK_LANGUAGES).getOrThrow(BookLanguagesPM.BABELTONGUE);
-        return LootItem.lootTableItem(ItemsPM.STATIC_BOOK.get()).setWeight(1).apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_LANGUAGE.get(), langHolder))
-                .apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_DEFINITION.get(), bookHolder));
+        return LootItem.lootTableItem(ItemsPM.STATIC_BOOK.get()).setWeight(1).apply(
+                SetComponentsFunction.setComponent(DataComponentsPM.STATIC_BOOK.get(), new StaticBookDataComponent(bookHolder, langHolder)));
     }
     
     public static LootTableProvider.SubProviderEntry getSubProviderEntry() {

@@ -1,6 +1,7 @@
 package com.verdantartifice.primalmagick.common.menus;
 
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.items.IItemHandlerChangeListener;
 import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
 import com.verdantartifice.primalmagick.common.menus.base.AbstractTileSidedInventoryMenu;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.Level;
 import org.joml.Vector2i;
 
 import javax.annotation.Nonnull;
+import java.util.Optional;
 
 /**
  * Base server data container for the scribe table GUIs.
@@ -55,7 +57,7 @@ public abstract class AbstractScribeTableMenu extends AbstractTileSidedInventory
     protected abstract void createModeSlots();
 
     protected boolean isAncientBookStack(ItemStack stack) {
-        return stack.is(ItemTagsPM.STATIC_BOOKS) && StaticBookItem.getBookLanguage(stack).map(h -> h.is(BookLanguageTagsPM.ANCIENT)).orElse(false);
+        return Optional.ofNullable(stack.get(DataComponentsPM.STATIC_BOOK.get())).map(c -> c.language().is(BookLanguageTagsPM.ANCIENT)).orElse(false);
     }
     
     protected Vector2i getInventorySlotsOffset() {

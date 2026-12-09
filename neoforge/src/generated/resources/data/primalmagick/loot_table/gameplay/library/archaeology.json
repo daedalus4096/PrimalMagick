@@ -8,10 +8,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:earth"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:earth"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/earth"
@@ -20,10 +18,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:sea"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:sea"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/sea"
@@ -32,10 +28,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:sky"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:sky"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/sky"
@@ -44,10 +38,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:sun"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:sun"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/sun"
@@ -56,10 +48,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:moon"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:moon"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/moon"
@@ -68,10 +58,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:trade"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:trade"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/trade"
@@ -80,10 +68,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:forbidden"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:forbidden"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/forbidden"
@@ -92,10 +78,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:hallowed"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:hallowed"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/epic/hallowed"

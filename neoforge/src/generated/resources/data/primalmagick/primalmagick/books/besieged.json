@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:besieged"
+  "authorKey": "written_book.primalmagick.besieged.author",
+  "bookId": "primalmagick:besieged",
+  "titleKey": "written_book.primalmagick.besieged.title"
 }

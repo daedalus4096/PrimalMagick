@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:magickal_tome.three_stones"
+  "authorKey": "written_book.primalmagick.magickal_tome.three_stones.author",
+  "bookId": "primalmagick:magickal_tome.three_stones",
+  "titleKey": "written_book.primalmagick.magickal_tome.three_stones.title"
 }

@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:delay"
+  "authorKey": "written_book.primalmagick.delay.author",
+  "bookId": "primalmagick:delay",
+  "titleKey": "written_book.primalmagick.delay.title"
 }

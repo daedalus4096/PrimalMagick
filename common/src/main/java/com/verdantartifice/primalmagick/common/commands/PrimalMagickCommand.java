@@ -15,6 +15,7 @@ import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.LinguisticsManager;
+import com.verdantartifice.primalmagick.common.books.StaticBookDataComponent;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerKnowledge;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerLinguistics;
 import com.verdantartifice.primalmagick.common.commands.arguments.AttunementTypeArgument;
@@ -26,8 +27,8 @@ import com.verdantartifice.primalmagick.common.commands.arguments.KnowledgeTypeI
 import com.verdantartifice.primalmagick.common.commands.arguments.ResourceKeyArgumentPM;
 import com.verdantartifice.primalmagick.common.commands.arguments.SourceArgument;
 import com.verdantartifice.primalmagick.common.commands.arguments.StatValueArgument;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
-import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.research.KnowledgeType;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
@@ -781,11 +782,9 @@ public class PrimalMagickCommand {
 
     private static int giveBook(CommandSourceStack source, Collection<ServerPlayer> targets, Holder.Reference<BookDefinition> bookDef, Holder.Reference<BookLanguage> bookLanguage, Optional<Integer> comprehension) {
         ItemStack bookStack = new ItemStack(ItemsPM.STATIC_BOOK.get());
-        StaticBookItem.setBookDefinition(bookStack, bookDef);
-        StaticBookItem.setBookLanguage(bookStack, bookLanguage);
-        StaticBookItem.setGeneration(bookStack, 0);
-        StaticBookItem.setTranslatedComprehension(bookStack, comprehension);
-        
+        StaticBookDataComponent component = new StaticBookDataComponent(bookDef, bookLanguage, 0, Optional.empty(), comprehension);
+        bookStack.set(DataComponentsPM.STATIC_BOOK.get(), component);
+
         for (ServerPlayer serverPlayer : targets) {
             ItemStack bookCopy = bookStack.copy();
             if (!serverPlayer.getInventory().add(bookCopy)) {

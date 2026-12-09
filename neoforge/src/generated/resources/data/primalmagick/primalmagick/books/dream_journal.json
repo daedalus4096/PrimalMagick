@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:dream_journal"
+  "authorKey": "written_book.primalmagick.dream_journal.author",
+  "bookId": "primalmagick:dream_journal",
+  "titleKey": "written_book.primalmagick.dream_journal.title"
 }

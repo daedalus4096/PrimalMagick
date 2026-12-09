@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:five_cultures.forbidden_magick"
+  "authorKey": "written_book.primalmagick.five_cultures.forbidden_magick.author",
+  "bookId": "primalmagick:five_cultures.forbidden_magick",
+  "titleKey": "written_book.primalmagick.five_cultures.forbidden_magick.title"
 }

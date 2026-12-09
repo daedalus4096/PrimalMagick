@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:five_cultures.sea_part_1"
+  "authorKey": "written_book.primalmagick.five_cultures.sea_part_1.author",
+  "bookId": "primalmagick:five_cultures.sea_part_1",
+  "titleKey": "written_book.primalmagick.five_cultures.sea_part_1.title"
 }

@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:evacuation"
+  "authorKey": "written_book.primalmagick.evacuation.author",
+  "bookId": "primalmagick:evacuation",
+  "titleKey": "written_book.primalmagick.evacuation.title"
 }

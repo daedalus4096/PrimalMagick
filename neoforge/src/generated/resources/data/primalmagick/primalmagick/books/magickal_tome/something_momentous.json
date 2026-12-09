@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:magickal_tome.something_momentous"
+  "authorKey": "written_book.primalmagick.magickal_tome.something_momentous.author",
+  "bookId": "primalmagick:magickal_tome.something_momentous",
+  "titleKey": "written_book.primalmagick.magickal_tome.something_momentous.title"
 }

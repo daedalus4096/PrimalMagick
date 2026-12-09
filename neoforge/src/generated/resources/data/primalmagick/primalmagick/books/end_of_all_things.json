@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:end_of_all_things"
+  "authorKey": "written_book.primalmagick.end_of_all_things.author",
+  "bookId": "primalmagick:end_of_all_things",
+  "titleKey": "written_book.primalmagick.end_of_all_things.title"
 }

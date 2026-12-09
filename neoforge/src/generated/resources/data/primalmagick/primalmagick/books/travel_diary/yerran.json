@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:travel_diary.yerran"
+  "authorKey": "written_book.primalmagick.travel_diary.yerran.author",
+  "bookId": "primalmagick:travel_diary.yerran",
+  "titleKey": "written_book.primalmagick.travel_diary.yerran.title"
 }

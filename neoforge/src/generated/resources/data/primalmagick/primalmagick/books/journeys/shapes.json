@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:journeys.shapes"
+  "authorKey": "written_book.primalmagick.journeys.shapes.author",
+  "bookId": "primalmagick:journeys.shapes",
+  "titleKey": "written_book.primalmagick.journeys.shapes.title"
 }
