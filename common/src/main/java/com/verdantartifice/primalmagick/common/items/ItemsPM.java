@@ -47,7 +47,6 @@ import com.verdantartifice.primalmagick.common.items.misc.ManaInjectorBlockItem;
 import com.verdantartifice.primalmagick.common.items.misc.ManaRelayBlockItem;
 import com.verdantartifice.primalmagick.common.items.misc.PixieItem;
 import com.verdantartifice.primalmagick.common.items.misc.RecallStoneItem;
-import com.verdantartifice.primalmagick.common.items.misc.ResearchGainItem;
 import com.verdantartifice.primalmagick.common.items.misc.RuneItem;
 import com.verdantartifice.primalmagick.common.items.misc.SanguineCoreItem;
 import com.verdantartifice.primalmagick.common.items.misc.SeascribePenItem;
@@ -87,7 +86,6 @@ import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.registries.IRegistryItem;
 import com.verdantartifice.primalmagick.common.research.KnowledgeType;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
-import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.runes.Rune;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
@@ -684,7 +682,7 @@ public class ItemsPM {
     public static final IRegistryItem<Item, KnowledgeGainItem> MYSTICAL_RELIC = registerSupplier("mystical_relic", props -> new KnowledgeGainItem(KnowledgeType.THEORY, KnowledgeType.THEORY.getProgression(), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final IRegistryItem<Item, Item> MYSTICAL_RELIC_FRAGMENT = registerSimpleItemSupplier("mystical_relic_fragment");
     public static final IRegistryItem<Item, Item> BLOOD_NOTES = registerSimpleItemSupplier("blood_notes", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(Sources.BLOOD)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.blood_notes.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
-    public static final IRegistryItem<Item, ResearchGainItem> SHEEP_TOME = registerSupplier("sheep_tome", props -> new ResearchGainItem(() -> new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_POLYMORPH_SHEEP), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final IRegistryItem<Item, Item> SHEEP_TOME = registerSimpleItemSupplier("sheep_tome", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(ResearchEntries.SPELL_PAYLOAD_POLYMORPH_SHEEP)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("tooltip.primalmagick.research_item")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
 
     // Register dust essence items
     public static final IRegistryItem<Item, EssenceItem> ESSENCE_DUST_EARTH = registerSupplier("essence_dust_earth", props -> new EssenceItem(EssenceType.DUST, Sources.EARTH, props));
