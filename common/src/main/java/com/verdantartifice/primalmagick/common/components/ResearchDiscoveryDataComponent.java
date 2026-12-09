@@ -12,6 +12,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,22 +30,24 @@ import org.jetbrains.annotations.NotNull;
  * @param successMessage a message to be shown to the consuming player on success
  * @author Daedalus4096
  */
-public record ResearchDiscoveryDataComponent(@NotNull ResourceKey<ResearchEntry> researchKey, @NotNull Component successMessage) implements ConsumableListener {
+public record ResearchDiscoveryDataComponent(@NotNull ResourceKey<ResearchEntry> researchKey, @NotNull Component successMessage, boolean failSilently) implements ConsumableListener {
     public static final Codec<ResearchDiscoveryDataComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceKey.codec(RegistryKeysPM.RESEARCH_ENTRIES).fieldOf("researchKey").forGetter(ResearchDiscoveryDataComponent::researchKey),
-            ComponentSerialization.CODEC.fieldOf("successMessage").forGetter(ResearchDiscoveryDataComponent::successMessage)
+            ComponentSerialization.CODEC.fieldOf("successMessage").forGetter(ResearchDiscoveryDataComponent::successMessage),
+            Codec.BOOL.optionalFieldOf("failSilently", false).forGetter(ResearchDiscoveryDataComponent::failSilently)
         ).apply(instance, ResearchDiscoveryDataComponent::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, ResearchDiscoveryDataComponent> STREAM_CODEC = StreamCodec.composite(
             ResourceKey.streamCodec(RegistryKeysPM.RESEARCH_ENTRIES), ResearchDiscoveryDataComponent::researchKey,
             ComponentSerialization.STREAM_CODEC, ResearchDiscoveryDataComponent::successMessage,
+            ByteBufCodecs.BOOL, ResearchDiscoveryDataComponent::failSilently,
             ResearchDiscoveryDataComponent::new);
 
     public ResearchDiscoveryDataComponent(@NotNull ResourceKey<ResearchEntry> researchKey) {
-        this(researchKey, Component.translatable("event.primalmagick.research.gain").withStyle(ChatFormatting.GREEN));
+        this(researchKey, Component.translatable("event.primalmagick.research.gain").withStyle(ChatFormatting.GREEN), false);
     }
 
     public ResearchDiscoveryDataComponent(@NotNull Source source) {
-        this(source.getDiscoverKey().map(ResearchEntryKey::getRootKey).orElseThrow(), Component.translatable("event." + source.getId().getNamespace() + ".discover_source." + source.getId().getPath() + ".alternate").withStyle(ChatFormatting.GREEN));
+        this(source.getDiscoverKey().map(ResearchEntryKey::getRootKey).orElseThrow(), Component.translatable("event." + source.getId().getNamespace() + ".discover_source." + source.getId().getPath() + ".alternate").withStyle(ChatFormatting.GREEN), false);
     }
 
     @Override
@@ -54,10 +57,10 @@ public record ResearchDiscoveryDataComponent(@NotNull ResourceKey<ResearchEntry>
                 if (!ResearchManager.isResearchComplete(player, this.researchKey)) {
                     ResearchManager.completeResearch(player, this.researchKey);
                     player.sendSystemMessage(this.successMessage);
-                } else {
+                } else if (!this.failSilently) {
                     player.sendOverlayMessage(Component.translatable("event.primalmagick.knowledge_item.already_known").withStyle(ChatFormatting.RED));
                 }
-            } else {
+            } else if (!this.failSilently) {
                 // Players who haven't started mod progression get no benefit
                 player.sendOverlayMessage(Component.translatable("event.primalmagick.knowledge_item.failure").withStyle(ChatFormatting.RED));
             }

@@ -4,6 +4,7 @@ v7.0.0-beta
 * Dropped Forge support due to dependency constraints
 * Earthshatter Hammers no longer have limited durability
 * Drained pixies may now be placed directly into Pixie Houses
+* Research discovery items, such as Blood-Scrawled Ravings, now have a short usage time
 * Added Japanese and Russian localizations
 
 v6.0.7

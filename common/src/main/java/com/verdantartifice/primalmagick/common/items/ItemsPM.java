@@ -27,7 +27,6 @@ import com.verdantartifice.primalmagick.common.items.entities.PixieHouseItem;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceType;
 import com.verdantartifice.primalmagick.common.items.food.AmbrosiaItem;
-import com.verdantartifice.primalmagick.common.items.food.BloodyFleshItem;
 import com.verdantartifice.primalmagick.common.items.food.FoodsPM;
 import com.verdantartifice.primalmagick.common.items.food.ManafruitItem;
 import com.verdantartifice.primalmagick.common.items.minerals.EnergizedGemItem;
@@ -645,7 +644,7 @@ public class ItemsPM {
     public static final IRegistryItem<Item, ArcanometerItem> ARCANOMETER = registerSupplier("arcanometer", Services.ITEM_PROTOTYPES.arcanometer(), () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final IRegistryItem<Item, Item> MAGNIFYING_GLASS = registerSimpleItemSupplier("magnifying_glass");
     public static final IRegistryItem<Item, Item> ALCHEMICAL_WASTE = registerSimpleItemSupplier("alchemical_waste");
-    public static final IRegistryItem<Item, BloodyFleshItem> BLOODY_FLESH = registerSupplier("bloody_flesh", BloodyFleshItem::new, () -> new Item.Properties().rarity(Rarity.UNCOMMON).food(FoodsPM.BLOODY_FLESH));
+    public static final IRegistryItem<Item, Item> BLOODY_FLESH = registerSimpleItemSupplier("bloody_flesh", () -> new Item.Properties().rarity(Rarity.UNCOMMON).food(FoodsPM.BLOODY_FLESH).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(ResearchEntries.DISCOVER_BLOOD, Component.translatable("event.primalmagick.discover_source.blood").withStyle(ChatFormatting.GREEN), true)).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.bloody_flesh.tooltip.1"), Component.translatable("item.primalmagick.bloody_flesh.tooltip.2")), Style.EMPTY.withColor(Sources.BLOOD.getChatColor()).withItalic(true))));
     public static final IRegistryItem<Item, HallowedOrbItem> HALLOWED_ORB = registerSupplier("hallowed_orb", HallowedOrbItem::new, () -> new Item.Properties().rarity(Rarity.RARE));
     public static final IRegistryItem<Item, Item> HEARTWOOD = registerSimpleItemSupplier("heartwood");
     public static final IRegistryItem<Item, Item> ENCHANTED_INK = registerSimpleItemSupplier("enchanted_ink");
