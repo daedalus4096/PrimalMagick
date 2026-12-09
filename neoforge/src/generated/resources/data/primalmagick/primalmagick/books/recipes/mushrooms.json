@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:recipes.mushrooms"
+  "authorKey": "written_book.primalmagick.recipes.mushrooms.author",
+  "bookId": "primalmagick:recipes.mushrooms",
+  "titleKey": "written_book.primalmagick.recipes.mushrooms.title"
 }

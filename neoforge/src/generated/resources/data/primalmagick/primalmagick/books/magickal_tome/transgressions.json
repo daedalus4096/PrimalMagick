@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:magickal_tome.transgressions"
+  "authorKey": "written_book.primalmagick.magickal_tome.transgressions.author",
+  "bookId": "primalmagick:magickal_tome.transgressions",
+  "titleKey": "written_book.primalmagick.magickal_tome.transgressions.title"
 }

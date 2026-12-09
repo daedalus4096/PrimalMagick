@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:captains_log"
+  "authorKey": "written_book.primalmagick.captains_log.author",
+  "bookId": "primalmagick:captains_log",
+  "titleKey": "written_book.primalmagick.captains_log.title"
 }

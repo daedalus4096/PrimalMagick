@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:call_to_arms"
+  "authorKey": "written_book.primalmagick.call_to_arms.author",
+  "bookId": "primalmagick:call_to_arms",
+  "titleKey": "written_book.primalmagick.call_to_arms.title"
 }

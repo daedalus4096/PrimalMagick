@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:avast"
+  "authorKey": "written_book.primalmagick.avast.author",
+  "bookId": "primalmagick:avast",
+  "titleKey": "written_book.primalmagick.avast.title"
 }

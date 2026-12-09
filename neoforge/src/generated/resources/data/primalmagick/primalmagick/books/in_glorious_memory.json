@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:in_glorious_memory"
+  "authorKey": "written_book.primalmagick.in_glorious_memory.author",
+  "bookId": "primalmagick:in_glorious_memory",
+  "titleKey": "written_book.primalmagick.in_glorious_memory.title"
 }

@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:welcome"
+  "authorKey": "written_book.primalmagick.welcome.author",
+  "bookId": "primalmagick:welcome",
+  "titleKey": "written_book.primalmagick.welcome.title"
 }

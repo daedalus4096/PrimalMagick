@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:travel_diary.flying"
+  "authorKey": "written_book.primalmagick.travel_diary.flying.author",
+  "bookId": "primalmagick:travel_diary.flying",
+  "titleKey": "written_book.primalmagick.travel_diary.flying.title"
 }

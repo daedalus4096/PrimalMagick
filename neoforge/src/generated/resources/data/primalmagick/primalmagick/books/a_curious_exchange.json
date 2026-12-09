@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:a_curious_exchange"
+  "authorKey": "written_book.primalmagick.a_curious_exchange.author",
+  "bookId": "primalmagick:a_curious_exchange",
+  "titleKey": "written_book.primalmagick.a_curious_exchange.title"
 }

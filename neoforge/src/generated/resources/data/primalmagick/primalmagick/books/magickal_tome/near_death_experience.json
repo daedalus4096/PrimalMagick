@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:magickal_tome.near_death_experience"
+  "authorKey": "written_book.primalmagick.magickal_tome.near_death_experience.author",
+  "bookId": "primalmagick:magickal_tome.near_death_experience",
+  "titleKey": "written_book.primalmagick.magickal_tome.near_death_experience.title"
 }

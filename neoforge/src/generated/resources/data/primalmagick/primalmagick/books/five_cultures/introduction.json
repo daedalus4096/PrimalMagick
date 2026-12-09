@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:five_cultures.introduction"
+  "authorKey": "written_book.primalmagick.five_cultures.introduction.author",
+  "bookId": "primalmagick:five_cultures.introduction",
+  "titleKey": "written_book.primalmagick.five_cultures.introduction.title"
 }

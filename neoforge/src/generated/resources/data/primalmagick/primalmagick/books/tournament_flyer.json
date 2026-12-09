@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:tournament_flyer"
+  "authorKey": "written_book.primalmagick.tournament_flyer.author",
+  "bookId": "primalmagick:tournament_flyer",
+  "titleKey": "written_book.primalmagick.tournament_flyer.title"
 }

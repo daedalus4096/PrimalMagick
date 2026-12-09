@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:magickal_tome.in_dreams"
+  "authorKey": "written_book.primalmagick.magickal_tome.in_dreams.author",
+  "bookId": "primalmagick:magickal_tome.in_dreams",
+  "titleKey": "written_book.primalmagick.magickal_tome.in_dreams.title"
 }

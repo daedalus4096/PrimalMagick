@@ -1,3 +1,5 @@
 {
-  "bookId": "primalmagick:journeys.windows"
+  "authorKey": "written_book.primalmagick.journeys.windows.author",
+  "bookId": "primalmagick:journeys.windows",
+  "titleKey": "written_book.primalmagick.journeys.windows.title"
 }
