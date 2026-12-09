@@ -8,10 +8,8 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:captains_log"
-              },
-              "function": "minecraft:set_components"
+              "contents": "primalmagick:captains_log",
+              "function": "primalmagick:set_static_book_contents"
             }
           ],
           "name": "primalmagick:static_tablet"

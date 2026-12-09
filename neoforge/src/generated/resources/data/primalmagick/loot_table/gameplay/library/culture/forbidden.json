@@ -8,10 +8,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:forbidden"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:forbidden"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/common",
@@ -21,10 +19,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:forbidden"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:forbidden"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/uncommon",
@@ -34,10 +30,8 @@
           "type": "minecraft:loot_table",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_language": "primalmagick:forbidden"
-              },
-              "function": "minecraft:set_components"
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:forbidden"
             }
           ],
           "value": "primalmagick:gameplay/library/catalog/rare",

@@ -8,10 +8,8 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:in_glorious_memory"
-              },
-              "function": "minecraft:set_components"
+              "contents": "primalmagick:in_glorious_memory",
+              "function": "primalmagick:set_static_book_contents"
             }
           ],
           "name": "primalmagick:static_tablet"

@@ -51,7 +51,8 @@
             "sources": {}
           },
           "maxExtract": 2147483647,
-          "maxReceive": 2147483647
+          "maxReceive": 2147483647,
+          "style": "wand"
         },
         "primalmagick:modular_wand": {
           "composition": {
@@ -61,6 +62,11 @@
           },
           "formFactor": "wand",
           "glamour": {}
+        },
+        "primalmagick:spell_container": {
+          "activeIndex": -1,
+          "baseCapacity": 1,
+          "spells": []
         }
       },
       "id": "primalmagick:modular_wand"

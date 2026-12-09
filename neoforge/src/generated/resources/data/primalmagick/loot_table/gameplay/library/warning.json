@@ -9,13 +9,11 @@
           "functions": [
             {
               "components": {
-                "primalmagick:book_language": "primalmagick:babeltongue"
-              },
-              "function": "minecraft:set_components"
-            },
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:warning"
+                "primalmagick:static_book": {
+                  "contents": "primalmagick:warning",
+                  "generation": 0,
+                  "language": "primalmagick:babeltongue"
+                }
               },
               "function": "minecraft:set_components"
             }
