@@ -3,11 +3,11 @@ package com.verdantartifice.primalmagick.common.menus;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.LinguisticsManager;
+import com.verdantartifice.primalmagick.common.books.StaticBookDataComponent;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
-import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.menus.slots.FilteredSlotProperties;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
-import com.verdantartifice.primalmagick.common.tags.ItemTagsPM;
 import com.verdantartifice.primalmagick.common.tiles.devices.ScribeTableTileEntity;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -16,7 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.DataSlot;
@@ -24,6 +23,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
+
+import java.util.Optional;
 
 /**
  * Server data container for the study vocabulary mode of the scribe table GUI.
@@ -70,10 +71,11 @@ public class ScribeGainComprehensionMenu extends AbstractScribeTableMenu {
     
     public void refreshBookData() {
         ItemStack bookStack = this.studySlot.getItem();
-        ResourceKey<BookLanguage> langKey = bookStack.is(ItemTagsPM.STATIC_BOOKS) ? StaticBookItem.getBookLanguageId(bookStack).orElse(BookLanguagesPM.DEFAULT) : BookLanguagesPM.DEFAULT;
-        Holder.Reference<BookLanguage> lang = BookLanguagesPM.getLanguageOrDefault(langKey, this.level.registryAccess(), BookLanguagesPM.DEFAULT);
-        this.languageClue.set(langKey.identifier().hashCode());
-        this.vocabularyCount.set(LinguisticsManager.getVocabulary(this.player, lang));
+        Optional<Holder<BookLanguage>> langOpt = Optional.ofNullable(bookStack.get(DataComponentsPM.STATIC_BOOK.get())).map(StaticBookDataComponent::language);
+        langOpt.ifPresent(lang -> {
+            lang.unwrapKey().ifPresent(langKey -> this.languageClue.set(langKey.identifier().hashCode()));
+            this.vocabularyCount.set(LinguisticsManager.getVocabulary(this.player, lang));
+        });
     }
     
     public Holder.Reference<BookLanguage> getBookLanguage() {

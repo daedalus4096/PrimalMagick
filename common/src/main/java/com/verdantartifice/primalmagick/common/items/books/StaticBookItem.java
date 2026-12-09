@@ -47,15 +47,6 @@ import java.util.function.Supplier;
  */
 public class StaticBookItem extends Item {
     protected static final Logger LOGGER = LogManager.getLogger();
-    
-    public static final String TAG_BOOK_ID = "BookId";
-    public static final String TAG_BOOK_LANGUAGE_ID = "BookLanguageId";
-    public static final String TAG_AUTHOR_OVERRIDE = "AuthorOverride";
-    public static final String TAG_COMPREHENSION = "Comprehension";
-    public static final String TAG_GENERATION = "Generation";
-    public static final int MAX_GENERATION = 2;
-    
-    protected static final DecimalFormat COMPREHENSION_FORMATTER = new DecimalFormat("###.#");
     protected static final Map<BookType, StaticBookItem> TYPE_MAP = new HashMap<>();
     
     protected final BookType bookType;
@@ -64,44 +55,6 @@ public class StaticBookItem extends Item {
         super(properties);
         this.bookType = type;
         TYPE_MAP.put(type, this);
-    }
-    
-    protected static MutableComponent getStaticAttribute(ResourceKey<BookDefinition> bookId, String attrName) {
-        return Component.translatable(String.join(".", "written_book", bookId.identifier().getNamespace(), bookId.identifier().getPath().replace('/', '.'), attrName));
-    }
-    
-    protected static Component getNameFromBookId(ResourceKey<BookDefinition> bookId) {
-        return getStaticAttribute(bookId, "title");
-    }
-    
-    public static MutableComponent getAuthorFromBookId(ResourceKey<BookDefinition> bookId) {
-        return getStaticAttribute(bookId, "author");
-    }
-    
-    public static Optional<Holder<BookDefinition>> getBookDefinition(ItemStack stack) {
-        return Optional.ofNullable(stack.get(DataComponentsPM.BOOK_DEFINITION.get()));
-    }
-    
-    public static Optional<ResourceKey<BookDefinition>> getBookId(ItemStack stack) {
-        return getBookDefinition(stack).flatMap(defHolder -> defHolder.unwrapKey());
-    }
-    
-    public static Optional<Holder<BookLanguage>> getBookLanguage(ItemStack stack) {
-        return Optional.ofNullable(stack.get(DataComponentsPM.BOOK_LANGUAGE.get()));
-    }
-    
-    public static Optional<ResourceKey<BookLanguage>> getBookLanguageId(ItemStack stack) {
-        return getBookLanguage(stack).flatMap(langHolder -> langHolder.unwrapKey());
-    }
-    
-    public static Component getAuthor(ItemStack stack) {
-        if (stack.has(DataComponentsPM.AUTHOR_OVERRIDE.get())) {
-            // Use the author override if there's one set
-            return Component.literal(stack.get(DataComponentsPM.AUTHOR_OVERRIDE.get()));
-        } else {
-            // Otherwise, fetch the author from lang data
-            return getBookId(stack).map(StaticBookItem::getAuthorFromBookId).orElse(Component.translatable("tooltip.primalmagick.written_book.author.unknown"));
-        }
     }
     
     @Override

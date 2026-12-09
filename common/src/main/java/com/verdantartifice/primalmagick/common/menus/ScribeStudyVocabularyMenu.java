@@ -5,8 +5,9 @@ import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.LinguisticsManager;
+import com.verdantartifice.primalmagick.common.books.StaticBookDataComponent;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
-import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.menus.slots.FilteredSlotProperties;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
@@ -98,9 +99,8 @@ public class ScribeStudyVocabularyMenu extends AbstractScribeTableMenu {
             this.getContainerLevelAccess().execute((level, blockPos) -> {
                 int linguisticsPower = ScribeTableBlock.getLinguisticsPower(level, blockPos, this.player);
                 float costModifier = 1F - (linguisticsPower / 100F);
-                Optional<Holder<BookLanguage>> langHolderOpt = StaticBookItem.getBookLanguage(bookStack);
-                langHolderOpt.ifPresentOrElse(lang -> {
-                    int studyCount = StaticBookItem.getBookDefinition(bookStack).map(h -> LinguisticsManager.getTimesStudied(this.player, h, lang)).orElse(0);
+                Optional.ofNullable(bookStack.get(DataComponentsPM.STATIC_BOOK.get())).ifPresentOrElse(component -> {
+                    int studyCount = LinguisticsManager.getTimesStudied(this.player, component.contents(), component.language());
                     for (int index = 0; index < 3; index++) {
                         // Set the cost of each slot, including the cost of any previous unstudied slots.  Studied slots are given a cost
                         // of -1 as a marker.  In isolation, each slot's cost is equal to its indexed value in COSTS_PER_SLOT (i.e. 25, 100, 300
@@ -112,8 +112,8 @@ public class ScribeStudyVocabularyMenu extends AbstractScribeTableMenu {
                         this.costs[index] = (index >= studyCount) ? baseCost + (index > 0 ? Math.max(this.costs[index - 1], 0) : 0) : -1;
                         this.levelCostClues[index] = getLevelCostClue(this.costs[index], this.player);
                     }
-                    this.languageClue.set(lang.getRegisteredName().hashCode());
-                    this.vocabularyCount.set(LinguisticsManager.getVocabulary(this.player, lang));
+                    this.languageClue.set(component.language().getRegisteredName().hashCode());
+                    this.vocabularyCount.set(LinguisticsManager.getVocabulary(this.player, component.language()));
                 }, this::setDefaultBookData);
             });
         } else {
@@ -159,9 +159,10 @@ public class ScribeStudyVocabularyMenu extends AbstractScribeTableMenu {
             // Perform vocabulary study for the given slot
             this.getContainerLevelAccess().execute((level, blockPos) -> {
                 ItemStack bookStack = this.studySlot.getItem();
-                Holder<BookDefinition> bookDef = StaticBookItem.getBookDefinition(bookStack).orElse(null);
-                Holder<BookLanguage> bookLanguage = StaticBookItem.getBookLanguage(bookStack).orElse(null);
-                
+                Optional<StaticBookDataComponent> componentOpt = Optional.ofNullable(bookStack.get(DataComponentsPM.STATIC_BOOK.get()));
+                Optional<Holder<BookDefinition>> contentsOpt = componentOpt.map(StaticBookDataComponent::contents);
+                Optional<Holder<BookLanguage>> languageOpt = componentOpt.map(StaticBookDataComponent::language);
+
                 int studyDelta = 0;
                 for (int costIndex = 0; costIndex <= slotId && costIndex < this.costs.length; costIndex++) {
                     if (this.costs[costIndex] > 0) {
@@ -175,10 +176,10 @@ public class ScribeStudyVocabularyMenu extends AbstractScribeTableMenu {
                     player.onEnchantmentPerformed(ItemStack.EMPTY, 0);
                     
                     // Grant the player increased vocabulary for the book's language
-                    LinguisticsManager.incrementVocabulary(player, bookLanguage, studyDelta);
+                    LinguisticsManager.incrementVocabulary(player, languageOpt.orElse(null), studyDelta);
                     
                     // Mark the book as having been studied
-                    LinguisticsManager.incrementTimesStudied(player, bookDef, bookLanguage, studyDelta);
+                    LinguisticsManager.incrementTimesStudied(player, contentsOpt.orElse(null), languageOpt.orElse(null), studyDelta);
                     
                     // Award statistics for study
                     StatsManager.incrementValue(player, StatsPM.VOCABULARY_STUDIED, studyDelta);

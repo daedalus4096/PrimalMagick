@@ -4,7 +4,6 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.client.util.ClientUtils;
-import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.ChatFormatting;
@@ -13,6 +12,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringUtil;
@@ -79,11 +79,8 @@ public record StaticBookDataComponent(@NotNull Holder<BookDefinition> contents, 
         return new StaticBookDataComponent(defaultContents, defaultLanguage);
     }
 
-    public Component authorText() {
-        return this.authorOverride.map(Component::literal)
-                .orElseGet(() -> this.contents.unwrapKey()
-                        .map(StaticBookItem::getAuthorFromBookId)
-                        .orElse(Component.translatable("tooltip.primalmagick.written_book.author.unknown")));
+    public MutableComponent authorText() {
+        return this.authorOverride.map(Component::literal).orElse(this.contents.value().author());
     }
 
     public BookView view() {

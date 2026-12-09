@@ -95,7 +95,7 @@ public abstract class ScribeTableTileEntity extends AbstractTileSidedInventoryPM
         // Create input handler
         retVal.set(INPUT_INV_INDEX, Services.ITEM_HANDLERS.builder(this.inventories.get(INPUT_INV_INDEX), this)
                 .itemValidFunction((slot, stack) -> switch (slot) {
-                    case 0 -> stack.is(ItemTagsPM.STATIC_BOOKS) && StaticBookItem.getBookLanguage(stack).map(lang -> lang.is(BookLanguageTagsPM.ANCIENT)).orElse(false);
+                    case 0 -> Optional.ofNullable(stack.get(DataComponentsPM.STATIC_BOOK.get())).map(c -> c.language().is(BookLanguageTagsPM.ANCIENT)).orElse(false);
                     case 1 -> stack.is(Items.WRITABLE_BOOK);
                     default -> false;
                 }).build());

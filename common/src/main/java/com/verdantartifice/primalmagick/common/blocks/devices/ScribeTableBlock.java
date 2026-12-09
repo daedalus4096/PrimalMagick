@@ -7,6 +7,7 @@ import com.verdantartifice.primalmagick.common.blocks.misc.CarvedBookshelfBlock;
 import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.LinguisticsManager;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
 import com.verdantartifice.primalmagick.common.tags.BlockTagsPM;
 import com.verdantartifice.primalmagick.common.tiles.devices.ScribeTableTileEntity;
@@ -41,6 +42,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -187,13 +189,11 @@ public class ScribeTableBlock extends BaseEntityBlock {
         Services.CAPABILITIES.itemHandler(level, tablePos.offset(bookshelfPosOffset), Direction.UP).ifPresent(handler -> {
             for (int index = 0; index < Math.min(handler.getSlots(), CarvedBookshelfBlock.MAX_BOOKS); index++) {
                 ItemStack bookStack = handler.getStackInSlot(index);
-                StaticBookItem.getBookDefinition(bookStack).ifPresent(bookDefinition -> {
-                    StaticBookItem.getBookLanguage(bookStack).ifPresent(bookLanguage -> {
-                        // If the item stack is a static book with a registered definition and an ancient language, save it
-                        if (bookLanguage.value().isComplex()) {
-                            retVal.add(Pair.of(bookDefinition, bookLanguage));
-                        }
-                    });
+                Optional.ofNullable(bookStack.get(DataComponentsPM.STATIC_BOOK.get())).ifPresent(component -> {
+                    // If the item stack is a static book with a registered definition and an ancient language, save it
+                    if (component.language().value().isComplex()) {
+                        retVal.add(Pair.of(component.contents(), component.language()));
+                    }
                 });
             }
         });
