@@ -4,9 +4,12 @@ import com.verdantartifice.primalmagick.common.armortrim.TrimMaterialsPM;
 import com.verdantartifice.primalmagick.common.armortrim.TrimPatternsPM;
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.books.BookType;
+import com.verdantartifice.primalmagick.common.components.ConsumablesPM;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.components.ManaDiscountDataComponent;
 import com.verdantartifice.primalmagick.common.components.MoreInfoDataComponent;
+import com.verdantartifice.primalmagick.common.components.ResearchDiscoveryDataComponent;
+import com.verdantartifice.primalmagick.common.components.StyledItemLore;
 import com.verdantartifice.primalmagick.common.creative.CreativeModeTabsPM;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
@@ -35,7 +38,6 @@ import com.verdantartifice.primalmagick.common.items.misc.DowsingRodItem;
 import com.verdantartifice.primalmagick.common.items.misc.DrainedPixieItem;
 import com.verdantartifice.primalmagick.common.items.misc.DreamVisionTalismanItem;
 import com.verdantartifice.primalmagick.common.items.misc.EnchantedInkAndQuillItem;
-import com.verdantartifice.primalmagick.common.items.misc.ForbiddenSourceGainItem;
 import com.verdantartifice.primalmagick.common.items.misc.GrimoireItem;
 import com.verdantartifice.primalmagick.common.items.misc.HallowedOrbItem;
 import com.verdantartifice.primalmagick.common.items.misc.HummingArtifactItem;
@@ -93,7 +95,10 @@ import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandCore;
 import com.verdantartifice.primalmagick.common.wands.WandGem;
 import com.verdantartifice.primalmagick.platform.Services;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.AxeItem;
@@ -111,6 +116,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -678,7 +684,7 @@ public class ItemsPM {
     public static final IRegistryItem<Item, KnowledgeGainItem> THEORY_NOTES = registerSupplier("theory_notes", props -> new KnowledgeGainItem(KnowledgeType.THEORY, KnowledgeType.THEORY.getProgression(), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final IRegistryItem<Item, KnowledgeGainItem> MYSTICAL_RELIC = registerSupplier("mystical_relic", props -> new KnowledgeGainItem(KnowledgeType.THEORY, KnowledgeType.THEORY.getProgression(), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final IRegistryItem<Item, Item> MYSTICAL_RELIC_FRAGMENT = registerSimpleItemSupplier("mystical_relic_fragment");
-    public static final IRegistryItem<Item, ForbiddenSourceGainItem> BLOOD_NOTES = registerSupplier("blood_notes", props -> new ForbiddenSourceGainItem(Sources.BLOOD, props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final IRegistryItem<Item, Item> BLOOD_NOTES = registerSimpleItemSupplier("blood_notes", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(Sources.BLOOD)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.blood_notes.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
     public static final IRegistryItem<Item, ResearchGainItem> SHEEP_TOME = registerSupplier("sheep_tome", props -> new ResearchGainItem(() -> new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_POLYMORPH_SHEEP), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
 
     // Register dust essence items
