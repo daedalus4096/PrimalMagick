@@ -6,6 +6,7 @@ import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.books.BookType;
 import com.verdantartifice.primalmagick.common.components.ConsumablesPM;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.KnowledgeGainDataComponent;
 import com.verdantartifice.primalmagick.common.components.ManaDiscountDataComponent;
 import com.verdantartifice.primalmagick.common.components.MoreInfoDataComponent;
 import com.verdantartifice.primalmagick.common.components.ResearchDiscoveryDataComponent;
@@ -40,7 +41,6 @@ import com.verdantartifice.primalmagick.common.items.misc.EnchantedInkAndQuillIt
 import com.verdantartifice.primalmagick.common.items.misc.GrimoireItem;
 import com.verdantartifice.primalmagick.common.items.misc.HummingArtifactItem;
 import com.verdantartifice.primalmagick.common.items.misc.IgnyxItem;
-import com.verdantartifice.primalmagick.common.items.misc.KnowledgeGainItem;
 import com.verdantartifice.primalmagick.common.items.misc.ManaFontBlockItem;
 import com.verdantartifice.primalmagick.common.items.misc.ManaInjectorBlockItem;
 import com.verdantartifice.primalmagick.common.items.misc.ManaRelayBlockItem;
@@ -676,9 +676,9 @@ public class ItemsPM {
     public static final IRegistryItem<Item, WardingModuleItem> SUPREME_WARDING_MODULE = registerSupplier("warding_module_supreme", props -> new WardingModuleItem(DeviceTier.HEAVENLY, props), () -> new Item.Properties().rarity(Rarity.EPIC));
 
     // Register knowledge items
-    public static final IRegistryItem<Item, KnowledgeGainItem> OBSERVATION_NOTES = registerSupplier("observation_notes", props -> new KnowledgeGainItem(KnowledgeType.OBSERVATION, KnowledgeType.OBSERVATION.getProgression(), props));
-    public static final IRegistryItem<Item, KnowledgeGainItem> THEORY_NOTES = registerSupplier("theory_notes", props -> new KnowledgeGainItem(KnowledgeType.THEORY, KnowledgeType.THEORY.getProgression(), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
-    public static final IRegistryItem<Item, KnowledgeGainItem> MYSTICAL_RELIC = registerSupplier("mystical_relic", props -> new KnowledgeGainItem(KnowledgeType.THEORY, KnowledgeType.THEORY.getProgression(), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final IRegistryItem<Item, Item> OBSERVATION_NOTES = registerSimpleItemSupplier("observation_notes", () -> new Item.Properties().component(DataComponentsPM.KNOWLEDGE_GAIN.get(), new KnowledgeGainDataComponent(KnowledgeType.OBSERVATION)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.observation_notes.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
+    public static final IRegistryItem<Item, Item> THEORY_NOTES = registerSimpleItemSupplier("theory_notes", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.KNOWLEDGE_GAIN.get(), new KnowledgeGainDataComponent(KnowledgeType.THEORY)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.theory_notes.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
+    public static final IRegistryItem<Item, Item> MYSTICAL_RELIC = registerSimpleItemSupplier("mystical_relic", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.KNOWLEDGE_GAIN.get(), new KnowledgeGainDataComponent(KnowledgeType.THEORY)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.mystical_relic.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
     public static final IRegistryItem<Item, Item> MYSTICAL_RELIC_FRAGMENT = registerSimpleItemSupplier("mystical_relic_fragment");
     public static final IRegistryItem<Item, Item> BLOOD_NOTES = registerSimpleItemSupplier("blood_notes", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(Sources.BLOOD)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.blood_notes.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
     public static final IRegistryItem<Item, Item> SHEEP_TOME = registerSimpleItemSupplier("sheep_tome", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(ResearchEntries.SPELL_PAYLOAD_POLYMORPH_SHEEP)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("tooltip.primalmagick.research_item")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));

@@ -34,6 +34,7 @@ public class DataComponentsPM {
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<StaticBookDataComponent>> STATIC_BOOK = register("static_book", builder -> builder.persistent(StaticBookDataComponent.CODEC).networkSynchronized(StaticBookDataComponent.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ResearchDiscoveryDataComponent>> RESEARCH_DISCOVERY = register("research_discovery", builder -> builder.persistent(ResearchDiscoveryDataComponent.CODEC).networkSynchronized(ResearchDiscoveryDataComponent.STREAM_CODEC));
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<KnowledgeGainDataComponent>> KNOWLEDGE_GAIN = register("knowledge_gain", builder -> builder.persistent(KnowledgeGainDataComponent.CODEC).networkSynchronized(KnowledgeGainDataComponent.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<StyledItemLore>> STYLED_ITEM_LORE = register("styled_item_lore", builder -> builder.persistent(StyledItemLore.CODEC).networkSynchronized(StyledItemLore.STREAM_CODEC));
 
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ConcoctionType>> CONCOCTION_TYPE = register("concoction_type", builder -> builder.persistent(ConcoctionType.CODEC).networkSynchronized(ConcoctionType.STREAM_CODEC));
