@@ -1,28 +1,36 @@
 package com.verdantartifice.primalmagick.common.tiles.mana;
 
 import com.mojang.logging.LogUtils;
-import com.verdantartifice.primalmagick.common.blocks.mana.AbstractManaFontBlock;
+import com.verdantartifice.primalmagick.common.blocks.mana.ManaFontBlock;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.mana.network.IManaSupplier;
 import com.verdantartifice.primalmagick.common.mana.network.RouteManager;
 import com.verdantartifice.primalmagick.common.mana.network.RouteTable;
+import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
 import com.verdantartifice.primalmagick.common.network.packets.fx.ManaSparklePacket;
+import com.verdantartifice.primalmagick.common.research.ResearchEntries;
+import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.stats.StatsManager;
 import com.verdantartifice.primalmagick.common.stats.StatsPM;
+import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.base.AbstractTilePM;
 import com.verdantartifice.primalmagick.common.tiles.base.ITieredDeviceBlockEntity;
+import com.verdantartifice.primalmagick.common.util.EntityUtils;
+import com.verdantartifice.primalmagick.common.util.InventoryUtils;
 import com.verdantartifice.primalmagick.common.wands.IInteractWithWand;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.common.wands.ManaManager;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -31,20 +39,22 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.VisibleForTesting;
 import org.slf4j.Logger;
 
+import java.util.List;
+
 /**
- * Base definition of a mana font tile entity.  Provides the recharge and wand interaction
+ * Definition of a mana font tile entity.  Provides the recharge and wand interaction
  * functionality for the corresponding block.
  * 
  * @author Daedalus4096
  */
-public abstract class AbstractManaFontTileEntity extends AbstractTilePM implements IInteractWithWand, IManaSupplier, ITieredDeviceBlockEntity {
+public class ManaFontTileEntity extends AbstractTilePM implements IInteractWithWand, IManaSupplier, ITieredDeviceBlockEntity {
     protected static final Logger LOGGER = LogUtils.getLogger();
 
     protected int ticksExisted = 0;
     protected int mana;
     
-    public AbstractManaFontTileEntity(BlockEntityType<? extends AbstractManaFontTileEntity> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public ManaFontTileEntity(BlockPos pos, BlockState state) {
+        super(BlockEntityTypesPM.MANA_FONT.get(), pos, state);
         this.mana = this.getInitialMana();
     }
 
@@ -84,7 +94,7 @@ public abstract class AbstractManaFontTileEntity extends AbstractTilePM implemen
     }
     
     public int getManaCapacity() {
-        return this.getBlockState().getBlock() instanceof AbstractManaFontBlock fontBlock ? fontBlock.getManaCapacity() : 0;
+        return this.getBlockState().getBlock() instanceof ManaFontBlock fontBlock ? fontBlock.getManaCapacity() : 0;
     }
 
     public int getManaRechargedPerTick() {
@@ -94,8 +104,11 @@ public abstract class AbstractManaFontTileEntity extends AbstractTilePM implemen
             case HEAVENLY, CREATIVE -> 25;
         };
     }
-    
-    protected abstract int getInitialMana();
+
+    protected int getInitialMana() {
+        // A font should load into the world for the first time fully charged IFF it's an ancient font
+        return this.getDeviceTier() == DeviceTier.BASIC ? this.getManaCapacity() : 0;
+    }
 
     @Override
     public InteractionResult onWandRightClick(ItemStack wandStack, Level world, Player player, BlockPos pos, Direction direction) {
@@ -117,7 +130,7 @@ public abstract class AbstractManaFontTileEntity extends AbstractTilePM implemen
     
     public void doSiphon(ItemStack wandStack, Level level, Player player, Vec3 targetPos) {
         if (wandStack.getItem() instanceof IWand wand) {
-            if (this.getBlockState().getBlock() instanceof AbstractManaFontBlock fontBlock) {
+            if (this.getBlockState().getBlock() instanceof ManaFontBlock fontBlock) {
                 Source source = fontBlock.getSource();
                 if (source != null) {
                     // Transfer mana from the font to the wand
@@ -145,7 +158,7 @@ public abstract class AbstractManaFontTileEntity extends AbstractTilePM implemen
     
     @Override
     public int extractMana(@NotNull Source source, int maxExtract, boolean simulate) {
-        if (this.getBlockState().getBlock() instanceof AbstractManaFontBlock fontBlock) {
+        if (this.getBlockState().getBlock() instanceof ManaFontBlock fontBlock) {
             Source fontSource = fontBlock.getSource();
             if (source.equals(fontSource) && !simulate) {
                 int tap = Math.min(this.mana, maxExtract);
@@ -175,7 +188,7 @@ public abstract class AbstractManaFontTileEntity extends AbstractTilePM implemen
 
     @Override
     public boolean canSupply(@NotNull Source source) {
-        return this.getBlockState().getBlock() instanceof AbstractManaFontBlock fontBlock && source.equals(fontBlock.getSource());
+        return this.getBlockState().getBlock() instanceof ManaFontBlock fontBlock && source.equals(fontBlock.getSource());
     }
 
     @Override
@@ -186,5 +199,27 @@ public abstract class AbstractManaFontTileEntity extends AbstractTilePM implemen
     @Override
     public @NotNull RouteTable getRouteTable() {
         return RouteManager.getRouteTable(this.getLevel());
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, ManaFontTileEntity entity) {
+        entity.ticksExisted++;
+        if (!level.isClientSide() && state.getBlock() instanceof ManaFontBlock fontBlock && fontBlock.getDeviceTier() == DeviceTier.BASIC && entity.ticksExisted % 10 == 0) {
+            // Have players in range discover this font's shrine, IFF this is an ancient font
+            List<Player> players = EntityUtils.getEntitiesInRange(level, pos, null, Player.class, 5.0D);
+            for (Player player : players) {
+                if (!ResearchManager.isResearchComplete(player, ResearchEntries.FOUND_SHRINE) && !ResearchManager.isResearchComplete(player, ResearchEntries.FIRST_STEPS)) {
+                    ResearchManager.completeResearch(player, ResearchEntries.FOUND_SHRINE);
+                    player.sendSystemMessage(Component.translatable("event.primalmagick.found_shrine").withStyle(ChatFormatting.GREEN));
+                }
+                if (!ResearchManager.isResearchComplete(player, ResearchEntries.SIPHON_PROMPT) && InventoryUtils.isPlayerCarrying(player, new ItemStack(ItemsPM.MUNDANE_WAND.get()))) {
+                    ResearchManager.completeResearch(player, ResearchEntries.SIPHON_PROMPT);
+                    player.sendSystemMessage(Component.translatable("event.primalmagick.siphon_prompt").withStyle(ChatFormatting.GREEN));
+                }
+                StatsManager.discoverShrine(player, fontBlock.getSource(), pos);
+            }
+        }
+        if (!level.isClientSide()) {
+            entity.doRecharge();
+        }
     }
 }

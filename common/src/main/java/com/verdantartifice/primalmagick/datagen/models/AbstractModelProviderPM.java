@@ -27,7 +27,7 @@ import com.verdantartifice.primalmagick.common.armortrim.TrimMaterialsPM;
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.blocks.crafting.ConcocterBlock;
 import com.verdantartifice.primalmagick.common.blocks.devices.SunlampBlock;
-import com.verdantartifice.primalmagick.common.blocks.mana.AbstractManaFontBlock;
+import com.verdantartifice.primalmagick.common.blocks.mana.ManaFontBlock;
 import com.verdantartifice.primalmagick.common.blocks.misc.PillarBlock;
 import com.verdantartifice.primalmagick.common.blocks.misc.StainedSkyglassBlock;
 import com.verdantartifice.primalmagick.common.blocks.misc.StainedSkyglassPaneBlock;
@@ -61,7 +61,6 @@ import com.verdantartifice.primalmagick.common.wands.WandGem;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.color.item.Constant;
 import net.minecraft.client.color.item.Dye;
-import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -99,7 +98,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.equipment.EquipmentAsset;
-import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -254,10 +252,10 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         RitualCandleBlock.getAllCandles().forEach(block -> this.createRitualCandleBlock(block, blockModels));
 
         // Generate mana font blocks
-        AbstractManaFontBlock.getAllManaFontsForTier(DeviceTier.BASIC).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE.get()));
-        AbstractManaFontBlock.getAllManaFontsForTier(DeviceTier.ENCHANTED).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE_ENCHANTED.get()));
-        AbstractManaFontBlock.getAllManaFontsForTier(DeviceTier.FORBIDDEN).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE_SMOKED.get()));
-        AbstractManaFontBlock.getAllManaFontsForTier(DeviceTier.HEAVENLY).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE_HALLOWED.get()));
+        ManaFontBlock.getAllManaFontsForTier(DeviceTier.BASIC).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE.get()));
+        ManaFontBlock.getAllManaFontsForTier(DeviceTier.ENCHANTED).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE_ENCHANTED.get()));
+        ManaFontBlock.getAllManaFontsForTier(DeviceTier.FORBIDDEN).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE_SMOKED.get()));
+        ManaFontBlock.getAllManaFontsForTier(DeviceTier.HEAVENLY).forEach(block -> this.createManaFontBlock(block, blockModels, BlocksPM.MARBLE_HALLOWED.get()));
 
         // Generate device blocks
         this.createSimpleExistingBlock(BlocksPM.ARCANE_WORKBENCH.get(), blockModels);
@@ -421,8 +419,7 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         this.generateManaOrbItem(itemModels, ItemsPM.MANA_ORB_ARCHMAGE.get(), ItemsPM.ARCHMAGE_WAND_GEM_ITEM.get());
 
         // Generate client item definitions for the device blocks drawn by special renderers
-        List.of(DeviceTier.BASIC, DeviceTier.ENCHANTED, DeviceTier.FORBIDDEN, DeviceTier.HEAVENLY).forEach(tier ->
-                AbstractManaFontBlock.getAllManaFontsForTier(tier).forEach(block -> this.generateManaFontItem(itemModels, block)));
+        ManaFontBlock.getAll().forEach(block -> this.generateManaFontItem(itemModels, block));
         this.generateDeviceItem(itemModels, BlocksPM.MANA_RELAY_BASIC.get(), ManaRelaySpecialRenderer.Unbaked.INSTANCE);
         this.generateDeviceItem(itemModels, BlocksPM.MANA_RELAY_ENCHANTED.get(), ManaRelaySpecialRenderer.Unbaked.INSTANCE);
         this.generateDeviceItem(itemModels, BlocksPM.MANA_RELAY_FORBIDDEN.get(), ManaRelaySpecialRenderer.Unbaked.INSTANCE);
