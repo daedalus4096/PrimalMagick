@@ -63,6 +63,6 @@ public class BiomeModifiersPMNeoforge {
         
         // Register mob spawn biome modifiers
         HolderSet.Named<Biome> treefolkBiomes = context.lookup(Registries.BIOME).getOrThrow(BiomeTagsPM.HAS_TREEFOLK);
-        context.register(ADD_SPAWN_TREEFOLK, AddSpawnsBiomeModifier.singleSpawn(treefolkBiomes, new Weighted<>(new MobSpawnSettings.SpawnerData(EntityTypesPM.TREEFOLK.get(), 1, 3), 100)));
+        context.register(ADD_SPAWN_TREEFOLK, AddSpawnsBiomeModifier.singleSpawn(treefolkBiomes, new Weighted<>(new MobSpawnSettings.SpawnerData(EntityTypesPM.TREEFOLK.get(), 1, 3), 20)));
     }
 }
