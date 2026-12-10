@@ -419,8 +419,7 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         this.generateManaOrbItem(itemModels, ItemsPM.MANA_ORB_ARCHMAGE.get(), ItemsPM.ARCHMAGE_WAND_GEM_ITEM.get());
 
         // Generate client item definitions for the device blocks drawn by special renderers
-        List.of(DeviceTier.BASIC, DeviceTier.ENCHANTED, DeviceTier.FORBIDDEN, DeviceTier.HEAVENLY).forEach(tier ->
-                ManaFontBlock.getAllManaFontsForTier(tier).forEach(block -> this.generateManaFontItem(itemModels, block)));
+        ManaFontBlock.getAll().forEach(block -> this.generateManaFontItem(itemModels, block));
         this.generateDeviceItem(itemModels, BlocksPM.MANA_RELAY_BASIC.get(), ManaRelaySpecialRenderer.Unbaked.INSTANCE);
         this.generateDeviceItem(itemModels, BlocksPM.MANA_RELAY_ENCHANTED.get(), ManaRelaySpecialRenderer.Unbaked.INSTANCE);
         this.generateDeviceItem(itemModels, BlocksPM.MANA_RELAY_FORBIDDEN.get(), ManaRelaySpecialRenderer.Unbaked.INSTANCE);

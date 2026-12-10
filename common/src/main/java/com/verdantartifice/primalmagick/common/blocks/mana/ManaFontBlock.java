@@ -36,7 +36,7 @@ import java.util.Map;
  * @author Daedalus4096
  */
 public class ManaFontBlock extends BaseEntityBlock implements ITieredDevice {
-    public static final MapCodec<ManaFontBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+    public static final MapCodec<ManaFontBlock> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Source.CODEC.fieldOf("source").forGetter(b -> b.source),
             DeviceTier.CODEC.fieldOf("tier").forGetter(b -> b.tier),
             propertiesCodec()
@@ -53,13 +53,13 @@ public class ManaFontBlock extends BaseEntityBlock implements ITieredDevice {
         super(properties);
         this.source = source;
         this.tier = tier;
-        REGISTRY.computeIfAbsent(tier, (t) -> new ArrayList<>()).add(this);
+        REGISTRY.computeIfAbsent(tier, _ -> new ArrayList<>()).add(this);
     }
 
     @Override
     @NotNull
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
+        return MAP_CODEC;
     }
 
     @Override
@@ -81,14 +81,6 @@ public class ManaFontBlock extends BaseEntityBlock implements ITieredDevice {
     @Override
     public DeviceTier getDeviceTier() {
         return this.tier;
-    }
-    
-    public String getTierDescriptor() {
-        return switch (this.tier) {
-            case BASIC -> "ancient";
-            case ENCHANTED -> "artificial";
-            default -> this.tier.getSerializedName();
-        };
     }
     
     public int getManaCapacity() {
