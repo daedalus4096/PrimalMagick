@@ -94,7 +94,6 @@ public class ClientModLifecycleEvents {
     
     private static void registerTERs() {
         // Register tile entity renderers for those tile entities that need them
-        BlockEntityRenderers.register(BlockEntityTypesPM.ANCIENT_MANA_FONT.get(), ManaFontTER::new);
         BlockEntityRenderers.register(BlockEntityTypesPM.MANA_FONT.get(), ManaFontTER::new);
         BlockEntityRenderers.register(BlockEntityTypesPM.WAND_CHARGER.get(), WandChargerTER::new);
         BlockEntityRenderers.register(BlockEntityTypesPM.RITUAL_ALTAR.get(), RitualAltarTER::new);

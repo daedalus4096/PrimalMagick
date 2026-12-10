@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.blocks.mana;
 
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.sources.Source;
@@ -34,6 +36,12 @@ import java.util.Map;
  * @author Daedalus4096
  */
 public class ManaFontBlock extends BaseEntityBlock implements ITieredDevice {
+    public static final MapCodec<ManaFontBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Source.CODEC.fieldOf("source").forGetter(b -> b.source),
+            DeviceTier.CODEC.fieldOf("tier").forGetter(b -> b.tier),
+            propertiesCodec()
+        ).apply(instance, ManaFontBlock::new));
+
     protected static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 16.0D, 14.0D);
     
     protected static final Map<DeviceTier, List<ManaFontBlock>> REGISTRY = new HashMap<>();
@@ -47,7 +55,13 @@ public class ManaFontBlock extends BaseEntityBlock implements ITieredDevice {
         this.tier = tier;
         REGISTRY.computeIfAbsent(tier, (t) -> new ArrayList<>()).add(this);
     }
-    
+
+    @Override
+    @NotNull
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     @Override
     @NotNull
     public VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter worldIn, @NotNull BlockPos pos, @NotNull CollisionContext context) {

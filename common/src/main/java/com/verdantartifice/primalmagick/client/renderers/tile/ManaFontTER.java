@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
  * Custom tile entity renderer for mana font blocks.
  * 
  * @author Daedalus4096
- * @see com.verdantartifice.primalmagick.common.blocks.mana.AncientManaFontBlock
+ * @see com.verdantartifice.primalmagick.common.blocks.mana.ManaFontBlock
  */
 public class ManaFontTER implements BlockEntityRenderer<ManaFontTileEntity, ManaFontTER.RenderState> {
     public static final SpriteId CORE = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("mana_cube"));
