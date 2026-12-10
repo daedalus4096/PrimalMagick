@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.verdantartifice.primalmagick.client.renderers.models.ModelLayersPM;
 import com.verdantartifice.primalmagick.client.renderers.tile.model.ManaCubeModel;
-import com.verdantartifice.primalmagick.common.blocks.mana.AbstractManaFontBlock;
-import com.verdantartifice.primalmagick.common.tiles.mana.AbstractManaFontTileEntity;
+import com.verdantartifice.primalmagick.common.blocks.mana.ManaFontBlock;
+import com.verdantartifice.primalmagick.common.tiles.mana.ManaFontTileEntity;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  * @see com.verdantartifice.primalmagick.common.blocks.mana.AncientManaFontBlock
  */
-public class ManaFontTER implements BlockEntityRenderer<AbstractManaFontTileEntity, ManaFontTER.RenderState> {
+public class ManaFontTER implements BlockEntityRenderer<ManaFontTileEntity, ManaFontTER.RenderState> {
     public static final SpriteId CORE = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("mana_cube"));
 
     protected final ManaCubeModel manaCubeModel;
@@ -46,10 +46,10 @@ public class ManaFontTER implements BlockEntityRenderer<AbstractManaFontTileEnti
     }
 
     @Override
-    public void extractRenderState(@NotNull AbstractManaFontTileEntity blockEntity, @NotNull ManaFontTER.RenderState state,
+    public void extractRenderState(@NotNull ManaFontTileEntity blockEntity, @NotNull ManaFontTER.RenderState state,
                                    float partialTicks, @NotNull Vec3 cameraPosition, @Nullable ModelFeatureRenderer.CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
-        state.coreColor = blockEntity.getBlockState().getBlock() instanceof AbstractManaFontBlock fontBlock ? fontBlock.getSource().getColor() : 0;
+        state.coreColor = blockEntity.getBlockState().getBlock() instanceof ManaFontBlock fontBlock ? fontBlock.getSource().getColor() : 0;
         state.coreRotation = blockEntity.getLevel() == null ? 0 : (blockEntity.getLevel().getLevelData().getGameTime() % 360) + partialTicks;
         state.coreScale = (float)blockEntity.getMana() / Math.max(2000.0F, (float)blockEntity.getManaCapacity());   // Shrink the core as it holds less mana
     }

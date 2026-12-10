@@ -5,7 +5,7 @@ import com.mojang.math.Axis;
 import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.renderers.models.ModelLayersPM;
 import com.verdantartifice.primalmagick.client.renderers.tile.model.ManaCubeModel;
-import com.verdantartifice.primalmagick.common.blocks.mana.AbstractManaFontBlock;
+import com.verdantartifice.primalmagick.common.blocks.mana.ManaFontBlock;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
@@ -28,7 +28,7 @@ import java.util.function.Consumer;
 /**
  * Custom item stack renderer for ancient mana fonts.
  *
- * @see com.verdantartifice.primalmagick.common.blocks.mana.AbstractManaFontBlock
+ * @see ManaFontBlock
  */
 public class ManaFontSpecialRenderer implements SpecialModelRenderer<Source> {
     public static final SpriteId CORE = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("mana_cube"));
@@ -72,7 +72,7 @@ public class ManaFontSpecialRenderer implements SpecialModelRenderer<Source> {
 
     @Override
     public @Nullable Source extractArgument(@NotNull ItemStack itemStack) {
-        if (itemStack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof AbstractManaFontBlock fontBlock) {
+        if (itemStack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof ManaFontBlock fontBlock) {
             return fontBlock.getSource();
         } else {
             return null;

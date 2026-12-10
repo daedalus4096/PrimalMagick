@@ -6,7 +6,7 @@ import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.sources.Sources;
-import com.verdantartifice.primalmagick.common.tiles.mana.AbstractManaFontTileEntity;
+import com.verdantartifice.primalmagick.common.tiles.mana.ManaFontTileEntity;
 import com.verdantartifice.primalmagick.common.tiles.mana.AutoChargerTileEntity;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.core.BlockPos;
@@ -159,7 +159,7 @@ public class AutoChargerTests extends AbstractBaseTest {
         // Place an earth font block
         var fontPos = BlockPos.ZERO.east();
         helper.setBlock(fontPos, BlocksPM.ARTIFICIAL_FONT_EARTH.get());
-        var fontTile = helper.getBlockEntity(fontPos, AbstractManaFontTileEntity.class);
+        var fontTile = helper.getBlockEntity(fontPos, ManaFontTileEntity.class);
         final int startFontMana = 1000;
         fontTile.setMana(startFontMana);
 

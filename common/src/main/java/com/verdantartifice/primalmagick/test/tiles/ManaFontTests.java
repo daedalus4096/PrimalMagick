@@ -1,10 +1,10 @@
 package com.verdantartifice.primalmagick.test.tiles;
 
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
-import com.verdantartifice.primalmagick.common.blocks.mana.AbstractManaFontBlock;
+import com.verdantartifice.primalmagick.common.blocks.mana.ManaFontBlock;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.sources.Sources;
-import com.verdantartifice.primalmagick.common.tiles.mana.AbstractManaFontTileEntity;
+import com.verdantartifice.primalmagick.common.tiles.mana.ManaFontTileEntity;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.core.BlockPos;
@@ -19,7 +19,7 @@ public class ManaFontTests extends AbstractBaseTest {
         return ItemsPM.MUNDANE_WAND.get().getDefaultInstance();
     }
 
-    private static AbstractManaFontBlock getFontTestBlock() {
+    private static ManaFontBlock getFontTestBlock() {
         // TODO Add support for other fonts
         return BlocksPM.ANCIENT_FONT_EARTH.get();
     }
@@ -37,7 +37,7 @@ public class ManaFontTests extends AbstractBaseTest {
         var fontPos = BlockPos.ZERO;
         helper.setBlock(fontPos, block);
         helper.assertBlockState(fontPos, state -> state.is(block), state -> Component.literal("Font not placed correctly"));
-        var fontTile = helper.getBlockEntity(fontPos, AbstractManaFontTileEntity.class);
+        var fontTile = helper.getBlockEntity(fontPos, ManaFontTileEntity.class);
         fontTile.setMana(fontTile.getManaCapacity());
 
         // Confirm the initial wand and font state
@@ -67,7 +67,7 @@ public class ManaFontTests extends AbstractBaseTest {
         var fontPos = BlockPos.ZERO;
         helper.setBlock(fontPos, block);
         helper.assertBlockState(fontPos, state -> state.is(block), state -> Component.literal("Font not placed correctly"));
-        var fontTile = helper.getBlockEntity(fontPos, AbstractManaFontTileEntity.class);
+        var fontTile = helper.getBlockEntity(fontPos, ManaFontTileEntity.class);
         fontTile.setMana(0);
         assertValueEqual(helper, fontTile.getMana(), 0, "Initial font mana");
 

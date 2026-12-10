@@ -6,7 +6,7 @@ import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.menus.ManaBatteryMenu;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
-import com.verdantartifice.primalmagick.common.tiles.mana.AbstractManaFontTileEntity;
+import com.verdantartifice.primalmagick.common.tiles.mana.ManaFontTileEntity;
 import com.verdantartifice.primalmagick.common.tiles.mana.ManaBatteryTileEntity;
 import com.verdantartifice.primalmagick.platform.Services;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
@@ -127,7 +127,7 @@ public class ManaBatteryTests extends AbstractBaseTest {
         // Place a mana font block
         var fontPos = BlockPos.ZERO.east();
         helper.setBlock(fontPos, font);
-        var fontTile = helper.getBlockEntity(fontPos, AbstractManaFontTileEntity.class);
+        var fontTile = helper.getBlockEntity(fontPos, ManaFontTileEntity.class);
         final int startFontMana = 1000;
         fontTile.setMana(startFontMana);
 
