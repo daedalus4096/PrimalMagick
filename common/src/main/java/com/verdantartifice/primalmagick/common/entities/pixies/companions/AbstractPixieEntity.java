@@ -2,6 +2,8 @@ package com.verdantartifice.primalmagick.common.entities.pixies.companions;
 
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerCompanions.CompanionType;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.PixieVariantDataComponent;
 import com.verdantartifice.primalmagick.common.entities.ai.goals.FollowCompanionOwnerGoal;
 import com.verdantartifice.primalmagick.common.entities.companions.AbstractCompanionEntity;
 import com.verdantartifice.primalmagick.common.entities.companions.CompanionManager;
@@ -11,6 +13,8 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.payloads.AbstractSpellPayload;
 import com.verdantartifice.primalmagick.common.spells.vehicles.BoltSpellVehicle;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -45,6 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
 
@@ -73,7 +78,7 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
     
     @NotNull
     protected SpellPackage createSpellPackage() {
-        // Not all pixie spells need the duration property, but those that don't will ignore it
+        // Not all pixie spells need the duration property, but those that don't have it will ignore it
         return SpellPackage.builder().name("Pixie Bolt")
                 .vehicle().type(BoltSpellVehicle.INSTANCE).with(SpellPropertiesPM.RANGE.get(), 5).end()
                 .payload().type(this.getSpellPayload()).with(SpellPropertiesPM.POWER.get(), this.getSpellPower()).with(SpellPropertiesPM.DURATION.get(), this.getSpellPower()).end()
@@ -278,6 +283,37 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
         FlyingPathNavigation nav = new FlyingPathNavigation(this, worldIn);
         nav.setCanOpenDoors(false);
         return nav;
+    }
+
+    @NotNull
+    public PixieVariantDataComponent getVariant() {
+        // TODO Stub
+    }
+
+    private void setVariant(@NotNull PixieVariantDataComponent variant) {
+        // TODO Stub
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T> @Nullable T get(@NotNull DataComponentType<? extends T> type) {
+        return type == DataComponentsPM.PIXIE_VARIANT.get() ? castComponentValue((DataComponentType<T>)type, this.getVariant()) : super.get(type);
+    }
+
+    @Override
+    protected void applyImplicitComponents(@NotNull DataComponentGetter components) {
+        this.applyImplicitComponentIfPresent(components, DataComponentsPM.PIXIE_VARIANT.get());
+        super.applyImplicitComponents(components);
+    }
+
+    @Override
+    protected <T> boolean applyImplicitComponent(@NotNull DataComponentType<T> type, @NotNull T value) {
+        if (type == DataComponentsPM.PIXIE_VARIANT.get()) {
+            this.setVariant(castComponentValue(DataComponentsPM.PIXIE_VARIANT.get(), value));
+            return true;
+        } else {
+            return super.applyImplicitComponent(type, value);
+        }
     }
 
     protected static class RandomFlyGoal extends Goal {
