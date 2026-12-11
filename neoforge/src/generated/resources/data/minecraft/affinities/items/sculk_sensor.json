@@ -2,8 +2,8 @@
   "type": "primalmagick:item",
   "set": {
     "sources": {
+      "primalmagick:blood": 20,
       "primalmagick:earth": 5,
-      "primalmagick:infernal": 5,
       "primalmagick:void": 20
     }
   },

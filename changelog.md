@@ -8,6 +8,7 @@ v7.0.0-beta
 * Fixed a bug where Infernal Furnaces could not accept Ignyx fuel through their side faces
 * Added creative-mode items to unlock Infernal and Void sources without traveling to other dimensions
 * Lowered spawn weight for Treefolk, so as not to crowd out other forest wildlife
+* Changed default affinities for sculk-related blocks
 * Added Japanese and Russian localizations
 
 v6.0.7

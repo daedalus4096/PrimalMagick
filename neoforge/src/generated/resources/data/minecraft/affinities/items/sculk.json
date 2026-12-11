@@ -2,9 +2,8 @@
   "type": "primalmagick:item",
   "set": {
     "sources": {
-      "primalmagick:earth": 5,
-      "primalmagick:infernal": 5,
-      "primalmagick:void": 5
+      "primalmagick:blood": 5,
+      "primalmagick:earth": 5
     }
   },
   "target": "minecraft:sculk"

@@ -666,11 +666,11 @@ public class AffinityProvider implements DataProvider {
         ItemAffinityBuilder.itemAffinity(Items.LARGE_AMETHYST_BUD).set(Sources.EARTH, 15).build(consumer);
         ItemAffinityBuilder.itemAffinity(Items.AMETHYST_CLUSTER).set(Sources.EARTH, 20).build(consumer);
         ItemAffinityBuilder.itemAffinity(Items.POINTED_DRIPSTONE).set(Sources.EARTH, 2).set(Sources.SEA, 2).build(consumer);
-        ItemAffinityBuilder.itemAffinity(Items.SCULK).set(Sources.EARTH, 5).set(Sources.INFERNAL, 5).set(Sources.VOID, 5).build(consumer);
-        ItemAffinityBuilder.itemAffinity(Items.SCULK_VEIN).set(Sources.EARTH, 2).set(Sources.INFERNAL, 2).set(Sources.VOID, 2).build(consumer);
-        ItemAffinityBuilder.itemAffinity(Items.SCULK_SENSOR).set(Sources.EARTH, 5).set(Sources.INFERNAL, 5).set(Sources.VOID, 20).build(consumer);
-        ItemAffinityBuilder.itemAffinity(Items.SCULK_CATALYST).set(Sources.EARTH, 5).set(Sources.INFERNAL, 20).set(Sources.VOID, 5).build(consumer);
-        ItemAffinityBuilder.itemAffinity(Items.SCULK_SHRIEKER).set(Sources.EARTH, 5).set(Sources.INFERNAL, 20).set(Sources.VOID, 20).build(consumer);
+        ItemAffinityBuilder.itemAffinity(Items.SCULK).set(Sources.EARTH, 5).set(Sources.BLOOD, 5).build(consumer);
+        ItemAffinityBuilder.itemAffinity(Items.SCULK_VEIN).set(Sources.EARTH, 2).set(Sources.BLOOD, 2).build(consumer);
+        ItemAffinityBuilder.itemAffinity(Items.SCULK_SENSOR).set(Sources.EARTH, 5).set(Sources.BLOOD, 20).set(Sources.VOID, 20).build(consumer);
+        ItemAffinityBuilder.itemAffinity(Items.SCULK_CATALYST).set(Sources.EARTH, 5).set(Sources.BLOOD, 20).set(Sources.INFERNAL, 20).build(consumer);
+        ItemAffinityBuilder.itemAffinity(Items.SCULK_SHRIEKER).set(Sources.EARTH, 5).set(Sources.BLOOD, 20).set(Sources.INFERNAL, 20).set(Sources.VOID, 20).build(consumer);
         ItemAffinityBuilder.itemAffinity(Items.MUD).set(Sources.EARTH, 5).set(Sources.SEA, 10).build(consumer);
         ItemAffinityBuilder.itemAffinity(Items.OCHRE_FROGLIGHT).set(Sources.EARTH, 20).set(Sources.SEA, 50).set(Sources.SUN, 15).set(Sources.INFERNAL, 5).build(consumer);
         ItemAffinityBuilder.itemAffinity(Items.PEARLESCENT_FROGLIGHT).base(Items.OCHRE_FROGLIGHT).build(consumer);

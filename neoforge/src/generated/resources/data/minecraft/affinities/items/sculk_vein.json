@@ -2,9 +2,8 @@
   "type": "primalmagick:item",
   "set": {
     "sources": {
-      "primalmagick:earth": 2,
-      "primalmagick:infernal": 2,
-      "primalmagick:void": 2
+      "primalmagick:blood": 2,
+      "primalmagick:earth": 2
     }
   },
   "target": "minecraft:sculk_vein"
