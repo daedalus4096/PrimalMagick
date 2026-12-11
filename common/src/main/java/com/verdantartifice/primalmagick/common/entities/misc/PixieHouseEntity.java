@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.entities.misc;
 
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.PixieVariantDataComponent;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
 import com.verdantartifice.primalmagick.common.entities.pixies.guardians.AbstractGuardianPixieEntity;
@@ -482,12 +484,17 @@ public class PixieHouseEntity extends Mob implements NeutralMob {
         }
     }
 
+    @Nullable
+    private static PixieVariantDataComponent getGuardianVariant(@NotNull ItemStack housedPixieStack) {
+        return housedPixieStack.get(DataComponentsPM.PIXIE_VARIANT.get());
+    }
+
     public void deployGuardian() {
         EntityType<? extends AbstractGuardianPixieEntity> entityType = getGuardianEntityType(this.housedPixie);
-        Source entitySource = getGuardianSource(this.housedPixie);
-        if (entityType != null && entitySource != null && this.level() instanceof ServerLevel serverLevel) {
+        PixieVariantDataComponent variant = getGuardianVariant(this.housedPixie);
+        if (entityType != null && variant != null && this.level() instanceof ServerLevel serverLevel) {
             Vec3 pos = this.getPosition(0F).add(0D, 1.5D, 0D);
-            AbstractGuardianPixieEntity pixie = AbstractGuardianPixieEntity.spawn(entityType, entitySource, this, serverLevel, BlockPos.containing(pos));
+            AbstractGuardianPixieEntity pixie = AbstractGuardianPixieEntity.spawn(entityType, variant, this, serverLevel, BlockPos.containing(pos));
             this.setDeployedPixie(pixie);
             serverLevel.playSound(null, pos.x(), pos.y(), pos.z(), SoundEvents.BEEHIVE_EXIT, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
