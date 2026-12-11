@@ -30,11 +30,6 @@ public abstract class AbstractMoonPixieEntity extends AbstractPixieEntity implem
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.MOON;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return LunarDamageSpellPayload.INSTANCE;
     }

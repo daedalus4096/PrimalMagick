@@ -13,14 +13,4 @@ public interface IMajesticPixie extends IPixie {
     static AttributeSupplier.Builder getAttributeModifiers() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 12.0D).add(Attributes.FLYING_SPEED, 0.6D).add(Attributes.MOVEMENT_SPEED, 0.3D);
     }
-
-    @Override
-    default PixieRank getPixieRank() {
-        return PixieRank.MAJESTIC;
-    }
-
-    @Override
-    default int getSpellPower() {
-        return 5;
-    }
 }

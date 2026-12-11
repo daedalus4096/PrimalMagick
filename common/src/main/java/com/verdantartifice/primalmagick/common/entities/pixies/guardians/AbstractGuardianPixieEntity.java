@@ -90,14 +90,6 @@ public abstract class AbstractGuardianPixieEntity extends PathfinderMob implemen
         return pixie;
     }
 
-    @Override
-    public Source getPixieSource() {
-        if (this.source == null) {
-            this.source = Sources.get(Identifier.parse(this.entityData.get(DATA_SOURCE_TAG)));
-        }
-        return this.source;
-    }
-
     protected void setPixieSource(Source source) {
         this.source = source;
         this.entityData.set(DATA_SOURCE_TAG, source.getId().toString());

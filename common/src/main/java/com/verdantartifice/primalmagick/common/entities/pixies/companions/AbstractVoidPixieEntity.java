@@ -30,11 +30,6 @@ public abstract class AbstractVoidPixieEntity extends AbstractPixieEntity implem
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.VOID;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return VoidDamageSpellPayload.INSTANCE;
     }

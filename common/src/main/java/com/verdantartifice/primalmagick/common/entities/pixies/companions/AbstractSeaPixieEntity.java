@@ -30,11 +30,6 @@ public abstract class AbstractSeaPixieEntity extends AbstractPixieEntity impleme
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.SEA;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return FrostDamageSpellPayload.INSTANCE;
     }

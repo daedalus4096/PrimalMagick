@@ -6,7 +6,6 @@ import com.verdantartifice.primalmagick.common.entities.ai.goals.FollowCompanion
 import com.verdantartifice.primalmagick.common.entities.companions.AbstractCompanionEntity;
 import com.verdantartifice.primalmagick.common.entities.companions.CompanionManager;
 import com.verdantartifice.primalmagick.common.entities.pixies.IPixie;
-import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.payloads.AbstractSpellPayload;
@@ -69,9 +68,6 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
         this.moveControl = new FlyingMoveControl(this, 20, false);
     }
 
-    @NotNull
-    public abstract Source getPixieSource();
-    
     @NotNull
     protected abstract SpawnEggItem getSpawnItem();
     
