@@ -30,11 +30,6 @@ public abstract class AbstractHallowedPixieEntity extends AbstractPixieEntity im
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.HALLOWED;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return HolyDamageSpellPayload.INSTANCE;
     }

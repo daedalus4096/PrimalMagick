@@ -1,11 +1,12 @@
 package com.verdantartifice.primalmagick.common.entities.pixies.guardians;
 
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
+import com.verdantartifice.primalmagick.common.components.PixieVariantDataComponent;
+import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
 import com.verdantartifice.primalmagick.common.entities.misc.PixieHouseEntity;
 import com.verdantartifice.primalmagick.common.entities.pixies.IPixie;
 import com.verdantartifice.primalmagick.common.items.misc.DrainedPixieItem;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.payloads.AbstractSpellPayload;
@@ -15,7 +16,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -65,7 +65,7 @@ import java.util.Optional;
 public abstract class AbstractGuardianPixieEntity extends PathfinderMob implements NeutralMob, FlyingAnimal, RangedAttackMob, IPixie {
     protected static final EntityDataAccessor<Long> DATA_ANGER_END_TIME = SynchedEntityData.defineId(AbstractGuardianPixieEntity.class, EntityDataSerializers.LONG);
     protected static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> DATA_HOME = SynchedEntityData.defineId(AbstractGuardianPixieEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
-    protected static final EntityDataAccessor<String> DATA_SOURCE_TAG = SynchedEntityData.defineId(AbstractGuardianPixieEntity.class, EntityDataSerializers.STRING);
+    protected static final EntityDataAccessor<PixieVariantDataComponent> DATA_VARIANT = SynchedEntityData.defineId(AbstractGuardianPixieEntity.class, EntityDataSerializersPM.PIXIE_VARIANT.get());
     protected static final UniformInt ANGER_TIME_RANGE = TimeUtil.rangeOfSeconds(20, 39);
     protected static final byte PIXIE_DUST_EVENT = 15;
 
@@ -80,27 +80,24 @@ public abstract class AbstractGuardianPixieEntity extends PathfinderMob implemen
         this.moveControl = new FlyingMoveControl(this, 20, false);
     }
 
-    public static <T extends AbstractGuardianPixieEntity> T spawn(EntityType<T> entityType, Source source, PixieHouseEntity home, ServerLevel level, BlockPos pos) {
+    public static <T extends AbstractGuardianPixieEntity> T spawn(EntityType<T> entityType, PixieVariantDataComponent variant, PixieHouseEntity home, ServerLevel level, BlockPos pos) {
         T pixie = entityType.create(level, $ -> {}, pos, EntitySpawnReason.SPAWN_ITEM_USE, true, true);
         if (pixie != null) {
-            pixie.setPixieSource(source);
+            pixie.setVariant(variant);
             pixie.setHome(home);
             level.addFreshEntityWithPassengers(pixie);
         }
         return pixie;
     }
 
-    @Override
-    public Source getPixieSource() {
-        if (this.source == null) {
-            this.source = Sources.get(Identifier.parse(this.entityData.get(DATA_SOURCE_TAG)));
-        }
-        return this.source;
+    @NotNull
+    public PixieVariantDataComponent getVariant() {
+        return this.entityData.get(DATA_VARIANT);
     }
 
-    protected void setPixieSource(Source source) {
-        this.source = source;
-        this.entityData.set(DATA_SOURCE_TAG, source.getId().toString());
+    public void setVariant(@NotNull PixieVariantDataComponent variant) {
+        this.entityData.set(DATA_VARIANT, variant);
+        this.source = variant.source();
     }
 
     @Nullable
@@ -164,7 +161,7 @@ public abstract class AbstractGuardianPixieEntity extends PathfinderMob implemen
         super.defineSynchedData(pBuilder);
         pBuilder.define(DATA_ANGER_END_TIME, 0L);
         pBuilder.define(DATA_HOME, Optional.empty());
-        pBuilder.define(DATA_SOURCE_TAG, Sources.EARTH.getId().toString());
+        pBuilder.define(DATA_VARIANT, PixieVariantDataComponent.DEFAULT);
     }
 
     @Override
@@ -260,7 +257,7 @@ public abstract class AbstractGuardianPixieEntity extends PathfinderMob implemen
      */
     @Override
     public void handleEntityEvent(byte id) {
-        if (id == PIXIE_DUST_EVENT && this.getPixieSource() != null) {
+        if (id == PIXIE_DUST_EVENT) {
             FxDispatcher.INSTANCE.pixieDust(this.getX() + (this.random.nextGaussian() * 0.25D), this.getY() + 0.25D, this.getZ() + (this.random.nextGaussian() * 0.25D), this.getPixieSource().getColor());
         } else {
             super.handleEntityEvent(id);

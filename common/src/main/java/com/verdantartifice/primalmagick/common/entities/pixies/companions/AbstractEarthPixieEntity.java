@@ -30,11 +30,6 @@ public abstract class AbstractEarthPixieEntity extends AbstractPixieEntity imple
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.EARTH;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return EarthDamageSpellPayload.INSTANCE;
     }

@@ -30,11 +30,6 @@ public abstract class AbstractBloodPixieEntity extends AbstractPixieEntity imple
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.BLOOD;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return BloodDamageSpellPayload.INSTANCE;
     }

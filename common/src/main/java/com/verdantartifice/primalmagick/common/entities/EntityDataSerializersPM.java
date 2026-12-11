@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.entities;
 
+import com.verdantartifice.primalmagick.common.components.PixieVariantDataComponent;
 import com.verdantartifice.primalmagick.common.registries.IRegistryItem;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.UUIDUtil;
@@ -16,6 +17,7 @@ public class EntityDataSerializersPM {
     }
 
     public static final IRegistryItem<EntityDataSerializer<?>, EntityDataSerializer<Optional<UUID>>> OPTIONAL_UUID = register("optional_uuid", EntityDataSerializer.forValueType(UUIDUtil.STREAM_CODEC.apply(ByteBufCodecs::optional)));
+    public static final IRegistryItem<EntityDataSerializer<?>, EntityDataSerializer<PixieVariantDataComponent>> PIXIE_VARIANT = register("pixie_variant", EntityDataSerializer.forValueType(PixieVariantDataComponent.STREAM_CODEC));
 
     private static <T> IRegistryItem<EntityDataSerializer<?>, EntityDataSerializer<T>> register(String id, EntityDataSerializer<T> serializer) {
         return Services.ENTITY_DATA_SERIALIZERS_REGISTRY.register(id, () -> serializer);

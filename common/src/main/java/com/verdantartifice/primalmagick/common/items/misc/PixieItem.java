@@ -1,6 +1,7 @@
 package com.verdantartifice.primalmagick.common.items.misc;
 
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.PixieVariantDataComponent;
 import com.verdantartifice.primalmagick.common.entities.companions.CompanionManager;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
 import com.verdantartifice.primalmagick.common.entities.pixies.companions.AbstractPixieEntity;
@@ -39,7 +40,7 @@ public class PixieItem extends SpawnEggItem implements IPixieItem {
     protected final Source source;
 
     public PixieItem(EntityType<? extends AbstractPixieEntity> defaultType, PixieRank rank, Source source, Properties properties) {
-        super(properties.spawnEgg(defaultType).component(DataComponentsPM.SOURCE_TINT.get(), source));
+        super(properties.spawnEgg(defaultType).component(DataComponentsPM.SOURCE_TINT.get(), source).component(DataComponentsPM.PIXIE_VARIANT.get(), new PixieVariantDataComponent(rank, source)));
         this.rank = rank;
         this.source = source;
         PIXIES.add(this);

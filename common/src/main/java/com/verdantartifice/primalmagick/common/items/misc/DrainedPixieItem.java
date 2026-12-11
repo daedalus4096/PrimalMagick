@@ -2,6 +2,8 @@ package com.verdantartifice.primalmagick.common.items.misc;
 
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.PixieVariantDataComponent;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import net.minecraft.world.item.Item;
@@ -19,7 +21,7 @@ public class DrainedPixieItem extends Item {
     private final Source source;
 
     public DrainedPixieItem(@NotNull PixieRank rank, @NotNull Source source, Item.Properties pProperties) {
-        super(pProperties);
+        super(pProperties.component(DataComponentsPM.PIXIE_VARIANT.get(), new PixieVariantDataComponent(rank, source, true)));
         this.rank = rank;
         this.source = source;
         register(rank, source, this);

@@ -30,11 +30,6 @@ public abstract class AbstractSkyPixieEntity extends AbstractPixieEntity impleme
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.SKY;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return LightningDamageSpellPayload.INSTANCE;
     }

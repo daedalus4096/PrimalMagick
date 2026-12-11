@@ -30,11 +30,6 @@ public abstract class AbstractInfernalPixieEntity extends AbstractPixieEntity {
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.INFERNAL;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return FlameDamageSpellPayload.INSTANCE;
     }

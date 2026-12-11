@@ -26,11 +26,6 @@ public abstract class AbstractSunPixieEntity extends AbstractPixieEntity {
     }
 
     @Override
-    public @NotNull Source getPixieSource() {
-        return Sources.SUN;
-    }
-
-    @Override
     protected @NotNull AbstractSpellPayload<?> getSpellPayload() {
         return HealingSpellPayload.INSTANCE;
     }

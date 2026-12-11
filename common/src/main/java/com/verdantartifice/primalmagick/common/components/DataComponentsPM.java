@@ -37,6 +37,8 @@ public class DataComponentsPM {
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<KnowledgeGainDataComponent>> KNOWLEDGE_GAIN = register("knowledge_gain", builder -> builder.persistent(KnowledgeGainDataComponent.CODEC).networkSynchronized(KnowledgeGainDataComponent.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<StyledItemLore>> STYLED_ITEM_LORE = register("styled_item_lore", builder -> builder.persistent(StyledItemLore.CODEC).networkSynchronized(StyledItemLore.STREAM_CODEC));
 
+    public static final IRegistryItem<DataComponentType<?>, DataComponentType<PixieVariantDataComponent>> PIXIE_VARIANT = register("pixie_variant", builder -> builder.persistent(PixieVariantDataComponent.CODEC).networkSynchronized(PixieVariantDataComponent.STREAM_CODEC));
+
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<ConcoctionType>> CONCOCTION_TYPE = register("concoction_type", builder -> builder.persistent(ConcoctionType.CODEC).networkSynchronized(ConcoctionType.STREAM_CODEC));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<Integer>> CONCOCTION_DOSES = register("concoction_doses", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final IRegistryItem<DataComponentType<?>, DataComponentType<FuseType>> FUSE_TYPE = register("fuse_type", builder -> builder.persistent(FuseType.CODEC).networkSynchronized(FuseType.STREAM_CODEC));

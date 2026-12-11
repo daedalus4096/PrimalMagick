@@ -2,16 +2,20 @@ package com.verdantartifice.primalmagick.common.entities.pixies.companions;
 
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerCompanions.CompanionType;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.PixieVariantDataComponent;
+import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
 import com.verdantartifice.primalmagick.common.entities.ai.goals.FollowCompanionOwnerGoal;
 import com.verdantartifice.primalmagick.common.entities.companions.AbstractCompanionEntity;
 import com.verdantartifice.primalmagick.common.entities.companions.CompanionManager;
 import com.verdantartifice.primalmagick.common.entities.pixies.IPixie;
-import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.payloads.AbstractSpellPayload;
 import com.verdantartifice.primalmagick.common.spells.vehicles.BoltSpellVehicle;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -46,6 +50,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
 
@@ -57,6 +62,7 @@ import java.util.EnumSet;
  */
 public abstract class AbstractPixieEntity extends AbstractCompanionEntity implements NeutralMob, FlyingAnimal, IPixie {
     protected static final EntityDataAccessor<Long> ANGER_END_TIME = SynchedEntityData.defineId(AbstractPixieEntity.class, EntityDataSerializers.LONG);
+    protected static final EntityDataAccessor<PixieVariantDataComponent> DATA_VARIANT = SynchedEntityData.defineId(AbstractPixieEntity.class, EntityDataSerializersPM.PIXIE_VARIANT.get());
     protected static final UniformInt ANGER_TIME_RANGE = TimeUtil.rangeOfSeconds(20, 39);
     protected static final byte PIXIE_DUST_EVENT = 15;
 
@@ -70,14 +76,11 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
     }
 
     @NotNull
-    public abstract Source getPixieSource();
-    
-    @NotNull
     protected abstract SpawnEggItem getSpawnItem();
     
     @NotNull
     protected SpellPackage createSpellPackage() {
-        // Not all pixie spells need the duration property, but those that don't will ignore it
+        // Not all pixie spells need the duration property, but those that don't have it will ignore it
         return SpellPackage.builder().name("Pixie Bolt")
                 .vehicle().type(BoltSpellVehicle.INSTANCE).with(SpellPropertiesPM.RANGE.get(), 5).end()
                 .payload().type(this.getSpellPayload()).with(SpellPropertiesPM.POWER.get(), this.getSpellPower()).with(SpellPropertiesPM.DURATION.get(), this.getSpellPower()).end()
@@ -120,6 +123,7 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
     protected void defineSynchedData(@NotNull SynchedEntityData.Builder pBuilder) {
         super.defineSynchedData(pBuilder);
         pBuilder.define(ANGER_END_TIME, 0L);
+        pBuilder.define(DATA_VARIANT, PixieVariantDataComponent.DEFAULT);
     }
 
     @Override
@@ -282,6 +286,37 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
         FlyingPathNavigation nav = new FlyingPathNavigation(this, worldIn);
         nav.setCanOpenDoors(false);
         return nav;
+    }
+
+    @NotNull
+    public PixieVariantDataComponent getVariant() {
+        return this.entityData.get(DATA_VARIANT);
+    }
+
+    private void setVariant(@NotNull PixieVariantDataComponent variant) {
+        this.entityData.set(DATA_VARIANT, variant);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T> @Nullable T get(@NotNull DataComponentType<? extends T> type) {
+        return type == DataComponentsPM.PIXIE_VARIANT.get() ? castComponentValue((DataComponentType<T>)type, this.getVariant()) : super.get(type);
+    }
+
+    @Override
+    protected void applyImplicitComponents(@NotNull DataComponentGetter components) {
+        this.applyImplicitComponentIfPresent(components, DataComponentsPM.PIXIE_VARIANT.get());
+        super.applyImplicitComponents(components);
+    }
+
+    @Override
+    protected <T> boolean applyImplicitComponent(@NotNull DataComponentType<T> type, @NotNull T value) {
+        if (type == DataComponentsPM.PIXIE_VARIANT.get()) {
+            this.setVariant(castComponentValue(DataComponentsPM.PIXIE_VARIANT.get(), value));
+            return true;
+        } else {
+            return super.applyImplicitComponent(type, value);
+        }
     }
 
     protected static class RandomFlyGoal extends Goal {
