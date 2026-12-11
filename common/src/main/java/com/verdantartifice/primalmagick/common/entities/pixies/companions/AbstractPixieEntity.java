@@ -8,6 +8,10 @@ import com.verdantartifice.primalmagick.common.entities.ai.goals.FollowCompanion
 import com.verdantartifice.primalmagick.common.entities.companions.AbstractCompanionEntity;
 import com.verdantartifice.primalmagick.common.entities.companions.CompanionManager;
 import com.verdantartifice.primalmagick.common.entities.pixies.IPixie;
+import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
+import com.verdantartifice.primalmagick.common.entities.pixies.guardians.AbstractGuardianPixieEntity;
+import com.verdantartifice.primalmagick.common.sources.Source;
+import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.payloads.AbstractSpellPayload;
@@ -18,6 +22,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -41,6 +46,7 @@ import net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
@@ -61,6 +67,8 @@ import java.util.EnumSet;
  */
 public abstract class AbstractPixieEntity extends AbstractCompanionEntity implements NeutralMob, FlyingAnimal, IPixie {
     protected static final EntityDataAccessor<Long> ANGER_END_TIME = SynchedEntityData.defineId(AbstractPixieEntity.class, EntityDataSerializers.LONG);
+    protected static final EntityDataAccessor<Integer> DATA_RANK_ID = SynchedEntityData.defineId(AbstractPixieEntity.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<String> DATA_SOURCE_TAG = SynchedEntityData.defineId(AbstractPixieEntity.class, EntityDataSerializers.STRING);
     protected static final UniformInt ANGER_TIME_RANGE = TimeUtil.rangeOfSeconds(20, 39);
     protected static final byte PIXIE_DUST_EVENT = 15;
 
@@ -121,6 +129,8 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
     protected void defineSynchedData(@NotNull SynchedEntityData.Builder pBuilder) {
         super.defineSynchedData(pBuilder);
         pBuilder.define(ANGER_END_TIME, 0L);
+        pBuilder.define(DATA_RANK_ID, PixieRank.DEFAULT.getId());
+        pBuilder.define(DATA_SOURCE_TAG, Sources.EARTH.getId().toString());
     }
 
     @Override
@@ -287,11 +297,13 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
 
     @NotNull
     public PixieVariantDataComponent getVariant() {
-        // TODO Stub
+        Source source = Sources.get(Identifier.parse(this.entityData.get(DATA_SOURCE_TAG)));
+        return new PixieVariantDataComponent(PixieRank.byId(this.entityData.get(DATA_RANK_ID)), source == null ? Sources.EARTH : source);
     }
 
     private void setVariant(@NotNull PixieVariantDataComponent variant) {
-        // TODO Stub
+        this.entityData.set(DATA_RANK_ID, variant.rank().getId());
+        this.entityData.set(DATA_SOURCE_TAG, variant.source().getId().toString());
     }
 
     @Override

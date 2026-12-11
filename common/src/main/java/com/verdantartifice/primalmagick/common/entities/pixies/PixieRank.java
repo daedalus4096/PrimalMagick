@@ -15,6 +15,7 @@ public enum PixieRank implements StringRepresentable {
     GRAND(1, "grand"),
     MAJESTIC(2, "majestic");
 
+    public static final PixieRank DEFAULT = BASIC;
     private static final IntFunction<PixieRank> BY_ID = ByIdMap.continuous(PixieRank::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
     public static final Codec<PixieRank> CODEC = StringRepresentable.fromValues(PixieRank::values);
     public static final StreamCodec<ByteBuf, PixieRank> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, PixieRank::getId);
@@ -35,5 +36,9 @@ public enum PixieRank implements StringRepresentable {
     @NotNull
     public String getSerializedName() {
         return this.name;
+    }
+
+    public static PixieRank byId(int id) {
+        return BY_ID.apply(id);
     }
 }
