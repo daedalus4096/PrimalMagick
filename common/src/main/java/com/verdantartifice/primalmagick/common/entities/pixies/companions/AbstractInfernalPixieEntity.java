@@ -37,7 +37,7 @@ public abstract class AbstractInfernalPixieEntity extends AbstractPixieEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(2, new AbstractInfernalPixieEntity.ExplodeOnTargetGoal(this, 1.0F));
+        this.goalSelector.addGoal(2, new AbstractInfernalPixieEntity.ExplodeOnTargetGoal(this, 2.0F));
         this.goalSelector.addGoal(3, new ZoomAtTargetGoal(this, 2.0F, 8.0F, 0.4F));
         this.goalSelector.addGoal(4, new MoveTowardsTargetGoal(this, 1.0D, 32.0F));
         this.targetSelector.addGoal(1, new CompanionOwnerHurtByTargetGoal(this));

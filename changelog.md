@@ -9,6 +9,7 @@ v7.0.0-beta
 * Added creative-mode items to unlock Infernal and Void sources without traveling to other dimensions
 * Lowered spawn weight for Treefolk, so as not to crowd out other forest wildlife
 * Changed default affinities for sculk-related blocks
+* Reduced the chance that Infernal Pixies will fail to explode after dashing to their targets
 * Added Japanese and Russian localizations
 
 v6.0.7
