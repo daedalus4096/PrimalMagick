@@ -276,12 +276,13 @@ public class PlayerEvents {
         });
     }
     
-    @SuppressWarnings("deprecation")
     @VisibleForTesting
     public static void handlePhotosynthesis(ServerPlayer player) {
         Level level = player.level();
-        if (AttunementManager.meetsThreshold(player, Sources.SUN, AttunementThreshold.LESSER) && level.isBrightOutside() &&
-                player.getLightLevelDependentMagicValue() > 0.5F && level.canSeeSky(player.blockPosition())) {
+        boolean meetsThreshold = AttunementManager.meetsThreshold(player, Sources.SUN, AttunementThreshold.LESSER);
+        boolean isBrightOutside = level.isBrightOutside();
+        boolean canSeeSky = level.canSeeSky(player.blockPosition());
+        if (meetsThreshold && isBrightOutside && canSeeSky) {
             // If an attuned player is outdoors during the daytime, restore some hunger
             player.getFoodData().eat(1, 0.3F);
         }

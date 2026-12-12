@@ -214,7 +214,7 @@ public class AttunementTests extends AbstractBaseTest {
 
         // Confirm that their food level has regenerated
         var actualFood = player.getFoodData().getFoodLevel();
-        assertTrue(helper, actualFood == endFood, "Player does not have expected food with attunement: " + actualFood);
+        assertValueEqual(helper, endFood, actualFood, "Player does not have expected food with attunement");
 
         helper.succeed();
     }
