@@ -1,0 +1,7 @@
+{
+  "entityType": "minecraft:turtle",
+  "weights": {
+    "land": 5.0,
+    "water": 5.0
+  }
+}
