@@ -1,11 +1,15 @@
 package com.verdantartifice.primalmagick.common.misc;
 
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.function.Function;
 
 import static com.verdantartifice.primalmagick.common.misc.ConjurableEntity.Terrain;
 
@@ -48,33 +52,39 @@ public class ConjurableEntities {
         return ResourceKey.create(RegistryKeysPM.CONJURABLE_ENTITIES, id);
     }
 
+    private static void register(@NotNull BootstrapContext<ConjurableEntity> ctx, @NotNull ResourceKey<ConjurableEntity> key, Function<EntityType<?>, ConjurableEntity.Builder> supplier) {
+        ResourceKey<EntityType<?>> typeKey = ResourceKey.create(Registries.ENTITY_TYPE, key.identifier());
+        Holder.Reference<EntityType<?>> typeHolder = ctx.lookup(Registries.ENTITY_TYPE).getOrThrow(typeKey);
+        register(ctx, key, supplier.apply(typeHolder.value()));
+    }
+
     private static void register(@NotNull BootstrapContext<ConjurableEntity> ctx, @NotNull ResourceKey<ConjurableEntity> key, @NotNull ConjurableEntity.Builder builder) {
         ctx.register(key, builder.build());
     }
 
     public static void bootstrap(@NotNull BootstrapContext<ConjurableEntity> context) {
-        register(context, ARMADILLO, ConjurableEntity.builder(EntityType.ARMADILLO).weight(Terrain.LAND, 2));
-        register(context, AXOLOTL, ConjurableEntity.builder(EntityType.AXOLOTL).weight(Terrain.WATER, 2));
-        register(context, BAT, ConjurableEntity.builder(EntityType.BAT).weight(Terrain.AIR, 10));
-        register(context, CAT, ConjurableEntity.builder(EntityType.CAT).weight(Terrain.LAND, 5));
-        register(context, CHICKEN, ConjurableEntity.builder(EntityType.CHICKEN).weight(Terrain.LAND, 10).weight(Terrain.AIR, 2));
-        register(context, COD, ConjurableEntity.builder(EntityType.COD).weight(Terrain.WATER, 10));
-        register(context, COW, ConjurableEntity.builder(EntityType.COW).weight(Terrain.LAND, 10));
-        register(context, DONKEY, ConjurableEntity.builder(EntityType.DONKEY).weight(Terrain.LAND, 2));
-        register(context, FOX, ConjurableEntity.builder(EntityType.FOX).weight(Terrain.LAND, 5));
-        register(context, GLOW_SQUID, ConjurableEntity.builder(EntityType.GLOW_SQUID).weight(Terrain.WATER, 2));
-        register(context, GOAT, ConjurableEntity.builder(EntityType.GOAT).weight(Terrain.LAND, 5));
-        register(context, HORSE, ConjurableEntity.builder(EntityType.HORSE).weight(Terrain.LAND, 2));
-        register(context, MOOSHROOM, ConjurableEntity.builder(EntityType.MOOSHROOM).weight(Terrain.LAND, 1));
-        register(context, OCELOT, ConjurableEntity.builder(EntityType.OCELOT).weight(Terrain.LAND, 5));
-        register(context, PARROT, ConjurableEntity.builder(EntityType.PARROT).weight(Terrain.AIR, 10));
-        register(context, PIG, ConjurableEntity.builder(EntityType.PIG).weight(Terrain.LAND, 10));
-        register(context, PUFFERFISH, ConjurableEntity.builder(EntityType.PUFFERFISH).weight(Terrain.WATER, 10));
-        register(context, RABBIT, ConjurableEntity.builder(EntityType.RABBIT).weight(Terrain.LAND, 5));
-        register(context, SALMON, ConjurableEntity.builder(EntityType.SALMON).weight(Terrain.WATER, 10));
-        register(context, SHEEP, ConjurableEntity.builder(EntityType.SHEEP).weight(Terrain.LAND, 10));
-        register(context, SQUID, ConjurableEntity.builder(EntityType.SQUID).weight(Terrain.WATER, 5));
-        register(context, TROPICAL_FISH, ConjurableEntity.builder(EntityType.TROPICAL_FISH).weight(Terrain.WATER, 10));
-        register(context, TURTLE, ConjurableEntity.builder(EntityType.TURTLE).weight(Terrain.LAND, 5).weight(Terrain.WATER, 5));
+        register(context, ARMADILLO, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 2));
+        register(context, AXOLOTL, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 2));
+        register(context, BAT, type -> ConjurableEntity.builder(type).weight(Terrain.AIR, 10));
+        register(context, CAT, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 5));
+        register(context, CHICKEN, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 10).weight(Terrain.AIR, 2));
+        register(context, COD, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 10));
+        register(context, COW, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 10));
+        register(context, DONKEY, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 2));
+        register(context, FOX, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 5));
+        register(context, GLOW_SQUID, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 2));
+        register(context, GOAT, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 5));
+        register(context, HORSE, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 2));
+        register(context, MOOSHROOM, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 1));
+        register(context, OCELOT, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 5));
+        register(context, PARROT, type -> ConjurableEntity.builder(type).weight(Terrain.AIR, 10));
+        register(context, PIG, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 10));
+        register(context, PUFFERFISH, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 10));
+        register(context, RABBIT, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 5));
+        register(context, SALMON, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 10));
+        register(context, SHEEP, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 10));
+        register(context, SQUID, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 5));
+        register(context, TROPICAL_FISH, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 10));
+        register(context, TURTLE, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 5).weight(Terrain.WATER, 5));
     }
 }
