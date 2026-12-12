@@ -122,7 +122,7 @@ public class WandChargerTests extends AbstractBaseTest {
     }
 
     public static void wand_charger_do_charge_with_right_items(GameTestHelper helper) {
-        var stack = getChargeableTestStack();
+        var beforeStack = getChargeableTestStack();
 
         // Place a wand charger block and get its block entity
         var pos = BlockPos.ZERO;
@@ -132,11 +132,12 @@ public class WandChargerTests extends AbstractBaseTest {
         // Fill the block entity with essence and a chargeable item
         var essenceItem = ItemsPM.ESSENCE_DUST_EARTH.get();
         tile.addItem(WandChargerTileEntity.INPUT_INV_INDEX, 0, essenceItem.getDefaultInstance());
-        tile.addItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0, stack);
+        tile.addItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0, beforeStack);
 
         // Confirm that the test stack has mana storage and note its initial load of the relevant mana source
-        assertTrue(helper, stack.has(DataComponentsPM.MANA_STORAGE.get()), "Stack has no starting mana storage");
-        var before = stack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).manaStored(essenceItem.getSource());
+        assertTrue(helper, beforeStack.has(DataComponentsPM.MANA_STORAGE.get()), "Stack has no starting mana storage");
+        var beforeComponent = beforeStack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
+        var before = beforeComponent.manaStored(essenceItem.getSource());
 
         // Attempt the charge
         tile.doCharge();
@@ -146,10 +147,12 @@ public class WandChargerTests extends AbstractBaseTest {
         assertFalse(helper, tile.getItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0).isEmpty(), "Charge stack empty");
 
         // Confirm that the test stack's mana load for the relevant source has increased by the correct amount
-        assertTrue(helper, stack.has(DataComponentsPM.MANA_STORAGE.get()), "Stack has no ending mana storage");
-        assertValueEqual(helper, stack.getOrDefault(
-                        DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY).manaStored(essenceItem.getSource()),
+        var afterStack = tile.getItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0);
+        assertTrue(helper, afterStack.has(DataComponentsPM.MANA_STORAGE.get()), "Stack has no ending mana storage");
+        var afterComponent = afterStack.getOrDefault(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY);
+        assertValueEqual(helper,
                 before + essenceItem.getEssenceType().getManaEquivalent(),
+                afterComponent.manaStored(essenceItem.getSource()),
                 "Final mana load not as expected");
 
         helper.succeed();
