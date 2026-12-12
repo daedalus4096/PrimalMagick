@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:fox",
+  "weights": {
+    "land": 5.0
+  }
+}

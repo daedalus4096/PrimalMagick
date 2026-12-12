@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:horse",
+  "weights": {
+    "land": 2.0
+  }
+}

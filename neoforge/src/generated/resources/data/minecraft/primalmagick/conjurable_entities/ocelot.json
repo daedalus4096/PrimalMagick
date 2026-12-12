@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:ocelot",
+  "weights": {
+    "land": 5.0
+  }
+}

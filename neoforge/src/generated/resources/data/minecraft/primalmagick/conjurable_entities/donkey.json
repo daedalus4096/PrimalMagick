@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:donkey",
+  "weights": {
+    "land": 2.0
+  }
+}

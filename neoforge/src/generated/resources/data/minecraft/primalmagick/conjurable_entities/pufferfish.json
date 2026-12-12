@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:pufferfish",
+  "weights": {
+    "water": 10.0
+  }
+}

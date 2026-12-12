@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:salmon",
+  "weights": {
+    "water": 10.0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:cod",
+  "weights": {
+    "water": 10.0
+  }
+}

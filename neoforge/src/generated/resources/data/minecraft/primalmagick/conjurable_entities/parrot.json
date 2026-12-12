@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:parrot",
+  "weights": {
+    "air": 10.0
+  }
+}

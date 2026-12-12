@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:glow_squid",
+  "weights": {
+    "water": 2.0
+  }
+}
