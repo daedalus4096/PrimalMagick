@@ -125,7 +125,6 @@ public class StaticBookCloningRecipe extends CustomRecipe {
             }
         }
 
-        // FIXME Use consolidated data component for static book contents
         if (!originalStack.isEmpty() && count > 0 && this.canCraftCopy(originalStack)) {
             ItemStack copyStack = TransmuteRecipe.createWithOriginalComponents(this.result, originalStack, count - 1);
             StaticBookDataComponent component = copyStack.get(DataComponentsPM.STATIC_BOOK.get());

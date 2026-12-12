@@ -141,7 +141,6 @@ public class SinCrystalEntity extends Entity {
         this.getEntityData().set(BEAM_TARGET, beamTargetOpt);
     }
 
-    // FIXME Shouldn't this be called from somewhere?
     public void setBeamTarget(@Nullable BlockPos beamTarget) {
         this.setBeamTargetInner(Optional.ofNullable(beamTarget));
     }
