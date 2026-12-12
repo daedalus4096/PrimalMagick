@@ -5,6 +5,7 @@ import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.Culture;
 import com.verdantartifice.primalmagick.common.books.grids.rewards.GridRewardType;
+import com.verdantartifice.primalmagick.common.misc.ConjurableEntity;
 import com.verdantartifice.primalmagick.common.research.ResearchDiscipline;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchKeyType;
@@ -52,6 +53,7 @@ public class RegistryKeysPM {
     public static final ResourceKey<Registry<ResearchTopicType<?>>> RESEARCH_TOPIC_TYPES = key("research_topic_types");
     public static final ResourceKey<Registry<RitualStepType<?>>> RITUAL_STEP_TYPES = key("ritual_step_types");
     public static final ResourceKey<Registry<AffinityType<?>>> AFFINITY_TYPES = key("affinity_types");
+    public static final ResourceKey<Registry<ConjurableEntity>> CONJURABLE_ENTITIES = key("conjurable_entities");
     
     private static <T> ResourceKey<Registry<T>> key(String name) {
         return ResourceKey.createRegistryKey(ResourceUtils.loc(name));
