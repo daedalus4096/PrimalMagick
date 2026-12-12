@@ -2,6 +2,8 @@ package com.verdantartifice.primalmagick.common.spells.payloads;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.MapCodec;
+import com.verdantartifice.primalmagick.common.misc.ConjurableEntities;
+import com.verdantartifice.primalmagick.common.misc.ConjurableEntity;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.research.requirements.AbstractRequirement;
@@ -20,7 +22,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -52,37 +53,8 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
     public static final String TYPE = "conjure_animal";
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_ANIMAL));
     
-    // TODO Datapack-ify animal conjuration data?
     // TODO Add quantity property to allow summoning more than one animal?
-    protected static final WeightedRandomBag<EntityType<?>> LAND_ANIMALS = Util.make(new WeightedRandomBag<>(), bag -> {
-        bag.add(EntityType.ARMADILLO, 2);
-        bag.add(EntityType.BAT, 2);
-        bag.add(EntityType.CAT, 5);
-        bag.add(EntityType.CHICKEN, 10);
-        bag.add(EntityType.COW, 10);
-        bag.add(EntityType.DONKEY, 2);
-        bag.add(EntityType.FOX, 5);
-        bag.add(EntityType.GOAT, 5);
-        bag.add(EntityType.HORSE, 2);
-        bag.add(EntityType.MOOSHROOM, 1);
-        bag.add(EntityType.OCELOT, 5);
-        bag.add(EntityType.PARROT, 2);
-        bag.add(EntityType.PIG, 10);
-        bag.add(EntityType.RABBIT, 5);
-        bag.add(EntityType.SHEEP, 10);
-        bag.add(EntityType.TURTLE, 5);
-    });
-    protected static final WeightedRandomBag<EntityType<?>> WATER_ANIMALS = Util.make(new WeightedRandomBag<>(), bag -> {
-        bag.add(EntityType.AXOLOTL, 2);
-        bag.add(EntityType.COD, 10);
-        bag.add(EntityType.GLOW_SQUID, 2);
-        bag.add(EntityType.PUFFERFISH, 10);
-        bag.add(EntityType.SALMON, 10);
-        bag.add(EntityType.SQUID, 5);
-        bag.add(EntityType.TROPICAL_FISH, 10);
-        bag.add(EntityType.TURTLE, 5);
-    });
-    
+
     public static AbstractRequirement<?> getRequirement() {
         return REQUIREMENT;
     }
@@ -103,9 +75,11 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
 
     @Override
     public void execute(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource, Entity projectileEntity) {
-        if (burstPoint != null) {
-            // Do nothing if this is a burst spell
+        if (burstPoint != null || target == null) {
+            // Do nothing if this is a burst spell or the hit result is bad
             return;
+        } else if (target.getType() == HitResult.Type.MISS) {
+            this.placeRandomAnimal(world, BlockPos.containing(target.getLocation()), true);
         } else if (target.getType() == HitResult.Type.BLOCK) {
             this.placeRandomAnimal(world, (BlockHitResult)target);
         } else if (target.getType() == HitResult.Type.ENTITY) {
@@ -118,12 +92,20 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
     
     protected void placeRandomAnimal(Level world, BlockHitResult blockTarget) {
         BlockPos pos = blockTarget.getBlockPos().relative(blockTarget.getDirection());
-        FluidState state = world.getFluidState(pos);
-        
-        // Get a random entity type for either land or water, depending on the fluid state of the target location
-        EntityType<?> entityType = state.is(FluidTags.WATER) ? WATER_ANIMALS.getRandom(world.getRandom()) : LAND_ANIMALS.getRandom(world.getRandom());
+        this.placeRandomAnimal(world, pos, false);
+    }
+
+    protected void placeRandomAnimal(Level world, BlockPos targetPos, boolean isMiss) {
+        // Get a random entity type for land, water, or air, depending on the fluid state of the target location and whether the hit result was a miss
+        FluidState state = world.getFluidState(targetPos);
+        ConjurableEntity.Terrain terrain = state.is(FluidTags.WATER) ? ConjurableEntity.Terrain.WATER : (isMiss ? ConjurableEntity.Terrain.AIR : ConjurableEntity.Terrain.LAND);
+        WeightedRandomBag<EntityType<?>> bag = ConjurableEntities.getEntitiesForTerrain(world.registryAccess(), terrain);
+        this.placeAnimal(world, targetPos, bag.getRandom(world.getRandom()));
+    }
+
+    protected void placeAnimal(Level world, BlockPos targetPos, EntityType<?> entityType) {
         if (entityType != null && world instanceof ServerLevel serverWorld) {
-            entityType.spawn(serverWorld, null, null, pos, EntitySpawnReason.MOB_SUMMONED, false, false);
+            entityType.spawn(serverWorld, null, null, targetPos, EntitySpawnReason.MOB_SUMMONED, false, false);
         }
     }
 

@@ -1,7 +1,10 @@
 package com.verdantartifice.primalmagick.common.misc;
 
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
+import com.verdantartifice.primalmagick.common.util.WeightedRandomBag;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
@@ -86,5 +89,16 @@ public class ConjurableEntities {
         register(context, SQUID, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 5));
         register(context, TROPICAL_FISH, type -> ConjurableEntity.builder(type).weight(Terrain.WATER, 10));
         register(context, TURTLE, type -> ConjurableEntity.builder(type).weight(Terrain.LAND, 5).weight(Terrain.WATER, 5));
+    }
+
+    @NotNull
+    public static WeightedRandomBag<EntityType<?>> getEntitiesForTerrain(@NotNull HolderLookup.Provider registries, @NotNull ConjurableEntity.Terrain terrain) {
+        WeightedRandomBag<EntityType<?>> retVal = new WeightedRandomBag<>();
+        registries.lookupOrThrow(RegistryKeysPM.CONJURABLE_ENTITIES)
+                .filterElements(c -> c.isConjurableIn(terrain))
+                .listElements()
+                .map(Holder.Reference::value)
+                .forEach(c -> retVal.add(c.entityType(), c.getWeight(terrain)));
+        return retVal;
     }
 }

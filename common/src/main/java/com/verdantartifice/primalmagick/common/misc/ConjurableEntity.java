@@ -33,6 +33,14 @@ public record ConjurableEntity(@NotNull EntityType<?> entityType, @NotNull Map<T
             ByteBufCodecs.map(_ -> new EnumMap<>(Terrain.class), Terrain.STREAM_CODEC, ByteBufCodecs.DOUBLE), ConjurableEntity::weights,
             ConjurableEntity::new);
 
+    public double getWeight(Terrain terrain) {
+        return this.weights.getOrDefault(terrain, 0D);
+    }
+
+    public boolean isConjurableIn(Terrain terrain) {
+        return this.getWeight(terrain) > 0D;
+    }
+
     @NotNull
     public static Builder builder(@NotNull EntityType<?> entityType) {
         return new Builder(entityType);
