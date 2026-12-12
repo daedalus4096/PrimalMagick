@@ -66,11 +66,12 @@ public class ArcaneWorkbenchTests extends AbstractBaseTest {
         menu.getSlots().get(10).safeInsert(wandStack);
 
         // Take the result that should be there and confirm it's the right type of item
-        ItemStack slottedWandStack = menu.getSlots().get(10).getItem(); // Inserting into the slot modifies the original item stack
-        assertFalse(helper, wand.getAllMana(slottedWandStack).isEmpty(), "Wand mana is empty before taking recipe output");
+        ItemStack beforeWandStack = menu.getSlots().get(10).getItem(); // Inserting into the slot modifies the original item stack
+        assertFalse(helper, wand.getAllMana(beforeWandStack).isEmpty(), "Wand mana is empty before taking recipe output");
         var output = menu.quickMoveStack(player, 0);
         assertTrue(helper, output.is(ItemsPM.MANA_SALTS.get()), "Output item not of expected type");
-        assertFalse(helper, wand.getAllMana(slottedWandStack).isEmpty(), "Wand mana is empty after taking recipe output");
+        ItemStack afterWandStack = menu.getSlots().get(10).getItem();
+        assertFalse(helper, wand.getAllMana(afterWandStack).isEmpty(), "Wand mana is empty after taking recipe output");
 
         // Confirm that crafting materials were consumed
         assertFalse(helper, menu.getSlots().get(1).hasItem(), "Redstone material stack not empty");
@@ -79,15 +80,15 @@ public class ArcaneWorkbenchTests extends AbstractBaseTest {
 
         // Confirm that mana was deducted from the wand correctly
         // FIXME Don't use hard-coded mana values for expectations
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.EARTH), 2000, "Wand remaining earth mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.SEA), 2000, "Wand remaining sea mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.SKY), 2000, "Wand remaining sky mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.SUN), 2000, "Wand remaining sun mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.MOON), 2000, "Wand remaining moon mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.BLOOD), 2500, "Wand remaining blood mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.INFERNAL), 2500, "Wand remaining infernal mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.VOID), 2500, "Wand remaining void mana");
-        assertValueEqual(helper, wand.getMana(slottedWandStack, Sources.HALLOWED), 2500, "Wand remaining hallowed mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.EARTH), 2000, "Wand remaining earth mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.SEA), 2000, "Wand remaining sea mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.SKY), 2000, "Wand remaining sky mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.SUN), 2000, "Wand remaining sun mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.MOON), 2000, "Wand remaining moon mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.BLOOD), 2500, "Wand remaining blood mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.INFERNAL), 2500, "Wand remaining infernal mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.VOID), 2500, "Wand remaining void mana");
+        assertValueEqual(helper, wand.getMana(afterWandStack, Sources.HALLOWED), 2500, "Wand remaining hallowed mana");
 
         // Confirm that expertise was granted to the player
         assertTrue(helper, ExpertiseManager.getValue(player, ResearchDisciplines.MANAWEAVING).orElse(-1) == 5, "Final expertise is not as expected for test player");
