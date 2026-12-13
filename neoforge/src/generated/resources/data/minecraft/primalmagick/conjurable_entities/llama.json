@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:llama",
+  "weights": {
+    "land": 2.0
+  }
+}

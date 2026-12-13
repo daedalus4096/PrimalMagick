@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:dolphin",
+  "weights": {
+    "water": 5.0
+  }
+}
