@@ -78,32 +78,36 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
 
     @Override
     public void execute(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource, Entity projectileEntity) {
+        int count = spell.payload().getPropertyValue(SpellPropertiesPM.QUANTITY.get());
         if (burstPoint != null || target == null) {
             // Do nothing if this is a burst spell or the hit result is bad
             return;
         } else if (target.getType() == HitResult.Type.MISS) {
-            this.placeRandomAnimal(world, BlockPos.containing(target.getLocation()), true);
+            this.placeRandomAnimals(world, BlockPos.containing(target.getLocation()), true, 1);
         } else if (target.getType() == HitResult.Type.BLOCK) {
-            this.placeRandomAnimal(world, (BlockHitResult)target);
+            this.placeRandomAnimals(world, (BlockHitResult)target, count);
         } else if (target.getType() == HitResult.Type.ENTITY) {
             BlockHitResult blockHitResult = RayTraceUtils.getBlockResultFromEntityResult((EntityHitResult)target);
             if (blockHitResult != null) {
-                this.placeRandomAnimal(world, blockHitResult);
+                this.placeRandomAnimals(world, blockHitResult, count);
             }
         }
     }
     
-    protected void placeRandomAnimal(Level world, BlockHitResult blockTarget) {
+    protected void placeRandomAnimals(Level world, BlockHitResult blockTarget, int count) {
         BlockPos pos = blockTarget.getBlockPos().relative(blockTarget.getDirection());
-        this.placeRandomAnimal(world, pos, false);
+        this.placeRandomAnimals(world, pos, false, count);
     }
 
-    protected void placeRandomAnimal(Level world, BlockPos targetPos, boolean isMiss) {
+    protected void placeRandomAnimals(Level world, BlockPos targetPos, boolean isMiss, int count) {
         // Get a random entity type for land, water, or air, depending on the fluid state of the target location and whether the hit result was a miss
         FluidState state = world.getFluidState(targetPos);
         ConjurableEntity.Terrain terrain = state.is(FluidTags.WATER) ? ConjurableEntity.Terrain.WATER : (isMiss ? ConjurableEntity.Terrain.AIR : ConjurableEntity.Terrain.LAND);
         WeightedRandomBag<EntityType<?>> bag = ConjurableEntities.getEntitiesForTerrain(world.registryAccess(), terrain);
-        this.placeAnimal(world, targetPos, bag.getRandom(world.getRandom()));
+        EntityType<?> entityType = bag.getRandom(world.getRandom());
+        for (int index = 0; index < count; index++) {
+            this.placeAnimal(world, targetPos, entityType);
+        }
     }
 
     protected void placeAnimal(Level world, BlockPos targetPos, EntityType<?> entityType) {
