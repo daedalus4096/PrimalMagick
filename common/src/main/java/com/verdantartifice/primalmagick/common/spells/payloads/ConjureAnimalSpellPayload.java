@@ -19,6 +19,9 @@ import com.verdantartifice.primalmagick.common.util.RayTraceUtils;
 import com.verdantartifice.primalmagick.common.util.WeightedRandomBag;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -78,12 +81,12 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
 
     @Override
     public void execute(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource, Entity projectileEntity) {
-        int count = spell.payload().getPropertyValue(SpellPropertiesPM.QUANTITY.get());
+        int count = this.getQuantity(spell, spellSource, caster, world.registryAccess());
         if (burstPoint != null || target == null) {
             // Do nothing if this is a burst spell or the hit result is bad
             return;
         } else if (target.getType() == HitResult.Type.MISS) {
-            this.placeRandomAnimals(world, BlockPos.containing(target.getLocation()), true, 1);
+            this.placeRandomAnimals(world, BlockPos.containing(target.getLocation()), true, count);
         } else if (target.getType() == HitResult.Type.BLOCK) {
             this.placeRandomAnimals(world, (BlockHitResult)target, count);
         } else if (target.getType() == HitResult.Type.ENTITY) {
@@ -136,5 +139,14 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
     @Override
     protected String getPayloadType() {
         return TYPE;
+    }
+
+    protected int getQuantity(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return this.getModdedPropertyValue(SpellPropertiesPM.QUANTITY.get(), spell, sourceComponents, caster, registries);
+    }
+
+    @Override
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.payload." + this.getPayloadType() + ".detail_tooltip", this.getQuantity(spell, sourceComponents, caster, registries));
     }
 }
