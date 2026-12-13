@@ -6,6 +6,8 @@ import com.verdantartifice.primalmagick.common.armortrim.TrimPatternsPM;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.BooksPM;
 import com.verdantartifice.primalmagick.common.books.CulturesPM;
+import com.verdantartifice.primalmagick.common.crafting.WandTransform;
+import com.verdantartifice.primalmagick.common.crafting.WandTransforms;
 import com.verdantartifice.primalmagick.common.damagesource.DamageTypesPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
@@ -67,6 +69,7 @@ public class RegistryDataGeneratorNeoforge extends DatapackBuiltinEntriesProvide
             .add(RegistryKeysPM.BOOK_LANGUAGES, BookLanguagesPM::bootstrap)
             .add(RegistryKeysPM.CULTURES, CulturesPM::bootstrap)
             .add(RegistryKeysPM.TIPS, TipDefinitionsPM::bootstrap)
+            .add(RegistryKeysPM.WAND_TRANSFORMS, WandTransforms::bootstrap)
             .add(Registries.TEST_ENVIRONMENT, TestEnvironmentsPM::bootstrap)
             .add(Registries.TEST_INSTANCE, TestInstancesPM::bootstrap);
 

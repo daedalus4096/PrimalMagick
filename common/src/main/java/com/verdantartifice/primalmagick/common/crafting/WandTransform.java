@@ -1,11 +1,17 @@
 package com.verdantartifice.primalmagick.common.crafting;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.BlockSwapper;
 import com.verdantartifice.primalmagick.common.research.requirements.AbstractRequirement;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -27,6 +33,24 @@ import java.util.Optional;
  */
 public record WandTransform(@NotNull BlockIngredient target, @NotNull ItemStackTemplate result,
                             @NotNull Optional<AbstractRequirement<?>> requirement, @NotNull List<Similarity> similarities) implements IWandTransform {
+    public static Codec<WandTransform> codec() {
+        return RecordCodecBuilder.create(instance -> instance.group(
+                BlockIngredient.CODEC.fieldOf("target").forGetter(WandTransform::target),
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(WandTransform::result),
+                AbstractRequirement.dispatchCodec().optionalFieldOf("requirement").forGetter(WandTransform::requirement),
+                Similarity.CODEC.listOf().fieldOf("similarities").forGetter(WandTransform::similarities)
+            ).apply(instance, WandTransform::new));
+    }
+
+    public static StreamCodec<RegistryFriendlyByteBuf, WandTransform> streamCodec() {
+        return StreamCodec.composite(
+                BlockIngredient.CONTENTS_STREAM_CODEC, WandTransform::target,
+                ItemStackTemplate.STREAM_CODEC, WandTransform::result,
+                AbstractRequirement.dispatchStreamCodec().apply(ByteBufCodecs::optional), WandTransform::requirement,
+                Similarity.STREAM_CODEC.apply(ByteBufCodecs.list()), WandTransform::similarities,
+                WandTransform::new);
+    }
+
     @Override
     public boolean isValid(Level world, Player player, BlockPos pos) {
         return this.requirement.map(req -> req.isMetBy(player)).orElse(true) &&
@@ -62,6 +86,15 @@ public record WandTransform(@NotNull BlockIngredient target, @NotNull ItemStackT
     }
 
     public record Similarity(@NotNull BlockIngredient target, @NotNull Component message) {
+        public static final Codec<Similarity> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                BlockIngredient.CODEC.fieldOf("target").forGetter(Similarity::target),
+                ComponentSerialization.CODEC.fieldOf("message").forGetter(Similarity::message)
+            ).apply(instance, Similarity::new));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Similarity> STREAM_CODEC = StreamCodec.composite(
+                BlockIngredient.CONTENTS_STREAM_CODEC, Similarity::target,
+                ComponentSerialization.STREAM_CODEC, Similarity::message,
+                Similarity::new);
+
         public Similarity(@NotNull BlockIngredient target, @NotNull String messageKey) {
             this(target, Component.translatable(messageKey).withStyle(ChatFormatting.RED));
         }
