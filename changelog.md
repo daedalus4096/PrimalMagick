@@ -1,3 +1,7 @@
+v7.0.1
+------
+* Made wand transform recipes configurable by datapack
+
 v7.0.0-beta
 -----------
 * Updated to Minecraft 26.1.2
