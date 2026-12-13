@@ -38,7 +38,7 @@ public record WandTransform(@NotNull BlockIngredient target, @NotNull ItemStackT
                 BlockIngredient.CODEC.fieldOf("target").forGetter(WandTransform::target),
                 ItemStackTemplate.CODEC.fieldOf("result").forGetter(WandTransform::result),
                 AbstractRequirement.dispatchCodec().optionalFieldOf("requirement").forGetter(WandTransform::requirement),
-                Similarity.CODEC.listOf().fieldOf("similarities").forGetter(WandTransform::similarities)
+                Similarity.CODEC.listOf().optionalFieldOf("similarities", List.of()).forGetter(WandTransform::similarities)
             ).apply(instance, WandTransform::new));
     }
 

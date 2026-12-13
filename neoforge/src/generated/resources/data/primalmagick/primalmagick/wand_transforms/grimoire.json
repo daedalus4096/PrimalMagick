@@ -1,0 +1,35 @@
+{
+  "requirement": {
+    "requirement_type": "primalmagick:or",
+    "subRequirements": [
+      {
+        "requirement_type": "primalmagick:research",
+        "rootKey": {
+          "key_type": "primalmagick:research_entry",
+          "rootKey": "primalmagick:got_dream"
+        }
+      },
+      {
+        "requirement_type": "primalmagick:research",
+        "rootKey": {
+          "key_type": "primalmagick:research_stage",
+          "rootKey": "primalmagick:first_steps",
+          "stage": 1
+        }
+      }
+    ]
+  },
+  "result": {
+    "id": "primalmagick:grimoire"
+  },
+  "similarities": [
+    {
+      "message": {
+        "color": "red",
+        "translate": "event.primalmagick.wand_transform.wrong_bookshelf"
+      },
+      "target": "#primalmagick:empty_bookshelves"
+    }
+  ],
+  "target": "#c:bookshelves"
+}
