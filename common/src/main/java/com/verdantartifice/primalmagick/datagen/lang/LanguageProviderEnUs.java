@@ -2111,6 +2111,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.spellProperty("forks").name("Forks").build();
         this.spellProperty("precision").name("Precision").build();
         this.spellProperty("silk_touch").name("Silk Touch").build();
+        this.spellProperty("quantity").name("Quantity").build();
 
         // Generate other spell localizations
         this.add("spells.primalmagick.default_name_format.mods.0", "%2$s %1$s");

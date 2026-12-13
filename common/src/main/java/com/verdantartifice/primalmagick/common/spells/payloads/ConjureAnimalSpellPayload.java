@@ -12,6 +12,7 @@ import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
 import com.verdantartifice.primalmagick.common.util.RayTraceUtils;
@@ -22,6 +23,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -36,6 +38,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 /**
  * Definition for an animal conjuration spell.  Spawns a random passive animal at the target location.
@@ -70,7 +73,7 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
 
     @Override
     protected List<SpellProperty> getPropertiesInner() {
-        return ImmutableList.of();
+        return ImmutableList.of(SpellPropertiesPM.QUANTITY.get());
     }
 
     @Override
@@ -117,7 +120,8 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
 
     @Override
     public int getBaseManaCost(SpellPropertyConfiguration properties) {
-        return 100;
+        int quantity = properties.get(SpellPropertiesPM.QUANTITY.get());
+        return Mth.floor(100 * IntStream.range(0, quantity).mapToDouble(i -> Math.pow(0.9D, i)).sum());
     }
 
     @Override
