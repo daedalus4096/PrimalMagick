@@ -11,7 +11,9 @@ import com.verdantartifice.primalmagick.common.research.requirements.ResearchReq
 import com.verdantartifice.primalmagick.common.tags.BlockTagsPM;
 import com.verdantartifice.primalmagick.common.tags.CommonTags;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -19,6 +21,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.block.Block;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Registry for defined wand transformations.
@@ -31,11 +34,6 @@ public class WandTransforms {
     public static final ResourceKey<WandTransform> GRIMOIRE = create("grimoire");
     public static final ResourceKey<WandTransform> ARCANE_WORKBENCH = create("arcane_workbench");
     public static final ResourceKey<WandTransform> ESSENCE_FURNACE = create("essence_furnace");
-
-    public static Set<IWandTransform> getAll() {
-        // FIXME Stub
-        throw new UnsupportedOperationException();
-    }
 
     public static ResourceKey<WandTransform> create(String name) {
         return ResourceKey.create(RegistryKeysPM.WAND_TRANSFORMS, ResourceUtils.loc(name));
@@ -53,5 +51,9 @@ public class WandTransforms {
         context.register(ESSENCE_FURNACE, WandTransform.builder(BlockIngredient.of(blockGetter.getOrThrow(CommonTags.Blocks.PLAYER_WORKSTATIONS_FURNACES)), new ItemStackTemplate(BlocksPM.ESSENCE_FURNACE.get().asItem()))
                 .requirement(new ResearchRequirement(new ResearchStageKey(ResearchEntries.BASIC_ALCHEMY, 1)))
                 .build());
+    }
+
+    public static Set<IWandTransform> getAll(HolderLookup.Provider registries) {
+        return registries.lookupOrThrow(RegistryKeysPM.WAND_TRANSFORMS).listElements().map(Holder.Reference::value).collect(Collectors.toSet());
     }
 }
