@@ -45,7 +45,7 @@ public class DisciplineIndexPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.index_header");
     }
 

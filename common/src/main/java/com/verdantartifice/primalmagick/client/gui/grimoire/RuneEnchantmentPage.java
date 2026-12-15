@@ -58,7 +58,7 @@ public class RuneEnchantmentPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return this.enchant.value().description();
     }
     

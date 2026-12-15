@@ -40,7 +40,7 @@ public class AttunementIndexPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.attunement_header");
     }
 

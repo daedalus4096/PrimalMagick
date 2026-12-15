@@ -53,7 +53,7 @@ public class TipsPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.tips_header");
     }
 

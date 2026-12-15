@@ -61,7 +61,7 @@ public class StatisticsPage extends AbstractPage {
     }
 
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.stats_header");
     }
 

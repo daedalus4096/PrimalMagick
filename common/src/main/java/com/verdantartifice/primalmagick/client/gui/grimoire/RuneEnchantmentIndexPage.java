@@ -54,7 +54,7 @@ public class RuneEnchantmentIndexPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.rune_enchantment_header");
     }
 

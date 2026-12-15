@@ -41,7 +41,7 @@ public class LinguisticsDescriptionPage extends AbstractPage {
     }
 
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         // This is never the first page in a topic
         return CommonComponents.EMPTY;
     }

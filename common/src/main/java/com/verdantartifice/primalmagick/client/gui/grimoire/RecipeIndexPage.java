@@ -65,7 +65,7 @@ public class RecipeIndexPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.recipe_index_header");
     }
 

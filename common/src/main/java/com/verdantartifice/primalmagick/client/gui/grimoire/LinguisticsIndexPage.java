@@ -45,7 +45,7 @@ public class LinguisticsIndexPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.linguistics_header");
     }
 

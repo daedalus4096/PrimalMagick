@@ -1429,6 +1429,9 @@ public class GrimoireScreen extends Screen {
 
     public boolean saveBookmark() {
         LOGGER.warn("Saving Grimoire bookmark to {}", this.pages.get(this.currentPage).toString());
+        return this.knowledge.getBookmarks().add(
+                new Bookmark(this.knowledge.getLastResearchTopic(), null, this.pages.get(this.currentPage).getTitleText()),
+                Minecraft.getInstance().player.getRandom());
     }
     
     protected static class DisciplinePageProperties {
