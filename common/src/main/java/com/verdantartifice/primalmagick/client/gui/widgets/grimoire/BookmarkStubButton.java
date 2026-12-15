@@ -23,7 +23,7 @@ public class BookmarkStubButton extends Button {
     protected final int colorIndex;
 
     public BookmarkStubButton(int x, int y, GrimoireScreen screen, int colorIndex) {
-        super(x, y, 8, 20, Component.empty(), _ -> {}, Button.DEFAULT_NARRATION);
+        super(x, y, 8, 10, Component.empty(), new Handler(), Button.DEFAULT_NARRATION);
         this.screen = screen;
         this.colorIndex = colorIndex;
     }
@@ -47,7 +47,7 @@ public class BookmarkStubButton extends Button {
             int dx = this.width / 2;
             guiGraphics.pose().translate(this.getX() + dx, this.getY());
             guiGraphics.pose().scale(1F + scaleMod, 1F + scaleMod);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, 8, 10, 0, 10, -dx, 0, this.width, this.height, color);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, this.width, this.height * 2, 0, this.height, -dx, 0, this.width, this.height, color);
 
             guiGraphics.pose().popMatrix();
         }
