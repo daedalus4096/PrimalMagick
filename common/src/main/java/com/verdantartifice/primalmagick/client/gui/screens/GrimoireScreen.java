@@ -31,6 +31,7 @@ import com.verdantartifice.primalmagick.client.gui.grimoire.TipsPage;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.AffinityRecordWidget;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BackButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BookmarkButton;
+import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BookmarkStubButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.MainIndexButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.PageButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.TopicLinkButton;
@@ -48,6 +49,8 @@ import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.common.research.ResearchStage;
+import com.verdantartifice.primalmagick.common.research.bookmarks.Bookmark;
+import com.verdantartifice.primalmagick.common.research.bookmarks.BookmarkList;
 import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchDisciplineKey;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
@@ -294,9 +297,14 @@ public class GrimoireScreen extends Screen {
         this.addRenderableWidget(new MainIndexButton(this.leftPos + 142, this.topPos + 177, this));
         this.updateNavButtonVisibility();
 
-        // Add test ribbons along the top to evaluate
-        for (int index = 0; index < DyeColor.VALUES.size(); index++) {
-            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (index * 12), this.topPos + 177, this, DyeColor.VALUES.get(index).getTextureDiffuseColor()));
+        // Add a ribbon widget for each saved bookmark, plus a stub if there's room to add another
+        BookmarkList bookmarks = this.knowledge.getBookmarks();
+        int bookmarkIndex = 0;
+        for (Bookmark bookmark : bookmarks) {
+            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (bookmarkIndex++ * 12), this.topPos + 177 + bookmark.yOffset(), this, bookmark));
+        }
+        if (!bookmarks.isFull()) {
+            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 158 + (bookmarkIndex * 12), this.topPos + 177 + bookmarks.getNextYOffset(), this, bookmarks.getNextColorIndex()));
         }
     }
     
