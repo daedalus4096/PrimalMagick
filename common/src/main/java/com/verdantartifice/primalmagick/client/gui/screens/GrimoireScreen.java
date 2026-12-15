@@ -100,6 +100,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringDecomposer;
 import net.minecraft.util.Tuple;
 import net.minecraft.util.context.ContextMap;
@@ -304,10 +305,10 @@ public class GrimoireScreen extends Screen {
         BookmarkList bookmarks = this.knowledge.getBookmarks();
         int bookmarkIndex = 0;
         for (Bookmark bookmark : bookmarks) {
-            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (bookmarkIndex++ * 12), this.topPos + 178 + bookmark.yOffset(), this, bookmark));
+            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (bookmarkIndex++ * 12), this.topPos + 177 + bookmark.yOffset(), this, bookmark));
         }
         if (!bookmarks.isFull()) {
-            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 158 + (bookmarkIndex * 12), this.topPos + 178 + bookmarks.getNextYOffset(), this, bookmarks.getNextColorIndex()));
+            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 158 + (bookmarkIndex * 12), this.topPos + 177 + bookmarks.getNextYOffset(), this, bookmarks.getNextColorIndex()));
         }
     }
     
@@ -1434,7 +1435,7 @@ public class GrimoireScreen extends Screen {
         // FIXME Use an appropriate icon for the page being saved instead of just the grimoire icon
         boolean retVal = this.knowledge.getBookmarks().add(
                 new Bookmark(this.knowledge.getLastResearchTopic(), IconDefinition.of(ItemsPM.GRIMOIRE.get()), this.pages.get(this.currentPage).getTitleText()),
-                this.minecraft.player.getRandom());
+                this.minecraft.player == null ? RandomSource.create() : this.minecraft.player.getRandom());
         if (retVal) {
             // If the bookmark was successfully created, navigate to the current topic to refresh the page
             this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
@@ -1452,11 +1453,15 @@ public class GrimoireScreen extends Screen {
     }
 
     public void cycleBookmarkColor(Bookmark bookmark) {
-        LOGGER.warn("Cycling color of bookmark");
+        if (this.knowledge.getBookmarks().cycleColor(bookmark)) {
+            // If the bookmark was successfully updated, navigate to the current topic to refresh the page
+            this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
+        }
     }
 
     public void cycleNextBookmarkColor() {
-        LOGGER.warn("Cycling color of next bookmark");
+        this.knowledge.getBookmarks().cycleNextColor();
+        this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
     }
     
     protected static class DisciplinePageProperties {

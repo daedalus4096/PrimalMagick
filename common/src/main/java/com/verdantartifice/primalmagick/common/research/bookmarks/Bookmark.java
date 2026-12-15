@@ -53,12 +53,17 @@ public record Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDe
                 Bookmark::new);
     }
 
-    public Bookmark withNextColorIndex() {
-        if (this.colorIndex >= DyeColor.VALUES.size()) {
-            return this.withColorIndex(0);
+    public static int nextColorIndex(int currentIndex) {
+        currentIndex++;
+        if (currentIndex >= DyeColor.VALUES.size()) {
+            return 0;
         } else {
-            return this.withColorIndex(this.colorIndex + 1);
+            return currentIndex;
         }
+    }
+
+    public Bookmark withNextColorIndex() {
+        return this.withColorIndex(nextColorIndex(this.colorIndex));
     }
 
     public Bookmark withColorIndex(int index) {

@@ -64,7 +64,7 @@ public class BookmarkList implements Iterable<Bookmark> {
     }
 
     protected static int makeNewYOffset(@NotNull RandomSource random) {
-        return random.nextIntBetweenInclusive(-2, 2);
+        return random.nextIntBetweenInclusive(-2, 1);
     }
 
     public int getNextColorIndex() {
@@ -106,6 +106,20 @@ public class BookmarkList implements Iterable<Bookmark> {
 
     public boolean remove(@NotNull Bookmark value) {
         return this.values.remove(value);
+    }
+
+    public boolean cycleColor(@NotNull Bookmark value) {
+        int index = this.values.indexOf(value);
+        if (index != -1) {
+            this.values.set(index, value.withNextColorIndex());
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void cycleNextColor() {
+        this.nextColorIndex = Bookmark.nextColorIndex(this.nextColorIndex);
     }
 
     public void copyFrom(@NotNull BookmarkList other) {
