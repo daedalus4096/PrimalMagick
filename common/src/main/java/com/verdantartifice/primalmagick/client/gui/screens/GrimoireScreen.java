@@ -305,10 +305,10 @@ public class GrimoireScreen extends Screen {
         BookmarkList bookmarks = this.knowledge.getBookmarks();
         int bookmarkIndex = 0;
         for (Bookmark bookmark : bookmarks) {
-            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (bookmarkIndex++ * 12), this.topPos + 177 + bookmark.yOffset(), this, bookmark));
+            this.addRenderableWidget(new BookmarkButton(this.leftPos + 160 + (bookmarkIndex++ * 12), this.topPos + 177, this, bookmark));
         }
         if (!bookmarks.isFull()) {
-            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 158 + (bookmarkIndex * 12), this.topPos + 177 + bookmarks.getNextYOffset(), this, bookmarks.getNextColorIndex()));
+            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 160 + (bookmarkIndex * 12), this.topPos + 177, this, bookmarks.getNextColorIndex()));
         }
     }
     

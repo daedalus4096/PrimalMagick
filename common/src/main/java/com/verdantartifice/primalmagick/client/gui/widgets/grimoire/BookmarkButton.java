@@ -29,11 +29,13 @@ public class BookmarkButton extends Button {
 
     protected final GrimoireScreen screen;
     protected final Bookmark bookmark;
+    protected final AbstractIndexIcon icon;
 
     public BookmarkButton(int x, int y, GrimoireScreen screen, Bookmark bookmark) {
         super(x, y, 8, 20, Component.empty(), _ -> {}, Button.DEFAULT_NARRATION);
         this.screen = screen;
         this.bookmark = bookmark;
+        this.icon = IndexIconFactory.fromEntryIcon(bookmark.icon(), false);
         this.setTooltip(Tooltip.create(CommonComponents.joinLines(
                 this.bookmark.tooltip(),
                 CommonComponents.EMPTY,
@@ -61,11 +63,12 @@ public class BookmarkButton extends Button {
             int color = ARGB.opaque(DyeColor.VALUES.get(index).getTextureDiffuseColor());
 
             // When hovered, scale the button up and down to create a pulsing effect
-            float scaleMod = this.isHoveredOrFocused() ? Mth.sin(mc.player.tickCount / 3.0F) * 0.2F + 0.1F : 0.0F;
+            float scaleMod = this.isHoveredOrFocused() ? Mth.sin(mc.player.tickCount / 3.0F) * 0.05F + 0.025F : 0.0F;
             int dx = this.width / 2;
             guiGraphics.pose().translate(this.getX() + dx, this.getY());
             guiGraphics.pose().scale(1F + scaleMod, 1F + scaleMod);
             guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, -dx, 0, this.width, this.height, color);
+            this.icon.render(guiGraphics, -dx - 2, 2);
 
             guiGraphics.pose().popMatrix();
         }

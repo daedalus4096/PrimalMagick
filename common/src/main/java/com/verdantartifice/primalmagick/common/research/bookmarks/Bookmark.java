@@ -19,10 +19,9 @@ import org.jetbrains.annotations.NotNull;
  * @param icon the icon to show on the bookmark's display
  * @param tooltip the base text to show in the bookmark's display tooltip
  * @param colorIndex a {@link DyeColor} value index used to tint the bookmark's display
- * @param yOffset a random Y offset with which to position the bookmark's display marker
  * @author Daedalus4096
  */
-public record Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDefinition icon, @NotNull Component tooltip, int colorIndex, int yOffset) {
+public record Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDefinition icon, @NotNull Component tooltip, int colorIndex) {
     public Bookmark {
         if (colorIndex < 0 || colorIndex >= DyeColor.VALUES.size()) {
             throw new IllegalArgumentException("Bookmark color index out of allowed range");
@@ -30,7 +29,7 @@ public record Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDe
     }
 
     public Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDefinition icon, @NotNull Component tooltip) {
-        this(target, icon, tooltip, 0, 0);
+        this(target, icon, tooltip, 0);
     }
 
     public static Codec<Bookmark> codec() {
@@ -38,8 +37,7 @@ public record Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDe
                 AbstractResearchTopic.dispatchCodec().fieldOf("target").forGetter(Bookmark::target),
                 IconDefinition.CODEC.fieldOf("icon").forGetter(Bookmark::icon),
                 ComponentSerialization.CODEC.fieldOf("tooltip").forGetter(Bookmark::tooltip),
-                Codec.INT.fieldOf("colorIndex").forGetter(Bookmark::colorIndex),
-                Codec.INT.fieldOf("yOffset").forGetter(Bookmark::yOffset)
+                Codec.INT.fieldOf("colorIndex").forGetter(Bookmark::colorIndex)
         ).apply(instance, Bookmark::new));
     }
 
@@ -49,7 +47,6 @@ public record Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDe
                 IconDefinition.STREAM_CODEC, Bookmark::icon,
                 ComponentSerialization.STREAM_CODEC, Bookmark::tooltip,
                 ByteBufCodecs.VAR_INT, Bookmark::colorIndex,
-                ByteBufCodecs.VAR_INT, Bookmark::yOffset,
                 Bookmark::new);
     }
 
@@ -67,10 +64,6 @@ public record Bookmark(@NotNull AbstractResearchTopic<?> target, @NotNull IconDe
     }
 
     public Bookmark withColorIndex(int index) {
-        return new Bookmark(this.target, this.icon, this.tooltip, index, this.yOffset);
-    }
-
-    public Bookmark withYOffset(int offset) {
-        return new Bookmark(this.target, this.icon, this.tooltip, this.colorIndex, offset);
+        return new Bookmark(this.target, this.icon, this.tooltip, index);
     }
 }

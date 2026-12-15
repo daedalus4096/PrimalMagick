@@ -52,7 +52,7 @@ public class BookmarkStubButton extends Button {
             int color = ARGB.opaque(DyeColor.VALUES.get(index).getTextureDiffuseColor());
 
             // When hovered, scale the button up and down to create a pulsing effect
-            float scaleMod = this.isHoveredOrFocused() ? Mth.sin(mc.player.tickCount / 3.0F) * 0.2F + 0.1F : 0.0F;
+            float scaleMod = this.isHoveredOrFocused() ? Mth.sin(mc.player.tickCount / 3.0F) * 0.05F + 0.025F : 0.0F;
             int dx = this.width / 2;
             guiGraphics.pose().translate(this.getX() + dx, this.getY());
             guiGraphics.pose().scale(1F + scaleMod, 1F + scaleMod);

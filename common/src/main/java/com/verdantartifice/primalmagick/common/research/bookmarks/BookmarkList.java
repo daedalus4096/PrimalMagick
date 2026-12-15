@@ -22,32 +22,25 @@ import java.util.List;
  * @author Daedalus4096
  */
 public class BookmarkList implements Iterable<Bookmark> {
-    public static final BookmarkList EMPTY = new BookmarkList(List.of(), 0, 0);
+    public static final BookmarkList EMPTY = new BookmarkList(List.of(), 0);
     protected static final int MAX_CAPACITY = 8;
 
     protected final LinkedList<Bookmark> values;
     protected int nextColorIndex;
-    protected int nextYOffset;
-
-    public BookmarkList(@NotNull RandomSource random) {
-        this(List.of(), makeNewColorIndex(random), makeNewYOffset(random));
-    }
 
     public BookmarkList(@NotNull BookmarkList other) {
-        this(other.values, other.nextColorIndex, other.nextYOffset);
+        this(other.values, other.nextColorIndex);
     }
 
-    protected BookmarkList(@NotNull List<Bookmark> values, int nextColorIndex, int nextYOffset) {
+    protected BookmarkList(@NotNull List<Bookmark> values, int nextColorIndex) {
         this.values = new LinkedList<>(values);
         this.nextColorIndex = nextColorIndex;
-        this.nextYOffset = nextYOffset;
     }
 
     public static Codec<BookmarkList> codec() {
         return RecordCodecBuilder.create(instance -> instance.group(
                 Bookmark.codec().sizeLimitedListOf(MAX_CAPACITY).fieldOf("values").forGetter(l -> l.values),
-                Codec.INT.fieldOf("nextColorIndex").forGetter(l -> l.nextColorIndex),
-                Codec.INT.fieldOf("nextYOffset").forGetter(l -> l.nextYOffset)
+                Codec.INT.fieldOf("nextColorIndex").forGetter(l -> l.nextColorIndex)
             ).apply(instance, BookmarkList::new));
     }
 
@@ -55,7 +48,6 @@ public class BookmarkList implements Iterable<Bookmark> {
         return StreamCodec.composite(
                 Bookmark.streamCodec().apply(ByteBufCodecs.list(MAX_CAPACITY)), l -> l.values,
                 ByteBufCodecs.VAR_INT, l -> l.nextColorIndex,
-                ByteBufCodecs.VAR_INT, l -> l.nextYOffset,
                 BookmarkList::new);
     }
 
@@ -63,16 +55,8 @@ public class BookmarkList implements Iterable<Bookmark> {
         return random.nextInt(0, DyeColor.VALUES.size());
     }
 
-    protected static int makeNewYOffset(@NotNull RandomSource random) {
-        return random.nextIntBetweenInclusive(-2, 1);
-    }
-
     public int getNextColorIndex() {
         return this.nextColorIndex;
-    }
-
-    public int getNextYOffset() {
-        return this.nextYOffset;
     }
 
     public boolean isEmpty() {
@@ -95,10 +79,9 @@ public class BookmarkList implements Iterable<Bookmark> {
         if (this.isFull()) {
             return false;
         } else {
-            boolean retVal = this.values.add(value.withColorIndex(this.nextColorIndex).withYOffset(this.nextYOffset));
+            boolean retVal = this.values.add(value.withColorIndex(this.nextColorIndex));
             if (retVal) {
                 this.nextColorIndex = makeNewColorIndex(random);
-                this.nextYOffset = makeNewYOffset(random);
             }
             return retVal;
         }
@@ -126,7 +109,6 @@ public class BookmarkList implements Iterable<Bookmark> {
         this.values.clear();
         this.values.addAll(other.values);
         this.nextColorIndex = other.nextColorIndex;
-        this.nextYOffset = other.nextYOffset;
     }
 
     @Override
