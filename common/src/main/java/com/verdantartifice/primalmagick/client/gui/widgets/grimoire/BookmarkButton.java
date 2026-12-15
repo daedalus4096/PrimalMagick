@@ -24,9 +24,13 @@ public class BookmarkButton extends Button {
     protected final Bookmark bookmark;
 
     public BookmarkButton(int x, int y, GrimoireScreen screen, Bookmark bookmark) {
-        super(x, y, 8, 20, Component.empty(), _ -> {}, Button.DEFAULT_NARRATION);
+        super(x, y, 8, 20, Component.empty(), new Handler(), Button.DEFAULT_NARRATION);
         this.screen = screen;
         this.bookmark = bookmark;
+    }
+
+    public Bookmark getBookmark() {
+        return this.bookmark;
     }
 
     public GrimoireScreen getScreen() {
@@ -57,5 +61,14 @@ public class BookmarkButton extends Button {
     @Override
     public void playDownSound(@NotNull SoundManager soundManager) {
         soundManager.play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
+    }
+
+    private static class Handler implements OnPress {
+        @Override
+        public void onPress(@NotNull Button button) {
+            if (button instanceof BookmarkButton bb) {
+                bb.getScreen().gotoTopic(bb.getBookmark().target(), false);
+            }
+        }
     }
 }

@@ -1426,6 +1426,10 @@ public class GrimoireScreen extends Screen {
     public List<AbstractResearchTopic<?>> getHistoryView() {
         return this.knowledge.getResearchTopicHistory().subList(0, Math.min(this.knowledge.getResearchTopicHistory().size(), HISTORY_LIMIT));
     }
+
+    public boolean saveBookmark() {
+        LOGGER.warn("Saving Grimoire bookmark to {}", this.pages.get(this.currentPage).toString());
+    }
     
     protected static class DisciplinePageProperties {
         public DisciplinePage page;

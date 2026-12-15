@@ -57,4 +57,13 @@ public class BookmarkStubButton extends Button {
     public void playDownSound(@NotNull SoundManager soundManager) {
         soundManager.play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
     }
+
+    private static class Handler implements OnPress {
+        @Override
+        public void onPress(@NotNull Button button) {
+            if (button instanceof BookmarkStubButton bsb) {
+                bsb.getScreen().saveBookmark();
+            }
+        }
+    }
 }
