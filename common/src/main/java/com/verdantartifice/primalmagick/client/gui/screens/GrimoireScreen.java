@@ -1378,8 +1378,8 @@ public class GrimoireScreen extends Screen {
     @Override
     public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
         boolean retVal = super.mouseClicked(event, doubleClick);
-        // isRight() refers to the right arrow key, so compare the mouse button directly
         if (event.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+            // isRight() refers to the right arrow key, so compare the mouse button directly
             if (this.goBack()) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
             }
@@ -1434,12 +1434,29 @@ public class GrimoireScreen extends Screen {
         // FIXME Use an appropriate icon for the page being saved instead of just the grimoire icon
         boolean retVal = this.knowledge.getBookmarks().add(
                 new Bookmark(this.knowledge.getLastResearchTopic(), IconDefinition.of(ItemsPM.GRIMOIRE.get()), this.pages.get(this.currentPage).getTitleText()),
-                Minecraft.getInstance().player.getRandom());
+                this.minecraft.player.getRandom());
         if (retVal) {
             // If the bookmark was successfully created, navigate to the current topic to refresh the page
             this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
         }
         return retVal;
+    }
+
+    public boolean deleteBookmark(Bookmark bookmark) {
+        boolean retVal = this.knowledge.getBookmarks().remove(bookmark);
+        if (retVal) {
+            // If the bookmark was successfully removed, navigate to the current topic to refresh the page
+            this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
+        }
+        return retVal;
+    }
+
+    public void cycleBookmarkColor(Bookmark bookmark) {
+        LOGGER.warn("Cycling color of bookmark");
+    }
+
+    public void cycleNextBookmarkColor() {
+        LOGGER.warn("Cycling color of next bookmark");
     }
     
     protected static class DisciplinePageProperties {

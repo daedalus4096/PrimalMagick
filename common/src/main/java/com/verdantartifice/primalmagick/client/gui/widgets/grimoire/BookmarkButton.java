@@ -7,6 +7,7 @@ import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
@@ -16,6 +17,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.NotNull;
+import org.lwjgl.glfw.GLFW;
 
 public class BookmarkButton extends Button {
     private static final Identifier TEXTURE = ResourceUtils.loc("grimoire/ribbon");
@@ -24,7 +26,7 @@ public class BookmarkButton extends Button {
     protected final Bookmark bookmark;
 
     public BookmarkButton(int x, int y, GrimoireScreen screen, Bookmark bookmark) {
-        super(x, y, 8, 20, Component.empty(), new Handler(), Button.DEFAULT_NARRATION);
+        super(x, y, 8, 20, Component.empty(), _ -> {}, Button.DEFAULT_NARRATION);
         this.screen = screen;
         this.bookmark = bookmark;
     }
@@ -63,12 +65,14 @@ public class BookmarkButton extends Button {
         soundManager.play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
     }
 
-    private static class Handler implements OnPress {
-        @Override
-        public void onPress(@NotNull Button button) {
-            if (button instanceof BookmarkButton bb) {
-                bb.getScreen().gotoTopic(bb.getBookmark().target(), false);
-            }
+    @Override
+    public void onPress(@NotNull InputWithModifiers input) {
+        if (input.hasControlDown()) {
+            this.screen.deleteBookmark(this.bookmark);
+        } else if (input.hasShiftDown()) {
+            this.screen.cycleBookmarkColor(this.bookmark);
+        } else {
+            this.screen.gotoTopic(this.bookmark.target(), false);
         }
     }
 }

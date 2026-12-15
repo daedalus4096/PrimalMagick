@@ -6,6 +6,7 @@ import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
@@ -23,7 +24,7 @@ public class BookmarkStubButton extends Button {
     protected final int colorIndex;
 
     public BookmarkStubButton(int x, int y, GrimoireScreen screen, int colorIndex) {
-        super(x, y, 8, 10, Component.empty(), new Handler(), Button.DEFAULT_NARRATION);
+        super(x, y, 8, 10, Component.empty(), _ -> {}, Button.DEFAULT_NARRATION);
         this.screen = screen;
         this.colorIndex = colorIndex;
     }
@@ -58,12 +59,12 @@ public class BookmarkStubButton extends Button {
         soundManager.play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
     }
 
-    private static class Handler implements OnPress {
-        @Override
-        public void onPress(@NotNull Button button) {
-            if (button instanceof BookmarkStubButton bsb) {
-                bsb.getScreen().saveBookmark();
-            }
+    @Override
+    public void onPress(@NotNull InputWithModifiers input) {
+        if (input.hasShiftDown()) {
+            this.screen.cycleNextBookmarkColor();
+        } else {
+            this.screen.saveBookmark();
         }
     }
 }
