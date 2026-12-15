@@ -1,7 +1,6 @@
 package com.verdantartifice.primalmagick.common.capabilities;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,6 +8,7 @@ import com.verdantartifice.primalmagick.common.network.packets.data.SyncKnowledg
 import com.verdantartifice.primalmagick.common.research.KnowledgeType;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
+import com.verdantartifice.primalmagick.common.research.bookmarks.BookmarkList;
 import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.research.topics.AbstractResearchTopic;
@@ -61,6 +61,7 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
                 ).fieldOf("flags").forGetter(k -> k.flags),
                 Codec.simpleMap(KnowledgeType.CODEC, Codec.INT, StringRepresentable.keys(KnowledgeType.values())).fieldOf("knowledge").forGetter(k -> k.knowledge),
                 AbstractResearchTopic.dispatchCodec().listOf().fieldOf("topicHistory").forGetter(k -> k.topicHistory),
+                BookmarkList.codec().optionalFieldOf("bookmarks", BookmarkList.EMPTY).forGetter(k -> k.bookmarks),
                 Project.codec().optionalFieldOf("project").forGetter(k -> k.project),
                 AbstractResearchTopic.dispatchCodec().optionalFieldOf("topic").forGetter(k -> k.topic),
                 Codec.INT.optionalFieldOf("schemaVersion", UNREAD_FLAG_VERSION).forGetter(k -> k.schemaVersion),
@@ -79,6 +80,7 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
             ), k -> k.flags,
             ByteBufCodecs.map(Object2IntOpenHashMap::new, KnowledgeType.STREAM_CODEC, ByteBufCodecs.VAR_INT), k -> k.knowledge,
             AbstractResearchTopic.dispatchStreamCodec().apply(ByteBufCodecs.list()), k -> k.topicHistory,
+            BookmarkList.streamCodec(), k -> k.bookmarks,
             ByteBufCodecs.optional(Project.streamCodec()), k -> k.project,
             ByteBufCodecs.optional(AbstractResearchTopic.dispatchStreamCodec()), k -> k.topic,
             ByteBufCodecs.VAR_INT, k -> k.schemaVersion,
@@ -90,18 +92,19 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
     private final Map<AbstractResearchKey<?>, Set<ResearchFlag>> flags = new ConcurrentHashMap<>();     // Map of research keys to attached flag sets
     private final Map<KnowledgeType, Integer> knowledge = new ConcurrentHashMap<>();                    // Map of knowledge types to accrued points
     private final LinkedList<AbstractResearchTopic<?>> topicHistory = new LinkedList<>();               // Grimoire research topic history
+    private final BookmarkList bookmarks;                                                               // Collection of saved grimoire bookmarks
     
     private Optional<Project> project;                  // Currently active research project
     private Optional<AbstractResearchTopic<?>> topic;   // Last active grimoire research topic
     private int schemaVersion;                          // Version of this object's schema, used to know when certain legacy updates should be done
 
     public PlayerKnowledge() {
-        this(Set.of(), Map.of(), Map.of(), Map.of(), List.of(), Optional.empty(), Optional.empty(), CURRENT_SCHEMA_VERSION, 0L);
+        this(Set.of(), Map.of(), Map.of(), Map.of(), List.of(), BookmarkList.EMPTY, Optional.empty(), Optional.empty(), CURRENT_SCHEMA_VERSION, 0L);
     }
 
     protected PlayerKnowledge(Set<AbstractResearchKey<?>> research, Map<AbstractResearchKey<?>, Integer> stages,
                               Map<AbstractResearchKey<?>, Set<ResearchFlag>> flags, Map<KnowledgeType, Integer> knowledge,
-                              List<AbstractResearchTopic<?>> topicHistory, Optional<Project> project,
+                              List<AbstractResearchTopic<?>> topicHistory, BookmarkList bookmarks, Optional<Project> project,
                               Optional<AbstractResearchTopic<?>> topic, int schemaVersion, long syncTimestamp) {
         super(syncTimestamp);
         this.research.addAll(research);
@@ -109,6 +112,7 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
         this.flags.putAll(flags);
         this.knowledge.putAll(knowledge);
         this.topicHistory.addAll(topicHistory);
+        this.bookmarks = new BookmarkList(bookmarks);
         this.project = project;
         this.topic = topic;
         this.schemaVersion = schemaVersion;
@@ -354,6 +358,11 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
     public void setResearchTopicHistory(List<AbstractResearchTopic<?>> history) {
         this.topicHistory.clear();
         this.topicHistory.addAll(history);
+    }
+
+    @Override
+    public BookmarkList getBookmarks() {
+        return this.bookmarks;
     }
 
     @Override

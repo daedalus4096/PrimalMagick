@@ -33,6 +33,10 @@ public class BookmarkList implements Iterable<Bookmark> {
         this(List.of(), makeNewColorIndex(random), makeNewYOffset(random));
     }
 
+    public BookmarkList(@NotNull BookmarkList other) {
+        this(other.values, other.nextColorIndex, other.nextYOffset);
+    }
+
     protected BookmarkList(@NotNull List<Bookmark> values, int nextColorIndex, int nextYOffset) {
         this.values = new LinkedList<>(values);
         this.nextColorIndex = nextColorIndex;
