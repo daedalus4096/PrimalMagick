@@ -4,23 +4,28 @@ import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.common.research.bookmarks.Bookmark;
 import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.glfw.GLFW;
 
 public class BookmarkButton extends Button {
     private static final Identifier TEXTURE = ResourceUtils.loc("grimoire/ribbon");
+    private static final Component CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark.left_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+    private static final Component SHIFT_CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark.shift_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+    private static final Component CTRL_CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark.ctrl_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
 
     protected final GrimoireScreen screen;
     protected final Bookmark bookmark;
@@ -29,6 +34,12 @@ public class BookmarkButton extends Button {
         super(x, y, 8, 20, Component.empty(), _ -> {}, Button.DEFAULT_NARRATION);
         this.screen = screen;
         this.bookmark = bookmark;
+        this.setTooltip(Tooltip.create(CommonComponents.joinLines(
+                this.bookmark.tooltip(),
+                CommonComponents.EMPTY,
+                CLICK_TOOLTIP,
+                SHIFT_CLICK_TOOLTIP,
+                CTRL_CLICK_TOOLTIP)));
     }
 
     public Bookmark getBookmark() {
