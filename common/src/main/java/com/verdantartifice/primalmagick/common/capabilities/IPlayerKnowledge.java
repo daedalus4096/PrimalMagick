@@ -215,6 +215,13 @@ public interface IPlayerKnowledge extends INBTSerializablePM<Tag> {
      * @return the player's saved grimoire bookmark data
      */
     BookmarkList getBookmarks();
+
+    /**
+     * Sets the player's saved grimoire bookmarks.
+     *
+     * @param bookmarks the player's saved grimoire bookmarks
+     */
+    void setBookmarks(BookmarkList bookmarks);
     
     /**
      * Sync the given player's research and knowledge data to their client.

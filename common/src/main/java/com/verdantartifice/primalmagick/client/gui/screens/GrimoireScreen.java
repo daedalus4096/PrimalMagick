@@ -40,7 +40,10 @@ import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerKnowledge;
 import com.verdantartifice.primalmagick.common.crafting.IHasRequirement;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
+import com.verdantartifice.primalmagick.common.network.packets.data.SetBookmarkListPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SetResearchTopicHistoryPacket;
 import com.verdantartifice.primalmagick.common.research.ResearchAddendum;
 import com.verdantartifice.primalmagick.common.research.ResearchDiscipline;
@@ -101,7 +104,6 @@ import net.minecraft.util.StringDecomposer;
 import net.minecraft.util.Tuple;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -232,6 +234,7 @@ public class GrimoireScreen extends Screen {
         this.initPages();
         this.initButtons();
         PacketHandler.sendToServer(new SetResearchTopicHistoryPacket(this.knowledge.getLastResearchTopic(), this.getHistoryView()));
+        PacketHandler.sendToServer(new SetBookmarkListPacket(this.knowledge.getBookmarks()));
     }
     
     protected void initPages() {
@@ -301,10 +304,10 @@ public class GrimoireScreen extends Screen {
         BookmarkList bookmarks = this.knowledge.getBookmarks();
         int bookmarkIndex = 0;
         for (Bookmark bookmark : bookmarks) {
-            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (bookmarkIndex++ * 12), this.topPos + 177 + bookmark.yOffset(), this, bookmark));
+            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (bookmarkIndex++ * 12), this.topPos + 178 + bookmark.yOffset(), this, bookmark));
         }
         if (!bookmarks.isFull()) {
-            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 158 + (bookmarkIndex * 12), this.topPos + 177 + bookmarks.getNextYOffset(), this, bookmarks.getNextColorIndex()));
+            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 158 + (bookmarkIndex * 12), this.topPos + 178 + bookmarks.getNextYOffset(), this, bookmarks.getNextColorIndex()));
         }
     }
     
@@ -1428,10 +1431,15 @@ public class GrimoireScreen extends Screen {
     }
 
     public boolean saveBookmark() {
-        LOGGER.warn("Saving Grimoire bookmark to {}", this.pages.get(this.currentPage).toString());
-        return this.knowledge.getBookmarks().add(
-                new Bookmark(this.knowledge.getLastResearchTopic(), null, this.pages.get(this.currentPage).getTitleText()),
+        // FIXME Use an appropriate icon for the page being saved instead of just the grimoire icon
+        boolean retVal = this.knowledge.getBookmarks().add(
+                new Bookmark(this.knowledge.getLastResearchTopic(), IconDefinition.of(ItemsPM.GRIMOIRE.get()), this.pages.get(this.currentPage).getTitleText()),
                 Minecraft.getInstance().player.getRandom());
+        if (retVal) {
+            // If the bookmark was successfully created, navigate to the current topic to refresh the page
+            this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
+        }
+        return retVal;
     }
     
     protected static class DisciplinePageProperties {

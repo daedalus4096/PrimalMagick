@@ -83,6 +83,10 @@ public class BookmarkList implements Iterable<Bookmark> {
         return this.values.size() >= MAX_CAPACITY;
     }
 
+    public void clear() {
+        this.values.clear();
+    }
+
     public boolean add(@NotNull AbstractResearchTopic<?> target, @NotNull IconDefinition icon, @NotNull Component tooltip, @NotNull RandomSource random) {
         return this.add(new Bookmark(target, icon, tooltip), random);
     }
@@ -102,6 +106,13 @@ public class BookmarkList implements Iterable<Bookmark> {
 
     public boolean remove(@NotNull Bookmark value) {
         return this.values.remove(value);
+    }
+
+    public void copyFrom(@NotNull BookmarkList other) {
+        this.values.clear();
+        this.values.addAll(other.values);
+        this.nextColorIndex = other.nextColorIndex;
+        this.nextYOffset = other.nextYOffset;
     }
 
     @Override

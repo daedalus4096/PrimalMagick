@@ -146,6 +146,7 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
         this.flags.putAll(other.flags);
         this.knowledge.putAll(other.knowledge);
         this.topicHistory.addAll(other.topicHistory);
+        this.bookmarks.copyFrom(other.bookmarks);
         this.project = other.project;
         this.topic = other.topic;
         this.schemaVersion = other.schemaVersion;
@@ -159,6 +160,7 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
         this.project = Optional.empty();
         this.topic = Optional.empty();
         this.topicHistory.clear();
+        this.bookmarks.clear();
     }
     
     @Override
@@ -366,6 +368,11 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
     }
 
     @Override
+    public void setBookmarks(BookmarkList bookmarks) {
+        this.bookmarks.copyFrom(bookmarks);
+    }
+
+    @Override
     public void sync(@NotNull ServerPlayer player) {
         this.sync(player, SyncKnowledgePacket::new);
 
@@ -381,13 +388,14 @@ public class PlayerKnowledge extends AbstractCapability<PlayerKnowledge> impleme
                 Objects.equals(flags, that.flags) &&
                 Objects.equals(knowledge, that.knowledge) &&
                 Objects.equals(topicHistory, that.topicHistory) &&
+                Objects.equals(bookmarks, that.bookmarks) &&
                 Objects.equals(project, that.project) &&
                 Objects.equals(topic, that.topic);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(research, stages, flags, knowledge, topicHistory, project, topic);
+        return Objects.hash(research, stages, flags, knowledge, topicHistory, bookmarks, project, topic);
     }
 
     protected record StageEntry(AbstractResearchKey<?> key, int stage) {
