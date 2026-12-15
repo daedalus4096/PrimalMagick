@@ -30,6 +30,7 @@ import com.verdantartifice.primalmagick.client.gui.grimoire.StatisticsPage;
 import com.verdantartifice.primalmagick.client.gui.grimoire.TipsPage;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.AffinityRecordWidget;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BackButton;
+import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BookmarkButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.MainIndexButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.PageButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.TopicLinkButton;
@@ -97,6 +98,7 @@ import net.minecraft.util.StringDecomposer;
 import net.minecraft.util.Tuple;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -291,6 +293,11 @@ public class GrimoireScreen extends Screen {
         this.addRenderableWidget(this.backButton);
         this.addRenderableWidget(new MainIndexButton(this.leftPos + 142, this.topPos + 177, this));
         this.updateNavButtonVisibility();
+
+        // Add test ribbons along the top to evaluate
+        for (int index = 0; index < DyeColor.VALUES.size(); index++) {
+            this.addRenderableWidget(new BookmarkButton(this.leftPos + 158 + (index * 12), this.topPos + 177, this, DyeColor.VALUES.get(index).getTextureDiffuseColor()));
+        }
     }
     
     public <T extends AbstractWidget> T addWidgetToScreen(T widget) {
