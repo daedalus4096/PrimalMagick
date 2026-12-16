@@ -23,7 +23,7 @@ public class MainIndexResearchTopic extends AbstractResearchTopic<MainIndexResea
     public static final StreamCodec<ByteBuf, MainIndexResearchTopic> STREAM_CODEC = StreamCodec.unit(INSTANCE);
     
     protected MainIndexResearchTopic() {
-        super(0, Optional.of(IconDefinition.of(ItemsPM.GRIMOIRE.get())));
+        super(0, Optional.empty());
     }
 
     @Override
