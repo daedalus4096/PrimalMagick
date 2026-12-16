@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.capabilities;
 
 import com.mojang.serialization.Codec;
 import com.verdantartifice.primalmagick.common.research.KnowledgeType;
+import com.verdantartifice.primalmagick.common.research.bookmarks.BookmarkList;
 import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.research.topics.AbstractResearchTopic;
 import com.verdantartifice.primalmagick.common.theorycrafting.Project;
@@ -207,6 +208,20 @@ public interface IPlayerKnowledge extends INBTSerializablePM<Tag> {
      * @param history the player's grimoire research topic history
      */
     void setResearchTopicHistory(List<AbstractResearchTopic<?>> history);
+
+    /**
+     * Gets the player's saved grimoire bookmark data.
+     *
+     * @return the player's saved grimoire bookmark data
+     */
+    BookmarkList getBookmarks();
+
+    /**
+     * Sets the player's saved grimoire bookmarks.
+     *
+     * @param bookmarks the player's saved grimoire bookmarks
+     */
+    void setBookmarks(BookmarkList bookmarks);
     
     /**
      * Sync the given player's research and knowledge data to their client.

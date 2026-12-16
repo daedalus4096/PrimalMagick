@@ -37,7 +37,7 @@ public abstract class AbstractRecipePage<T extends RecipeDisplay> extends Abstra
     }
 
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         ItemStack result = this.getRecipeResult();
         return result.getItem().getName(result);
     }

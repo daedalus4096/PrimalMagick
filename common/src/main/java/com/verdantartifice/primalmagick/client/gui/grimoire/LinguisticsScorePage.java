@@ -25,7 +25,7 @@ public class LinguisticsScorePage extends AbstractPage {
     }
 
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return this.language.value().getName();
     }
 

@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.client.gui.grimoire;
 
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.AttunementButton;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.topics.OtherResearchTopic;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
@@ -9,13 +10,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
+import java.util.Optional;
+
 /**
  * Grimoire page showing the list of discovered attunements.
  * 
  * @author Daedalus4096
  */
 public class AttunementIndexPage extends AbstractPage {
-    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("attunements", 0);
+    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("attunements", 0, Optional.of(IconDefinition.of(Sources.EARTH.getImage().withPrefix("textures/").withSuffix(".png"))));
 
     protected boolean firstPage;
 
@@ -40,7 +43,7 @@ public class AttunementIndexPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.attunement_header");
     }
 

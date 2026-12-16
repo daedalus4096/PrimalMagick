@@ -1,13 +1,14 @@
 package com.verdantartifice.primalmagick.common.research.topics;
 
 import com.mojang.serialization.Codec;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -26,15 +27,22 @@ public abstract class AbstractResearchTopic<T extends AbstractResearchTopic<T>> 
     }
     
     protected final int page;
+    protected final Optional<IconDefinition> iconDefinitionOpt;
     
-    protected AbstractResearchTopic(int page) {
+    protected AbstractResearchTopic(int page, Optional<IconDefinition> iconDefinitionOpt) {
         this.page = page;
+        this.iconDefinitionOpt = iconDefinitionOpt;
     }
     
     public abstract ResearchTopicType<T> getType();
     
     public int getPage() {
         return this.page;
+    }
+
+    @NotNull
+    public Optional<IconDefinition> getIconDefinition() {
+        return this.iconDefinitionOpt;
     }
     
     public abstract T withPage(int newPage);

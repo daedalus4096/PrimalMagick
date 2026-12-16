@@ -14,7 +14,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 
-import java.awt.Color;
 import java.util.List;
 
 /**
@@ -37,7 +36,7 @@ public class RequirementsPage extends AbstractPage {
     }
 
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.requirements_header");
     }
     

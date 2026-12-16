@@ -35,8 +35,8 @@ public abstract class AbstractPage implements GuiEventListener {
      * Get the text for this page's title
      * @return the text for this page's title
      */
-    protected abstract Component getTitleText();
-    
+    public abstract Component getTitleText();
+
     /**
      * Create the widgets to show on this grimoire page
      * 

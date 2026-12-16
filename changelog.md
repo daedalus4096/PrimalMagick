@@ -1,5 +1,6 @@
 v7.0.1
 ------
+* Added the ability to bookmark topics in the Grimoire, for easier navigation
 * Made wand transform recipes configurable by datapack
 * Revamped the Conjure Animal spell payload
     * Conjurable entities and their weights are now datapackable

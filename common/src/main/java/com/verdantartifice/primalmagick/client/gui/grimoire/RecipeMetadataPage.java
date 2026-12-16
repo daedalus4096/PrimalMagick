@@ -79,7 +79,7 @@ public class RecipeMetadataPage extends AbstractPage {
     }
 
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         Level level = Minecraft.getInstance().level;
         ItemStack stack = RecipeUtils.getOutputStack(this.recipeHolder, level);
         return stack.getItem().getName(stack);

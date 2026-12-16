@@ -3,14 +3,18 @@ package com.verdantartifice.primalmagick.common.research.topics;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.ResearchDiscipline;
 import com.verdantartifice.primalmagick.common.research.ResearchDisciplines;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchDisciplineKey;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -23,18 +27,24 @@ import java.util.Optional;
 public class DisciplineResearchTopic extends AbstractResearchTopic<DisciplineResearchTopic> {
     public static final MapCodec<DisciplineResearchTopic> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ResearchDisciplineKey.CODEC.fieldOf("data").forGetter(DisciplineResearchTopic::getDiscipline),
-            Codec.INT.fieldOf("page").forGetter(DisciplineResearchTopic::getPage)
+            Codec.INT.fieldOf("page").forGetter(DisciplineResearchTopic::getPage),
+            IconDefinition.CODEC.optionalFieldOf("icon").forGetter(DisciplineResearchTopic::getIconDefinition)
         ).apply(instance, DisciplineResearchTopic::new));
     
     public static final StreamCodec<ByteBuf, DisciplineResearchTopic> STREAM_CODEC = StreamCodec.composite(
             ResearchDisciplineKey.STREAM_CODEC, DisciplineResearchTopic::getDiscipline,
             ByteBufCodecs.VAR_INT, DisciplineResearchTopic::getPage,
+            IconDefinition.STREAM_CODEC.apply(ByteBufCodecs::optional), DisciplineResearchTopic::getIconDefinition,
             DisciplineResearchTopic::new);
     
     protected final ResearchDisciplineKey discipline;
-    
-    public DisciplineResearchTopic(ResearchDisciplineKey disciplineKey, int page) {
-        super(page);
+
+    public DisciplineResearchTopic(ResearchDisciplineKey disciplineKey, int page, @NotNull RegistryAccess registries) {
+        this(disciplineKey, page, Optional.of(disciplineKey.getIcon(registries)));
+    }
+
+    protected DisciplineResearchTopic(ResearchDisciplineKey disciplineKey, int page, Optional<IconDefinition> iconDefinitionOpt) {
+        super(page, iconDefinitionOpt);
         this.discipline = disciplineKey;
     }
     
@@ -49,7 +59,7 @@ public class DisciplineResearchTopic extends AbstractResearchTopic<DisciplineRes
 
     @Override
     public DisciplineResearchTopic withPage(int newPage) {
-        return new DisciplineResearchTopic(this.discipline, newPage);
+        return new DisciplineResearchTopic(this.discipline, newPage, this.iconDefinitionOpt);
     }
 
     @Override

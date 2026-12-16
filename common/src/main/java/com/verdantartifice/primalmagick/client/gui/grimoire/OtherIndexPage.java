@@ -33,7 +33,7 @@ public class OtherIndexPage extends AbstractPage {
     }
 
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.other_header");
     }
 

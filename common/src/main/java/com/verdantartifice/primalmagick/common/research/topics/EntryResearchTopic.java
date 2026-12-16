@@ -3,15 +3,19 @@ package com.verdantartifice.primalmagick.common.research.topics;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -24,24 +28,30 @@ import java.util.Optional;
 public class EntryResearchTopic extends AbstractResearchTopic<EntryResearchTopic> {
     public static final MapCodec<EntryResearchTopic> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ResearchEntryKey.CODEC.fieldOf("entry").forGetter(EntryResearchTopic::getEntry),
-            Codec.INT.fieldOf("page").forGetter(EntryResearchTopic::getPage)
+            Codec.INT.fieldOf("page").forGetter(EntryResearchTopic::getPage),
+            IconDefinition.CODEC.optionalFieldOf("icon").forGetter(EntryResearchTopic::getIconDefinition)
         ).apply(instance, EntryResearchTopic::new));
     
     public static final StreamCodec<ByteBuf, EntryResearchTopic> STREAM_CODEC = StreamCodec.composite(
             ResearchEntryKey.STREAM_CODEC, EntryResearchTopic::getEntry,
             ByteBufCodecs.VAR_INT, EntryResearchTopic::getPage,
+            IconDefinition.STREAM_CODEC.apply(ByteBufCodecs::optional), EntryResearchTopic::getIconDefinition,
             EntryResearchTopic::new);
     
     protected final ResearchEntryKey entry;
     
-    public EntryResearchTopic(ResearchEntryKey entryKey, int page) {
-        super(page);
+    public EntryResearchTopic(ResourceKey<ResearchEntry> entryRawKey, int page) {
+        this(new ResearchEntryKey(entryRawKey), page, Optional.empty());
+    }
+
+    public EntryResearchTopic(ResearchEntryKey entryKey, int page, @NotNull RegistryAccess registries) {
+        super(page, Optional.of(entryKey.getIcon(registries)));
         this.entry = entryKey;
     }
 
-    public EntryResearchTopic(ResourceKey<ResearchEntry> entryRawKey, int page) {
-        super(page);
-        this.entry = new ResearchEntryKey(entryRawKey);
+    public EntryResearchTopic(ResearchEntryKey entryKey, int page, Optional<IconDefinition> iconDefinitionOpt) {
+        super(page, iconDefinitionOpt);
+        this.entry = entryKey;
     }
     
     public ResearchEntryKey getEntry() {
@@ -55,7 +65,7 @@ public class EntryResearchTopic extends AbstractResearchTopic<EntryResearchTopic
 
     @Override
     public EntryResearchTopic withPage(int newPage) {
-        return new EntryResearchTopic(this.entry, newPage);
+        return new EntryResearchTopic(this.entry, newPage, this.iconDefinitionOpt);
     }
 
     @Override

@@ -50,7 +50,7 @@ public class EntryButton extends AbstractTopicButton {
                 
                 // Push the current grimoire topic onto the history stack
                 geb.getScreen().pushCurrentHistoryTopic();
-                geb.getScreen().setTopic(new EntryResearchTopic(geb.getEntry().key(), 0));
+                geb.getScreen().setTopic(new EntryResearchTopic(geb.getEntry().key(), 0, Minecraft.getInstance().level.registryAccess()));
 
                 // If the research entry has been marked with flags that should be cleared on read, do so now
                 Services.CAPABILITIES.knowledge(mc.player).ifPresent(knowledge -> {

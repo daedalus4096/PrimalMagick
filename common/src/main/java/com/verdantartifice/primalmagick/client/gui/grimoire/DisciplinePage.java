@@ -49,7 +49,7 @@ public class DisciplinePage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable(this.discipline.getNameTranslationKey());
     }
 

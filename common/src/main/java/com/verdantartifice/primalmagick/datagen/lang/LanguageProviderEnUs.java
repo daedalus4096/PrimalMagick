@@ -1064,6 +1064,12 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.tooltip("experience").sub("one").output("1 Experience Point").end().build();
         this.tooltip("experience").sub("many").output("%1$d Experience Points").end().build();
         this.tooltip("mana_orb").sub("unattuned").output("Unattuned").end().build();
+        this.tooltip("bookmark").sub("left_click").output("Click to navigate to topic").end().build();
+        this.tooltip("bookmark").sub("shift_click").output("Shift-click to change color").end().build();
+        this.tooltip("bookmark").sub("ctrl_click").output("Ctrl-click to remove").end().build();
+        this.tooltip("bookmark_stub").sub("left_click").output("Click to bookmark topic").end().build();
+        this.tooltip("bookmark_stub").sub("shift_click").output("Shift-click to change color").end().build();
+        this.tooltip("bookmark_main").sub("left_click").output("Click to navigate to main index").end().build();
 
         // Generate miscellaneous GUI label localizations
         this.label("crafting").sub("mana").output("%1$s %2$s mana").end().build();

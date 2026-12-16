@@ -4,15 +4,18 @@ import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.LinguisticsButton;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.LinguisticsManager;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.research.topics.OtherResearchTopic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Items;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Grimoire page showing the list of discovered static book languages.
@@ -20,7 +23,7 @@ import java.util.List;
  * @author Daedalus4096
  */
 public class LinguisticsIndexPage extends AbstractPage {
-    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("linguistics", 0);
+    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("linguistics", 0, Optional.of(IconDefinition.of(Items.WRITABLE_BOOK)));
 
     protected boolean firstPage;
 
@@ -45,7 +48,7 @@ public class LinguisticsIndexPage extends AbstractPage {
     }
     
     @Override
-    protected Component getTitleText() {
+    public Component getTitleText() {
         return Component.translatable("grimoire.primalmagick.linguistics_header");
     }
 

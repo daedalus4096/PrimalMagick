@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.client.gui.widgets.grimoire;
 
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.client.util.GuiUtils;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.topics.OtherResearchTopic;
 import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
 import net.minecraft.client.Minecraft;
@@ -24,6 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Display widget for showing all possible item stacks for a given recipe slot display. Used on
@@ -101,7 +103,7 @@ public class SlotDisplayWidget extends Button {
         public void onPress(@NotNull Button button) {
             if (button instanceof SlotDisplayWidget sdw) {
                 // Set the new grimoire topic and open a new screen for it
-                sdw.getScreen().gotoTopic(new OtherResearchTopic(sdw.getDisplayStack().getHoverName().getString(), 0));
+                sdw.getScreen().gotoTopic(new OtherResearchTopic(sdw.getDisplayStack().getHoverName().getString(), 0, Optional.empty()));
             }
         }
     }

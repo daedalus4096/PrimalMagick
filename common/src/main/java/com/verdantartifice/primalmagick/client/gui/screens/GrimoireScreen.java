@@ -30,6 +30,8 @@ import com.verdantartifice.primalmagick.client.gui.grimoire.StatisticsPage;
 import com.verdantartifice.primalmagick.client.gui.grimoire.TipsPage;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.AffinityRecordWidget;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BackButton;
+import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BookmarkButton;
+import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.BookmarkStubButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.MainIndexButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.PageButton;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.TopicLinkButton;
@@ -38,7 +40,10 @@ import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerKnowledge;
 import com.verdantartifice.primalmagick.common.crafting.IHasRequirement;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
+import com.verdantartifice.primalmagick.common.network.packets.data.SetBookmarkListPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SetResearchTopicHistoryPacket;
 import com.verdantartifice.primalmagick.common.research.ResearchAddendum;
 import com.verdantartifice.primalmagick.common.research.ResearchDiscipline;
@@ -47,6 +52,8 @@ import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.common.research.ResearchStage;
+import com.verdantartifice.primalmagick.common.research.bookmarks.Bookmark;
+import com.verdantartifice.primalmagick.common.research.bookmarks.BookmarkList;
 import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchDisciplineKey;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
@@ -93,6 +100,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringDecomposer;
 import net.minecraft.util.Tuple;
 import net.minecraft.util.context.ContextMap;
@@ -227,6 +235,7 @@ public class GrimoireScreen extends Screen {
         this.initPages();
         this.initButtons();
         PacketHandler.sendToServer(new SetResearchTopicHistoryPacket(this.knowledge.getLastResearchTopic(), this.getHistoryView()));
+        PacketHandler.sendToServer(new SetBookmarkListPacket(this.knowledge.getBookmarks()));
     }
     
     protected void initPages() {
@@ -291,6 +300,16 @@ public class GrimoireScreen extends Screen {
         this.addRenderableWidget(this.backButton);
         this.addRenderableWidget(new MainIndexButton(this.leftPos + 142, this.topPos + 177, this));
         this.updateNavButtonVisibility();
+
+        // Add a ribbon widget for each saved bookmark, plus a stub if there's room to add another
+        BookmarkList bookmarks = this.knowledge.getBookmarks();
+        int bookmarkIndex = 0;
+        for (Bookmark bookmark : bookmarks) {
+            this.addRenderableWidget(new BookmarkButton(this.leftPos + 160 + (bookmarkIndex++ * 12), this.topPos + 177, this, bookmark));
+        }
+        if (!bookmarks.isFull()) {
+            this.addRenderableWidget(new BookmarkStubButton(this.leftPos + 160 + (bookmarkIndex * 12), this.topPos + 177, this, bookmarks.getNextColorIndex()));
+        }
     }
     
     public <T extends AbstractWidget> T addWidgetToScreen(T widget) {
@@ -1360,8 +1379,8 @@ public class GrimoireScreen extends Screen {
     @Override
     public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
         boolean retVal = super.mouseClicked(event, doubleClick);
-        // isRight() refers to the right arrow key, so compare the mouse button directly
         if (event.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+            // isRight() refers to the right arrow key, so compare the mouse button directly
             if (this.goBack()) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
             }
@@ -1410,6 +1429,40 @@ public class GrimoireScreen extends Screen {
     
     public List<AbstractResearchTopic<?>> getHistoryView() {
         return this.knowledge.getResearchTopicHistory().subList(0, Math.min(this.knowledge.getResearchTopicHistory().size(), HISTORY_LIMIT));
+    }
+
+    public boolean saveBookmark() {
+        AbstractResearchTopic<?> topic = this.knowledge.getLastResearchTopic();
+        IconDefinition icon = topic.getIconDefinition().orElse(IconDefinition.of(ItemsPM.GRIMOIRE.get()));
+        boolean retVal = this.knowledge.getBookmarks().add(
+                new Bookmark(topic, icon, this.pages.get(this.currentPage).getTitleText()),
+                this.minecraft.player == null ? RandomSource.create() : this.minecraft.player.getRandom());
+        if (retVal) {
+            // If the bookmark was successfully created, navigate to the current topic to refresh the page
+            this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
+        }
+        return retVal;
+    }
+
+    public boolean deleteBookmark(Bookmark bookmark) {
+        boolean retVal = this.knowledge.getBookmarks().remove(bookmark);
+        if (retVal) {
+            // If the bookmark was successfully removed, navigate to the current topic to refresh the page
+            this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
+        }
+        return retVal;
+    }
+
+    public void cycleBookmarkColor(Bookmark bookmark) {
+        if (this.knowledge.getBookmarks().cycleColor(bookmark)) {
+            // If the bookmark was successfully updated, navigate to the current topic to refresh the page
+            this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
+        }
+    }
+
+    public void cycleNextBookmarkColor() {
+        this.knowledge.getBookmarks().cycleNextColor();
+        this.gotoTopic(this.knowledge.getLastResearchTopic(), false);
     }
     
     protected static class DisciplinePageProperties {

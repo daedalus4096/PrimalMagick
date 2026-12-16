@@ -1,6 +1,8 @@
 package com.verdantartifice.primalmagick.common.research.topics;
 
 import com.mojang.serialization.MapCodec;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.ResearchDisciplines;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.chat.Component;
@@ -21,7 +23,7 @@ public class MainIndexResearchTopic extends AbstractResearchTopic<MainIndexResea
     public static final StreamCodec<ByteBuf, MainIndexResearchTopic> STREAM_CODEC = StreamCodec.unit(INSTANCE);
     
     protected MainIndexResearchTopic() {
-        super(0);
+        super(0, Optional.empty());
     }
 
     @Override
