@@ -2882,6 +2882,7 @@
   "tooltip.primalmagick.bookmark.ctrl_click": "Ctrl-click to remove",
   "tooltip.primalmagick.bookmark.left_click": "Click to navigate to topic",
   "tooltip.primalmagick.bookmark.shift_click": "Shift-click to change color",
+  "tooltip.primalmagick.bookmark_main.left_click": "Click to navigate to main index",
   "tooltip.primalmagick.bookmark_stub.left_click": "Click to bookmark topic",
   "tooltip.primalmagick.bookmark_stub.shift_click": "Shift-click to change color",
   "tooltip.primalmagick.calcinator.slot.input": "Add an item with magickal affinities",
