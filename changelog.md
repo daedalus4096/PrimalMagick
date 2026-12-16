@@ -1,3 +1,7 @@
+v7.0.1
+------
+* Added the ability to bookmark topics in the Grimoire, for easier navigation
+
 v7.0.0-beta
 -----------
 * Updated to Minecraft 26.1.2
