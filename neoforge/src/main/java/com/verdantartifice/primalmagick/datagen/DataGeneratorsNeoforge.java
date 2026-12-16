@@ -5,6 +5,7 @@ import com.verdantartifice.primalmagick.datagen.advancements.StoryAdvancementsPr
 import com.verdantartifice.primalmagick.datagen.affinities.AffinityProvider;
 import com.verdantartifice.primalmagick.datagen.atlas.SpriteSourceProviderPMNeoforge;
 import com.verdantartifice.primalmagick.datagen.books.StyleGuideProvider;
+import com.verdantartifice.primalmagick.datagen.data_maps.DataMapProviderPM;
 import com.verdantartifice.primalmagick.datagen.lang.LanguageProviderEnUs;
 import com.verdantartifice.primalmagick.datagen.linguistics.GridDefinitionProvider;
 import com.verdantartifice.primalmagick.datagen.loot_modifiers.LootModifierProviderNeoforge;
@@ -82,5 +83,8 @@ public class DataGeneratorsNeoforge {
                 TheorycraftingRewardLootTables.getSubProviderEntry(),
                 LibraryLootTables.getSubProviderEntry()),
                 registryLookupFuture)));
+
+        // Add Neoforge data map providers
+        event.addProvider(new DataMapProviderPM(generator.getPackOutput(), registryLookupFuture));
     }
 }

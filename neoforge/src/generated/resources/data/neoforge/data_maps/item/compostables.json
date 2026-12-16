@@ -1,0 +1,44 @@
+{
+  "values": {
+    "primalmagick:blood_rose": {
+      "can_villager_compost": true,
+      "chance": 0.85
+    },
+    "primalmagick:emberflower": {
+      "can_villager_compost": true,
+      "chance": 0.85
+    },
+    "primalmagick:hallowood_leaves": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    },
+    "primalmagick:hallowood_sapling": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    },
+    "primalmagick:hydromelon": {
+      "can_villager_compost": true,
+      "chance": 0.65
+    },
+    "primalmagick:hydromelon_seeds": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    },
+    "primalmagick:moonwood_leaves": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    },
+    "primalmagick:moonwood_sapling": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    },
+    "primalmagick:sunwood_leaves": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    },
+    "primalmagick:sunwood_sapling": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    }
+  }
+}

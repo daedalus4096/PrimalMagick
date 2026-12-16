@@ -7,6 +7,7 @@ v7.0.1
     * Added Quantity payload property to allow summoning more than one of the same animal type at a time
     * Flying animals are now conjured by casting the spell into the air
     * Updated the list of conjurable animals to include more recent additions
+* Fixed a bug preventing mod plants from being usable in the Composter
 
 v7.0.0-beta
 -----------
