@@ -352,14 +352,15 @@ public interface IManaContainer {
      * @return the total mana cost modifier to be applied to mana consumption
      */
     static int getTotalCostModifier(@NotNull DataComponentGetter componentGetter, @Nullable Player player, Source source, HolderLookup.Provider registries) {
-        // Start with the base modifier, as determined by wand cap
+        // Start with the base modifier, as determined by wand cap, and any applied enchantments
         ModularWandDataComponent modularWandDataComponent = componentGetter.get(DataComponentsPM.MODULAR_WAND.get());
         int modifier = modularWandDataComponent == null ? 0 : modularWandDataComponent.composition().cap().getBaseCostModifier();
+        modifier += (2 * EnchantmentHelperPM.getEnchantmentLevel(componentGetter, EnchantmentsPM.MANA_EFFICIENCY, registries));
 
         if (player != null) {
-            // Add discounts from equipped player gear and enchantments
+            // Add discounts from equipped player armor and enchantments
             int gearDiscount = 0;
-            for (EquipmentSlot slot : EquipmentSlot.values()) {
+            for (EquipmentSlot slot : EquipmentSlot.VALUES.stream().filter(slot -> slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR).toList()) {
                 ItemStack gearStack = player.getItemBySlot(slot);
                 ManaDiscountDataComponent component = gearStack.get(DataComponentsPM.MANA_DISCOUNT.get());
                 if (component != null) {
