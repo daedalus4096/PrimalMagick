@@ -4,6 +4,7 @@
     "primalmagick:grimoire_creative",
     "primalmagick:static_book",
     "primalmagick:static_book_uncommon",
-    "primalmagick:static_book_rare"
+    "primalmagick:static_book_rare",
+    "#primalmagick:spelltomes"
   ]
 }
