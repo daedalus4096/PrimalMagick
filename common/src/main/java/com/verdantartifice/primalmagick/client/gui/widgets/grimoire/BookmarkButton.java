@@ -22,7 +22,7 @@ import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.NotNull;
 
 public class BookmarkButton extends Button {
-    private static final Identifier TEXTURE = ResourceUtils.loc("grimoire/ribbon");
+    private static final Identifier TEXTURE = ResourceUtils.loc("grimoire/ribbon_grayscale");
     private static final Component CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark.left_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
     private static final Component SHIFT_CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark.shift_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
     private static final Component CTRL_CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark.ctrl_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);

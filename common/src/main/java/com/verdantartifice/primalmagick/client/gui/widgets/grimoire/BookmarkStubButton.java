@@ -21,7 +21,7 @@ import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.NotNull;
 
 public class BookmarkStubButton extends Button {
-    private static final Identifier TEXTURE = ResourceUtils.loc("grimoire/ribbon");
+    private static final Identifier TEXTURE = ResourceUtils.loc("grimoire/ribbon_grayscale");
     private static final Component CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark_stub.left_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
     private static final Component SHIFT_CLICK_TOOLTIP = Component.translatable("tooltip.primalmagick.bookmark_stub.shift_click").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
 
