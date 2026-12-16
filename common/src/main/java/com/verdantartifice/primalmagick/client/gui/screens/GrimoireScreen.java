@@ -1432,9 +1432,10 @@ public class GrimoireScreen extends Screen {
     }
 
     public boolean saveBookmark() {
-        // FIXME Use an appropriate icon for the page being saved instead of just the grimoire icon
+        AbstractResearchTopic<?> topic = this.knowledge.getLastResearchTopic();
+        IconDefinition icon = topic.getIconDefinition().orElse(IconDefinition.of(ItemsPM.GRIMOIRE.get()));
         boolean retVal = this.knowledge.getBookmarks().add(
-                new Bookmark(this.knowledge.getLastResearchTopic(), IconDefinition.of(ItemsPM.GRIMOIRE.get()), this.pages.get(this.currentPage).getTitleText()),
+                new Bookmark(topic, icon, this.pages.get(this.currentPage).getTitleText()),
                 this.minecraft.player == null ? RandomSource.create() : this.minecraft.player.getRandom());
         if (retVal) {
             // If the bookmark was successfully created, navigate to the current topic to refresh the page
