@@ -40,8 +40,8 @@ public class EntryResearchTopic extends AbstractResearchTopic<EntryResearchTopic
     
     protected final ResearchEntryKey entry;
     
-    public EntryResearchTopic(ResourceKey<ResearchEntry> entryRawKey, int page, @NotNull HolderGetter<ResearchEntry> entryGetter) {
-        this(new ResearchEntryKey(entryRawKey), page, entryGetter.get(entryRawKey).flatMap(h -> h.value().iconOpt()));
+    public EntryResearchTopic(ResourceKey<ResearchEntry> entryRawKey, int page) {
+        this(new ResearchEntryKey(entryRawKey), page, Optional.empty());
     }
 
     public EntryResearchTopic(ResearchEntryKey entryKey, int page, @NotNull RegistryAccess registries) {
