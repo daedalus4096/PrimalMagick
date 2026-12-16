@@ -1345,7 +1345,7 @@ public class ResearchEntries {
                 .stage().recipe(ItemsPM.RITUAL_ALTAR.get()).recipe(ItemsPM.OFFERING_PEDESTAL.get()).end()
                 .build());
         register(context, EXPERT_RITUAL, key -> ResearchEntry.builder(key).discipline(discipline).tier(ResearchTiers.EXPERT).icon(ICON_RITUAL).parent(RITUAL_CANDLES).parent(INCENSE_BRAZIER)
-                .stage().requiredExpertise(discipline, ResearchTiers.EXPERT).end()
+                .stage().requiredExpertise(discipline, ResearchTiers.EXPERT).requiredCraft(ItemsPM.MANAFRUIT.get()).end()
                 .stage().end()
                 .build());
         register(context, MASTER_RITUAL, key -> ResearchEntry.builder(key).discipline(discipline).tier(ResearchTiers.MASTER).icon(ICON_RITUAL).parent(RITUAL_LECTERN).parent(RITUAL_BELL)

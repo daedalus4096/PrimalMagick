@@ -8,6 +8,7 @@ import com.verdantartifice.primalmagick.common.blocks.rituals.SaltTrailBlock;
 import com.verdantartifice.primalmagick.common.blockstates.properties.SaltSide;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.crafting.BlockIngredient;
+import com.verdantartifice.primalmagick.common.crafting.FakeInventory;
 import com.verdantartifice.primalmagick.common.crafting.IRitualRecipe;
 import com.verdantartifice.primalmagick.common.crafting.RecipeTypesPM;
 import com.verdantartifice.primalmagick.common.effects.EffectsPM;
@@ -489,6 +490,7 @@ public abstract class RitualAltarTileEntity extends AbstractTileSidedInventoryPM
                 Player activePlayer = this.getActivePlayer();
                 if (activePlayer != null) {
                     activePlayer.sendSystemMessage(Component.translatable("ritual.primalmagick.info.complete"));
+                    Services.EVENTS.firePlayerCraftingEvent(activePlayer, outputStack, new FakeInventory(1));
                     StatsManager.incrementValue(activePlayer, StatsPM.RITUALS_COMPLETED);
                     StatsManager.incrementValue(activePlayer, StatsPM.CRAFTED_RITUAL, outputStack.getCount());
                     ExpertiseManager.awardExpertise(activePlayer, recipeHolder);

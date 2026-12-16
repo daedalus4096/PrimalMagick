@@ -8,6 +8,7 @@ v7.0.1
     * Flying animals are now conjured by casting the spell into the air
     * Updated the list of conjurable animals to include more recent additions
 * Allowed Spelltomes to be placed on Chiseled and Carved Bookshelves
+* Made crafting a Manafruit a requirement to unlock Expert Ritual Magick
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 
