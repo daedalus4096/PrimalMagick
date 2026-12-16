@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:cat",
+  "weights": {
+    "land": 5.0
+  }
+}

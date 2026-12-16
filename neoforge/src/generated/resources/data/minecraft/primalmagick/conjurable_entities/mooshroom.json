@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:mooshroom",
+  "weights": {
+    "land": 1.0
+  }
+}

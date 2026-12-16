@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:bat",
+  "weights": {
+    "air": 10.0
+  }
+}

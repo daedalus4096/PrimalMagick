@@ -1,0 +1,7 @@
+{
+  "entityType": "minecraft:chicken",
+  "weights": {
+    "air": 2.0,
+    "land": 10.0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:rabbit",
+  "weights": {
+    "land": 5.0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:bee",
+  "weights": {
+    "air": 5.0
+  }
+}
