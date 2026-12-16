@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:nautilus",
+  "weights": {
+    "water": 2.0
+  }
+}

@@ -22,7 +22,6 @@ public class ModLifecycleEvents {
             PlayPacketRegistration.registerMessages();
             Services.NETWORK.registerConfigMessages();
 
-            InitRecipes.initWandTransforms();
             InitRecipes.initCompostables();
             InitAttunements.initAttunementAttributeModifiers();
             InitResearch.initResearch();

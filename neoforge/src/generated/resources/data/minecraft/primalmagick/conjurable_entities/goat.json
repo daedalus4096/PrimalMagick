@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:goat",
+  "weights": {
+    "land": 5.0
+  }
+}

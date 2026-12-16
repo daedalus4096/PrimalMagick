@@ -2092,7 +2092,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.spellPayload(HealingSpellPayload.TYPE).name("Healing").defaultName("Healing").detailTooltip("Healing (%1$s health)").build();
         this.spellPayload(PolymorphWolfSpellPayload.TYPE).name("Polymorph").defaultName("Morphing").detailTooltip("Polymorph (%1$s sec)").build();
         this.spellPayload(PolymorphSheepSpellPayload.TYPE).name("Polymorph: Sheep").defaultName("Sheeping").detailTooltip("Polymorph (%1$s sec)").build();
-        this.spellPayload(ConjureAnimalSpellPayload.TYPE).name("Conjure Animal").defaultName("Beast").build();
+        this.spellPayload(ConjureAnimalSpellPayload.TYPE).name("Conjure Animal").defaultName("Beast").detailTooltip("Conjure Animal (x%1$s)").build();
         this.spellPayload(ConjureLavaSpellPayload.TYPE).name("Conjure Lava").defaultName("Lava").build();
         this.spellPayload(DrainSoulSpellPayload.TYPE).name("Drain Soul").defaultName("Soul-Draining").detailTooltip("Drain Soul (%1$s sec)").build();
         this.spellPayload(TeleportSpellPayload.TYPE).name("Teleport").defaultName("Teleport").build();
@@ -2117,6 +2117,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.spellProperty("forks").name("Forks").build();
         this.spellProperty("precision").name("Precision").build();
         this.spellProperty("silk_touch").name("Silk Touch").build();
+        this.spellProperty("quantity").name("Quantity").build();
 
         // Generate other spell localizations
         this.add("spells.primalmagick.default_name_format.mods.0", "%2$s %1$s");

@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:panda",
+  "weights": {
+    "land": 1.0
+  }
+}

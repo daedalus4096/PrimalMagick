@@ -1,6 +1,12 @@
 v7.0.1
 ------
 * Added the ability to bookmark topics in the Grimoire, for easier navigation
+* Made wand transform recipes configurable by datapack
+* Revamped the Conjure Animal spell payload
+    * Conjurable entities and their weights are now datapackable
+    * Added Quantity payload property to allow summoning more than one of the same animal type at a time
+    * Flying animals are now conjured by casting the spell into the air
+    * Updated the list of conjurable animals to include more recent additions
 
 v7.0.0-beta
 -----------

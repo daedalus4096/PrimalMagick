@@ -1,0 +1,14 @@
+{
+  "requirement": {
+    "requirement_type": "primalmagick:research",
+    "rootKey": {
+      "key_type": "primalmagick:research_stage",
+      "rootKey": "primalmagick:first_steps",
+      "stage": 1
+    }
+  },
+  "result": {
+    "id": "primalmagick:arcane_workbench"
+  },
+  "target": "#c:player_workstations/crafting_tables"
+}

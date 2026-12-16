@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:tropical_fish",
+  "weights": {
+    "water": 10.0
+  }
+}

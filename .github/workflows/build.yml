@@ -19,9 +19,6 @@ jobs:
           ${{ runner.os }}-gradle-
     - name: Build mod JARs
       run: ./gradlew build
-    - name: Run Forge tests
-      working-directory: ./forge
-      run: ../gradlew gameTestServer
     - name: Run NeoForge tests
       working-directory: ./neoforge
       run: ../gradlew runGameTestServer

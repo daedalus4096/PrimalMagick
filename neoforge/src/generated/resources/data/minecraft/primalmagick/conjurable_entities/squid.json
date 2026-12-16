@@ -1,0 +1,6 @@
+{
+  "entityType": "minecraft:squid",
+  "weights": {
+    "water": 5.0
+  }
+}

@@ -1,6 +1,7 @@
 package com.verdantartifice.primalmagick.datagen;
 
 import com.verdantartifice.primalmagick.Constants;
+import com.verdantartifice.primalmagick.common.misc.ConjurableEntities;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.runes.RuneEnchantmentDefinitions;
 import net.minecraft.core.HolderLookup;
@@ -20,6 +21,7 @@ import java.util.concurrent.CompletableFuture;
  */
 public class DualRegistryDataGeneratorNeoforge extends DatapackBuiltinEntriesProvider {
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
+            .add(RegistryKeysPM.CONJURABLE_ENTITIES, ConjurableEntities::bootstrap)
             .add(RegistryKeysPM.RUNE_ENCHANTMENT_DEFINITIONS, RuneEnchantmentDefinitions::bootstrap);
 
     // Use addProviders() instead

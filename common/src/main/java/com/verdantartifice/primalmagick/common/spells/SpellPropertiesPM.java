@@ -26,6 +26,7 @@ public class SpellPropertiesPM {
     public static final IRegistryItem<SpellProperty, SpellProperty> HASTE = register("haste", id -> new SpellProperty(id, "spells.primalmagick.property.haste", 1, 5));
     public static final IRegistryItem<SpellProperty, SpellProperty> RANGE = register("range", id -> new SpellProperty(id, "spells.primalmagick.property.range", 1, 5));
     public static final IRegistryItem<SpellProperty, SpellProperty> SILK_TOUCH = register("silk_touch", id -> new SpellProperty(id, "spells.primalmagick.property.silk_touch", 0, 1));
+    public static final IRegistryItem<SpellProperty, SpellProperty> QUANTITY = register("quantity", id -> new SpellProperty(id, "spells.primalmagick.property.quantity", 1, 5));
     
     protected static IRegistryItem<SpellProperty, SpellProperty> register(String id, Function<Identifier, SpellProperty> propertySupplier) {
         return Services.SPELL_PROPERTIES_REGISTRY.register(id, () -> propertySupplier.apply(ResourceUtils.loc(id)));
