@@ -16,6 +16,7 @@ import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class PlayerKnowledgeTests extends AbstractBaseTest {
@@ -180,7 +181,7 @@ public class PlayerKnowledgeTests extends AbstractBaseTest {
 
     public static void player_knowledge_get_set_last_research_topic(GameTestHelper helper) {
         var knowledge = new PlayerKnowledge();
-        var topic = new EntryResearchTopic(DEFAULT_RESEARCH_KEY, 0);
+        var topic = new EntryResearchTopic(DEFAULT_RESEARCH_KEY, 0, Optional.empty());
         assertValueEqual(helper, knowledge.getLastResearchTopic(), MainIndexResearchTopic.INSTANCE, "Pre-set last research topic");
         knowledge.setLastResearchTopic(topic);
         assertValueEqual(helper, knowledge.getLastResearchTopic(), topic, "Post-set last research topic");
@@ -189,7 +190,7 @@ public class PlayerKnowledgeTests extends AbstractBaseTest {
 
     public static void player_knowledge_get_set_research_topic_history(GameTestHelper helper) {
         var knowledge = new PlayerKnowledge();
-        var topic = new EntryResearchTopic(DEFAULT_RESEARCH_KEY, 0);
+        var topic = new EntryResearchTopic(DEFAULT_RESEARCH_KEY, 0, Optional.empty());
         assertValueEqual(helper, knowledge.getResearchTopicHistory(), List.of(), "Pre-set research topic history");
         knowledge.setResearchTopicHistory(List.of(MainIndexResearchTopic.INSTANCE));
         assertValueEqual(helper, knowledge.getResearchTopicHistory(), List.of(MainIndexResearchTopic.INSTANCE), "Post-set 1 research topic history");
@@ -200,7 +201,7 @@ public class PlayerKnowledgeTests extends AbstractBaseTest {
 
     private static PlayerKnowledge createTestPlayerKnowledge(GameTestHelper helper) {
         var project = createTestProject(helper);
-        var topic = new EntryResearchTopic(DEFAULT_RESEARCH_KEY, 0);
+        var topic = new EntryResearchTopic(DEFAULT_RESEARCH_KEY, 0, Optional.empty());
 
         // Populate knowledge capability
         var retVal = new PlayerKnowledge();

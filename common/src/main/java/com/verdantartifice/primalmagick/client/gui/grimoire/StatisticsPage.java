@@ -1,6 +1,8 @@
 package com.verdantartifice.primalmagick.client.gui.grimoire;
 
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.topics.OtherResearchTopic;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -9,6 +11,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Grimoire page showing the player's mod-relevant statistics (e.g. the number of times they cast
@@ -17,7 +20,7 @@ import java.util.List;
  * @author Daedalus4096
  */
 public class StatisticsPage extends AbstractPage {
-    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("stats", 0);
+    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("stats", 0, Optional.of(IconDefinition.of(ItemsPM.THEORY_NOTES.get())));
     
     protected List<IPageElement> contents = new ArrayList<>();
     protected boolean firstPage;

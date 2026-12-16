@@ -33,7 +33,7 @@ public class RuneEnchantmentButton extends AbstractTopicButton {
         public void onPress(Button button) {
             if (button instanceof RuneEnchantmentButton greb) {
                 // Set the new grimoire topic and open a new screen for it
-                greb.getScreen().gotoTopic(new EnchantmentResearchTopic(greb.getEnchantment(), 0));
+                greb.getScreen().gotoTopic(new EnchantmentResearchTopic(greb.getEnchantment(), 0, Minecraft.getInstance().level.registryAccess()));
             }
         }
     }

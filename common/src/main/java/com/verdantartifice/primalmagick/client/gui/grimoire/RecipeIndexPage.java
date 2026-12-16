@@ -2,6 +2,8 @@ package com.verdantartifice.primalmagick.client.gui.grimoire;
 
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.RecipeEntryButton;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.topics.OtherResearchTopic;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -29,7 +31,7 @@ import java.util.Optional;
  * @author Daedalus4096
  */
 public class RecipeIndexPage extends AbstractPage {
-    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("recipe_index", 0);
+    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("recipe_index", 0, Optional.of(IconDefinition.of(ItemsPM.ARCANE_WORKBENCH.get())));
     protected static final Component SEARCH_HINT = (Component.translatable("gui.recipebook.search_hint")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY);
     protected static final Logger LOGGER = LogManager.getLogger();
     

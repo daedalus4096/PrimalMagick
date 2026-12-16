@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.client.gui.widgets.grimoire;
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.research.topics.LanguageResearchTopic;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,7 @@ public class LinguisticsButton extends AbstractTopicButton {
         public void onPress(Button button) {
             if (button instanceof LinguisticsButton gab) {
                 // Set the new grimoire topic and open a new screen for it
-                gab.getScreen().gotoTopic(new LanguageResearchTopic(gab.getLanguage().key(), 0));
+                gab.getScreen().gotoTopic(new LanguageResearchTopic(gab.getLanguage().key(), 0, Minecraft.getInstance().level.registryAccess()));
             }
         }
     }

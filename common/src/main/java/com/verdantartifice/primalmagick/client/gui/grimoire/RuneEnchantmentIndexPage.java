@@ -2,7 +2,9 @@ package com.verdantartifice.primalmagick.client.gui.grimoire;
 
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.RuneEnchantmentButton;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.topics.OtherResearchTopic;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -12,6 +14,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Grimoire page showing the list of discovered rune enchantments.
@@ -19,7 +22,8 @@ import java.util.List;
  * @author Daedalus4096
  */
 public class RuneEnchantmentIndexPage extends AbstractPage {
-    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("rune_enchantments", 0);
+    // FIXME Get the icon location from the discipline somehow
+    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("rune_enchantments", 0, Optional.of(IconDefinition.of(ResourceUtils.loc("textures/gui/sprites/research/discipline_runeworking.png"))));
 
     protected List<Holder<Enchantment>> contents = new ArrayList<>();
     protected boolean firstPage;

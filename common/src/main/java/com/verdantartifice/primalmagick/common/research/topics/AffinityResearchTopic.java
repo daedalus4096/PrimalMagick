@@ -3,10 +3,13 @@ package com.verdantartifice.primalmagick.common.research.topics;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+
+import java.util.Optional;
 
 public class AffinityResearchTopic extends AbstractResearchTopic<AffinityResearchTopic> {
     public static final MapCodec<AffinityResearchTopic> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -22,7 +25,7 @@ public class AffinityResearchTopic extends AbstractResearchTopic<AffinityResearc
     protected final Source source;
 
     public AffinityResearchTopic(Source source, int page) {
-        super(page);
+        super(page, Optional.of(IconDefinition.of(source.getImage().withPrefix("textures/").withSuffix(".png"))));
         this.source = source;
     }
 

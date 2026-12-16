@@ -1,7 +1,9 @@
 package com.verdantartifice.primalmagick.client.gui.grimoire;
 
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
+import com.verdantartifice.primalmagick.common.misc.IconDefinition;
 import com.verdantartifice.primalmagick.common.research.topics.OtherResearchTopic;
+import com.verdantartifice.primalmagick.common.sources.Source;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
@@ -10,6 +12,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Grimoire page showing the page elements for a game hint.
@@ -17,7 +20,7 @@ import java.util.List;
  * @author Daedalus4096
  */
 public class TipsPage extends AbstractPage {
-    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("tips", 0);
+    public static final OtherResearchTopic TOPIC = new OtherResearchTopic("tips", 0, Optional.of(IconDefinition.of(Source.getUnknownImage().withPrefix("textures/").withSuffix(".png"))));
 
     protected final List<IPageElement> contents = new ArrayList<>();
     protected final boolean firstPage;
