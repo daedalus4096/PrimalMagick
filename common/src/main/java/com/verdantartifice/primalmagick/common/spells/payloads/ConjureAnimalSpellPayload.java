@@ -2,6 +2,8 @@ package com.verdantartifice.primalmagick.common.spells.payloads;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.MapCodec;
+import com.verdantartifice.primalmagick.common.misc.ConjurableEntities;
+import com.verdantartifice.primalmagick.common.misc.ConjurableEntity;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.research.requirements.AbstractRequirement;
@@ -10,17 +12,21 @@ import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
 import com.verdantartifice.primalmagick.common.util.RayTraceUtils;
 import com.verdantartifice.primalmagick.common.util.WeightedRandomBag;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Util;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -35,6 +41,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 /**
  * Definition for an animal conjuration spell.  Spawns a random passive animal at the target location.
@@ -52,37 +59,8 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
     public static final String TYPE = "conjure_animal";
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_ANIMAL));
     
-    // TODO Datapack-ify animal conjuration data?
     // TODO Add quantity property to allow summoning more than one animal?
-    protected static final WeightedRandomBag<EntityType<?>> LAND_ANIMALS = Util.make(new WeightedRandomBag<>(), bag -> {
-        bag.add(EntityType.ARMADILLO, 2);
-        bag.add(EntityType.BAT, 2);
-        bag.add(EntityType.CAT, 5);
-        bag.add(EntityType.CHICKEN, 10);
-        bag.add(EntityType.COW, 10);
-        bag.add(EntityType.DONKEY, 2);
-        bag.add(EntityType.FOX, 5);
-        bag.add(EntityType.GOAT, 5);
-        bag.add(EntityType.HORSE, 2);
-        bag.add(EntityType.MOOSHROOM, 1);
-        bag.add(EntityType.OCELOT, 5);
-        bag.add(EntityType.PARROT, 2);
-        bag.add(EntityType.PIG, 10);
-        bag.add(EntityType.RABBIT, 5);
-        bag.add(EntityType.SHEEP, 10);
-        bag.add(EntityType.TURTLE, 5);
-    });
-    protected static final WeightedRandomBag<EntityType<?>> WATER_ANIMALS = Util.make(new WeightedRandomBag<>(), bag -> {
-        bag.add(EntityType.AXOLOTL, 2);
-        bag.add(EntityType.COD, 10);
-        bag.add(EntityType.GLOW_SQUID, 2);
-        bag.add(EntityType.PUFFERFISH, 10);
-        bag.add(EntityType.SALMON, 10);
-        bag.add(EntityType.SQUID, 5);
-        bag.add(EntityType.TROPICAL_FISH, 10);
-        bag.add(EntityType.TURTLE, 5);
-    });
-    
+
     public static AbstractRequirement<?> getRequirement() {
         return REQUIREMENT;
     }
@@ -98,32 +76,46 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
 
     @Override
     protected List<SpellProperty> getPropertiesInner() {
-        return ImmutableList.of();
+        return ImmutableList.of(SpellPropertiesPM.QUANTITY.get());
     }
 
     @Override
     public void execute(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource, Entity projectileEntity) {
-        if (burstPoint != null) {
-            // Do nothing if this is a burst spell
+        int count = this.getQuantity(spell, spellSource, caster, world.registryAccess());
+        if (burstPoint != null || target == null) {
+            // Do nothing if this is a burst spell or the hit result is bad
             return;
+        } else if (target.getType() == HitResult.Type.MISS) {
+            this.placeRandomAnimals(world, BlockPos.containing(target.getLocation()), true, count);
         } else if (target.getType() == HitResult.Type.BLOCK) {
-            this.placeRandomAnimal(world, (BlockHitResult)target);
+            this.placeRandomAnimals(world, (BlockHitResult)target, count);
         } else if (target.getType() == HitResult.Type.ENTITY) {
             BlockHitResult blockHitResult = RayTraceUtils.getBlockResultFromEntityResult((EntityHitResult)target);
             if (blockHitResult != null) {
-                this.placeRandomAnimal(world, blockHitResult);
+                this.placeRandomAnimals(world, blockHitResult, count);
             }
         }
     }
     
-    protected void placeRandomAnimal(Level world, BlockHitResult blockTarget) {
+    protected void placeRandomAnimals(Level world, BlockHitResult blockTarget, int count) {
         BlockPos pos = blockTarget.getBlockPos().relative(blockTarget.getDirection());
-        FluidState state = world.getFluidState(pos);
-        
-        // Get a random entity type for either land or water, depending on the fluid state of the target location
-        EntityType<?> entityType = state.is(FluidTags.WATER) ? WATER_ANIMALS.getRandom(world.getRandom()) : LAND_ANIMALS.getRandom(world.getRandom());
+        this.placeRandomAnimals(world, pos, false, count);
+    }
+
+    protected void placeRandomAnimals(Level world, BlockPos targetPos, boolean isMiss, int count) {
+        // Get a random entity type for land, water, or air, depending on the fluid state of the target location and whether the hit result was a miss
+        FluidState state = world.getFluidState(targetPos);
+        ConjurableEntity.Terrain terrain = state.is(FluidTags.WATER) ? ConjurableEntity.Terrain.WATER : (isMiss ? ConjurableEntity.Terrain.AIR : ConjurableEntity.Terrain.LAND);
+        WeightedRandomBag<EntityType<?>> bag = ConjurableEntities.getEntitiesForTerrain(world.registryAccess(), terrain);
+        EntityType<?> entityType = bag.getRandom(world.getRandom());
+        for (int index = 0; index < count; index++) {
+            this.placeAnimal(world, targetPos, entityType);
+        }
+    }
+
+    protected void placeAnimal(Level world, BlockPos targetPos, EntityType<?> entityType) {
         if (entityType != null && world instanceof ServerLevel serverWorld) {
-            entityType.spawn(serverWorld, null, null, pos, EntitySpawnReason.MOB_SUMMONED, false, false);
+            entityType.spawn(serverWorld, null, null, targetPos, EntitySpawnReason.MOB_SUMMONED, false, false);
         }
     }
 
@@ -135,7 +127,8 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
 
     @Override
     public int getBaseManaCost(SpellPropertyConfiguration properties) {
-        return 100;
+        int quantity = properties.get(SpellPropertiesPM.QUANTITY.get());
+        return Mth.floor(100 * IntStream.range(0, quantity).mapToDouble(i -> Math.pow(0.9D, i)).sum());
     }
 
     @Override
@@ -146,5 +139,14 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
     @Override
     protected String getPayloadType() {
         return TYPE;
+    }
+
+    protected int getQuantity(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return this.getModdedPropertyValue(SpellPropertiesPM.QUANTITY.get(), spell, sourceComponents, caster, registries);
+    }
+
+    @Override
+    public Component getDetailTooltip(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {
+        return Component.translatable("spells.primalmagick.payload." + this.getPayloadType() + ".detail_tooltip", this.getQuantity(spell, sourceComponents, caster, registries));
     }
 }

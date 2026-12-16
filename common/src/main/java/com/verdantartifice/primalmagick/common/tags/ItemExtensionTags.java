@@ -6,12 +6,13 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 /**
- * Collection of custom-defined Forge extension item tags.  Used to determine tag contents and for
+ * Collection of custom-defined item tags for compatibility with other mods/loaders.  Used to determine tag contents and for
  * data file generation.
  * 
  * @author Daedalus4096
  */
 public class ItemExtensionTags {
+    // Forge/Neoforge common material tags
     public static final TagKey<Item> DUSTS_IRON = tag("dusts/iron");
     public static final TagKey<Item> DUSTS_GOLD = tag("dusts/gold");
     public static final TagKey<Item> DUSTS_COPPER = tag("dusts/copper");
@@ -36,7 +37,14 @@ public class ItemExtensionTags {
     public static final TagKey<Item> RAW_MATERIALS_SILVER = tag("raw_materials/silver");
     public static final TagKey<Item> RAW_MATERIALS_URANIUM = tag("raw_materials/uranium");
 
+    // Diegesis wand transform compatibility tag
+    public static final TagKey<Item> DIEGESIS_NEVER_OPENS_STATIONS = tag("diegesis", "never_opens_stations");
+
     private static TagKey<Item> tag(String name) {
-        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", name));
+        return tag("c", name);
+    }
+
+    private static TagKey<Item> tag(String namespace, String id) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(namespace, id));
     }
 }

@@ -5,6 +5,7 @@ import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.Culture;
 import com.verdantartifice.primalmagick.common.crafting.WandTransform;
+import com.verdantartifice.primalmagick.common.misc.ConjurableEntity;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.research.ResearchDiscipline;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
@@ -31,6 +32,7 @@ public class RegistryEvents {
         registrar.register(RegistryKeysPM.CULTURES, Culture.DIRECT_CODEC, Culture.NETWORK_CODEC);
         registrar.register(RegistryKeysPM.TIPS, TipDefinition.codec(), TipDefinition.codec());
         registrar.register(RegistryKeysPM.WAND_TRANSFORMS, WandTransform.codec(), WandTransform.codec());
+        registrar.register(RegistryKeysPM.CONJURABLE_ENTITIES, ConjurableEntity.CODEC, ConjurableEntity.CODEC);
     }
 
     public interface SyncedDataPackRegistrar {

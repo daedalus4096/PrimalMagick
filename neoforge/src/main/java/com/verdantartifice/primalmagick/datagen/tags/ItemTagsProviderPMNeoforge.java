@@ -105,6 +105,9 @@ public class ItemTagsProviderPMNeoforge extends IntrinsicHolderTagsProvider<Item
         this.tag(ItemExtensionTags.NUGGETS_QUARTZ).add(ItemsPM.QUARTZ_NUGGET.get());
         this.tag(ItemExtensionTags.ORES_ROCK_SALT).add(ItemsPM.ROCK_SALT_ORE.get());
 
+        // Add entries to compatibility tags for other mods
+        this.tag(ItemExtensionTags.DIEGESIS_NEVER_OPENS_STATIONS).add(ItemsPM.MUNDANE_WAND.get(), ItemsPM.MODULAR_WAND.get(), ItemsPM.MODULAR_STAFF.get());
+
         // Create custom tags
         this.tag(ItemTagsPM.ANALYSIS_TABLE_FORBIDDEN).add(Items.DRAGON_EGG, ItemsPM.HALLOWED_ORB.get());
         this.tag(ItemTagsPM.COLORED_SHULKER_BOXES).add(Items.BLACK_SHULKER_BOX, Items.BLUE_SHULKER_BOX, Items.BROWN_SHULKER_BOX, Items.CYAN_SHULKER_BOX, Items.GRAY_SHULKER_BOX, Items.GREEN_SHULKER_BOX, Items.LIGHT_BLUE_SHULKER_BOX, Items.LIGHT_GRAY_SHULKER_BOX, Items.LIME_SHULKER_BOX, Items.MAGENTA_SHULKER_BOX, Items.ORANGE_SHULKER_BOX, Items.PINK_SHULKER_BOX, Items.PURPLE_SHULKER_BOX, Items.RED_SHULKER_BOX, Items.WHITE_SHULKER_BOX, Items.YELLOW_SHULKER_BOX);
