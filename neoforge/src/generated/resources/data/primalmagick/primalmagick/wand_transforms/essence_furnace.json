@@ -1,0 +1,14 @@
+{
+  "requirement": {
+    "requirement_type": "primalmagick:research",
+    "rootKey": {
+      "key_type": "primalmagick:research_stage",
+      "rootKey": "primalmagick:basic_alchemy",
+      "stage": 1
+    }
+  },
+  "result": {
+    "id": "primalmagick:essence_furnace"
+  },
+  "target": "#c:player_workstations/furnaces"
+}

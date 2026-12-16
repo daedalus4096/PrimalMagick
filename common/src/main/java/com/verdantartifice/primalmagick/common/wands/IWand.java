@@ -88,7 +88,7 @@ public interface IWand extends IManaContainer {
         }
 
         // Otherwise, see if the mouseover target is a valid target for wand transformation
-        for (IWandTransform transform : WandTransforms.getAll()) {
+        for (IWandTransform transform : WandTransforms.getAll(world.registryAccess())) {
             if (transform.isValid(context.getLevel(), context.getPlayer(), context.getClickedPos())) {
                 if (!context.getPlayer().mayUseItemAt(context.getClickedPos(), context.getClickedFace(), context.getItemInHand())) {
                     return InteractionResult.FAIL;

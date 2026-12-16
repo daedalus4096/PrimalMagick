@@ -1,5 +1,6 @@
 v7.0.1
 ------
+* Made wand transform recipes configurable by datapack
 * Revamped the Conjure Animal spell payload
     * Conjurable entities and their weights are now datapackable
     * Added Quantity payload property to allow summoning more than one of the same animal type at a time

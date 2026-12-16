@@ -99,7 +99,7 @@ public abstract class AbstractWandItem extends Item implements IWand {
             if (level.getBlockState(pos).getBlock() instanceof IInteractWithWand || level.getBlockEntity(pos) instanceof IInteractWithWand) {
                 return true;
             }
-            return WandTransforms.getAll().stream().anyMatch(t -> t.isValid(level, player, pos));
+            return WandTransforms.getAll(level.registryAccess()).stream().anyMatch(t -> t.isValid(level, player, pos));
         } else {
             return false;
         }
@@ -145,7 +145,7 @@ public abstract class AbstractWandItem extends Item implements IWand {
                 Vec3 playerPos = player.position().add(0.0D, player.getEyeHeight() / 2.0D, 0.0D);
                 wandable.onWandUseTick(stack, level, player, playerPos, count);
             } else if (wandPos != null) {
-                for (IWandTransform transform : WandTransforms.getAll()) {
+                for (IWandTransform transform : WandTransforms.getAll(level.registryAccess())) {
                     if (transform.isValid(level, player, wandPos)) {
                         if (level.isClientSide()) {
                             // Trigger visual effects during channel
@@ -171,7 +171,7 @@ public abstract class AbstractWandItem extends Item implements IWand {
         // Give a hint the first time the player aborts a wand transform early
         BlockPos wandPos = this.getPositionInUse(stack);
         if (wandPos != null && !worldIn.isClientSide() && entityLiving instanceof Player player && !WAND_TRANSFORM_HINT_KEY.isKnownBy(player)) {
-            for (IWandTransform transform : WandTransforms.getAll()) {
+            for (IWandTransform transform : WandTransforms.getAll(worldIn.registryAccess())) {
                 if (transform.isValid(worldIn, player, wandPos) && this.getUseDuration(stack, entityLiving) - timeLeft < WandTransforms.CHANNEL_DURATION) {
                     ResearchManager.completeResearch(player, WAND_TRANSFORM_HINT_KEY);
                     player.sendSystemMessage(Component.translatable("event.primalmagick.wand_transform_hint").withStyle(ChatFormatting.GREEN));
