@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.platform.services;
 
+import com.verdantartifice.primalmagick.common.rituals.InstabilityDifficulty;
 import com.verdantartifice.primalmagick.common.theorycrafting.TheorycraftSpeed;
 
 public interface IConfigService {
@@ -66,4 +67,11 @@ public interface IConfigService {
      * @return the progress rate modifier for Research Table theory yields
      */
     TheorycraftSpeed theorycraftSpeed();
+
+    /**
+     * Get the difficulty modifier for ritual instability
+     *
+     * @return the difficulty modifier for ritual instability
+     */
+    InstabilityDifficulty instabilityDifficulty();
 }

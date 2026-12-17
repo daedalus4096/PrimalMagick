@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.config;
 
+import com.verdantartifice.primalmagick.common.rituals.InstabilityDifficulty;
 import com.verdantartifice.primalmagick.common.theorycrafting.TheorycraftSpeed;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -29,6 +30,7 @@ public class ConfigNeoforge {
     public static ModConfigSpec.BooleanValue ENABLE_MANA_NETWORKING;
     public static ModConfigSpec.BooleanValue SHOW_UNSCANNED_AFFINITIES;
     public static ModConfigSpec.EnumValue<TheorycraftSpeed> THEORYCRAFT_SPEED;
+    public static ModConfigSpec.EnumValue<InstabilityDifficulty> INSTABILITY_DIFFICULTY;
     
     static {
         buildCommonConfigSpec();
@@ -46,6 +48,14 @@ public class ConfigNeoforge {
         builder.comment("Misc settings").push(CATEGORY_MISC);
         SHOW_UNSCANNED_AFFINITIES = builder.comment("Show affinities of blocks and items even without scanning them").define("showUnscannedAffinities", false);
         THEORYCRAFT_SPEED = builder.comment("Progress rate modifier for Research Table theory yields").defineEnum("theorycraftSpeed", TheorycraftSpeed.NORMAL);
+        INSTABILITY_DIFFICULTY = builder.comment(
+                "Difficulty modifier for instability generated during rituals",
+                " * Scaling: automatically selects an instability rating based on world difficulty",
+                " * Stable: No instability is generated, intended for Peaceful difficulty",
+                " * Forgiving: Instability generated reduced by 50%, intended for Easy difficulty",
+                " * Default: Instability generated at normal rate as defined by ritual, intended for Normal difficulty",
+                " * Unforgiving: Instability generated increased by 50%, intended for Hard difficulty"
+        ).defineEnum("instabilityDifficulty", InstabilityDifficulty.SCALING);
         builder.pop();
         
         COMMON_CONFIG_SPEC = builder.build();

@@ -10,6 +10,7 @@ v7.0.1
 * Allowed Spelltomes to be placed on Chiseled and Carved Bookshelves
 * Made crafting a Manafruit a requirement to unlock Expert Ritual Magick
 * Made wand transforms no longer activate while the player has an active spell ready to cast
+* Added a config option to adjust the challenge posed by ritual instability; defaults to scaling with world difficulty
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 * Fixed a bug where the spell selection screen could be shown for Mundane Wands

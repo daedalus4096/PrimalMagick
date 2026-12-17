@@ -1,6 +1,7 @@
 package com.verdantartifice.primalmagick.platform;
 
 import com.verdantartifice.primalmagick.common.config.ConfigNeoforge;
+import com.verdantartifice.primalmagick.common.rituals.InstabilityDifficulty;
 import com.verdantartifice.primalmagick.common.theorycrafting.TheorycraftSpeed;
 import com.verdantartifice.primalmagick.platform.services.IConfigService;
 
@@ -53,5 +54,10 @@ public class ConfigServiceNeoforge implements IConfigService {
     @Override
     public TheorycraftSpeed theorycraftSpeed() {
         return ConfigNeoforge.THEORYCRAFT_SPEED.get();
+    }
+
+    @Override
+    public InstabilityDifficulty instabilityDifficulty() {
+        return ConfigNeoforge.INSTABILITY_DIFFICULTY.get();
     }
 }

@@ -866,7 +866,7 @@ public abstract class RitualAltarTileEntity extends AbstractTileSidedInventoryPM
     }
     
     protected void addStability(float delta) {
-        this.stability = Mth.clamp(this.stability + delta, MIN_STABILITY, MAX_STABILITY);
+        this.stability = Mth.clamp(this.stability + Services.CONFIG.instabilityDifficulty().getModifiedDelta(delta, this.level), MIN_STABILITY, MAX_STABILITY);
     }
 
     public float calculateStabilityDelta() {
