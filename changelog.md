@@ -9,6 +9,7 @@ v7.0.1
     * Updated the list of conjurable animals to include more recent additions
 * Allowed Spelltomes to be placed on Chiseled and Carved Bookshelves
 * Made crafting a Manafruit a requirement to unlock Expert Ritual Magick
+* Made wand transforms no longer activate while the player has an active spell ready to cast
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 * Fixed a bug where the spell selection screen could be shown for Mundane Wands

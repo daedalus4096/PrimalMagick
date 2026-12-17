@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.wands;
 
 import com.verdantartifice.primalmagick.common.crafting.IWandTransform;
 import com.verdantartifice.primalmagick.common.crafting.WandTransforms;
+import com.verdantartifice.primalmagick.common.spells.SpellManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -83,24 +84,27 @@ public interface IWand extends IManaContainer {
 
         // If the mouseover target is a wand-sensitive tile entity, trigger that initial interaction
         BlockEntity tile = context.getLevel().getBlockEntity(context.getClickedPos());
-        if (tile != null && tile instanceof IInteractWithWand wandable) {
+        if (tile instanceof IInteractWithWand wandable) {
             return wandable.onWandRightClick(context.getItemInHand(), context.getLevel(), context.getPlayer(), context.getClickedPos(), context.getClickedFace());
         }
 
-        // Otherwise, see if the mouseover target is a valid target for wand transformation
-        for (IWandTransform transform : WandTransforms.getAll(world.registryAccess())) {
-            if (transform.isValid(context.getLevel(), context.getPlayer(), context.getClickedPos())) {
-                if (!context.getPlayer().mayUseItemAt(context.getClickedPos(), context.getClickedFace(), context.getItemInHand())) {
+        // Otherwise, see if the mouseover target is a valid target for wand transformation, but only if the player has
+        // no spell selected to cast
+        if (SpellManager.getActiveSpell(context.getPlayer().getMainHandItem(), context.getPlayer().getOffhandItem()) == null) {
+            for (IWandTransform transform : WandTransforms.getAll(world.registryAccess())) {
+                if (transform.isValid(context.getLevel(), context.getPlayer(), context.getClickedPos())) {
+                    if (!context.getPlayer().mayUseItemAt(context.getClickedPos(), context.getClickedFace(), context.getItemInHand())) {
+                        return InteractionResult.FAIL;
+                    } else {
+                        // If so, save its position for future channeling
+                        this.setPositionInUse(stack, context.getClickedPos());
+                        return InteractionResult.SUCCESS;
+                    }
+                } else if (transform.isSimilar(context.getLevel(), context.getPlayer(), context.getClickedPos())) {
+                    // If the target is not valid for the transform, but is similar to one, show the player a warning message
+                    transform.showSimilarityWarning(context.getLevel(), context.getPlayer(), context.getClickedPos());
                     return InteractionResult.FAIL;
-                } else {
-                    // If so, save its position for future channeling
-                    this.setPositionInUse(stack, context.getClickedPos());
-                    return InteractionResult.SUCCESS;
                 }
-            } else if (transform.isSimilar(context.getLevel(), context.getPlayer(), context.getClickedPos())) {
-                // If the target is not valid for the transform, but is similar to one, show the player a warning message
-                transform.showSimilarityWarning(context.getLevel(), context.getPlayer(), context.getClickedPos());
-                return InteractionResult.FAIL;
             }
         }
         return InteractionResult.PASS;
