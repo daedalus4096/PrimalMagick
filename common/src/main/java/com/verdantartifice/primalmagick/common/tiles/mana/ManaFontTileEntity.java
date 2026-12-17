@@ -49,8 +49,10 @@ import java.util.List;
  */
 public class ManaFontTileEntity extends AbstractTilePM implements IInteractWithWand, IManaSupplier, ITieredDeviceBlockEntity {
     protected static final Logger LOGGER = LogUtils.getLogger();
+    protected static final int MAX_RECHARGE_DELAY = 10;
 
     protected int ticksExisted = 0;
+    protected int rechargeDelay = 0;
     protected int mana;
     
     public ManaFontTileEntity(BlockPos pos, BlockState state) {
@@ -62,12 +64,14 @@ public class ManaFontTileEntity extends AbstractTilePM implements IInteractWithW
     protected void loadAdditional(@NotNull ValueInput input) {
         super.loadAdditional(input);
         this.mana = input.getIntOr("mana", 0);
+        this.rechargeDelay = input.getIntOr("delay", 0);
     }
     
     @Override
     protected void saveAdditional(@NotNull ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("mana", this.mana);
+        output.putInt("delay", this.rechargeDelay);
     }
 
     @Override
@@ -138,6 +142,7 @@ public class ManaFontTileEntity extends AbstractTilePM implements IInteractWithW
                     int leftover = ManaManager.addMana(player, wandStack, source, tap);
                     if (leftover < tap) {
                         this.mana -= (tap - leftover);
+                        this.rechargeDelay = MAX_RECHARGE_DELAY; // Delay recharging by a short amount to prevent visual stutter while siphoning
                         StatsManager.incrementValue(player, StatsPM.MANA_SIPHONED, (tap - leftover) / 100); // Record whole mana siphoned for stats
                         this.setChanged();
                         this.syncTile(true);
@@ -219,7 +224,11 @@ public class ManaFontTileEntity extends AbstractTilePM implements IInteractWithW
             }
         }
         if (!level.isClientSide()) {
-            entity.doRecharge();
+            if (entity.rechargeDelay <= 0) {
+                entity.doRecharge();
+            } else {
+                entity.rechargeDelay = Math.max(0, entity.rechargeDelay - 1);
+            }
         }
     }
 }
