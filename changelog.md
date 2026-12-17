@@ -11,6 +11,7 @@ v7.0.1
 * Made crafting a Manafruit a requirement to unlock Expert Ritual Magick
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
+* Fixed a bug where the spell selection screen could be shown for Mundane Wands
 
 v7.0.0-beta
 -----------

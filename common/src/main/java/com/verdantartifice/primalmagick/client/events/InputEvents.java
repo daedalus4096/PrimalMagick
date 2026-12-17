@@ -3,7 +3,6 @@ package com.verdantartifice.primalmagick.client.events;
 import com.verdantartifice.primalmagick.client.config.KeyBindings;
 import com.verdantartifice.primalmagick.client.gui.screens.SpellSelectionRadialScreen;
 import com.verdantartifice.primalmagick.common.entities.misc.FlyingCarpetEntity;
-import com.verdantartifice.primalmagick.common.wands.IWand;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 
@@ -35,7 +34,7 @@ public class InputEvents {
             boolean spellSelectKeyIsDown = KeyBindings.CHANGE_SPELL_KEY.isDown();
             if (spellSelectKeyIsDown && !SPELL_SELECT_KEY_WAS_DOWN) {
                 while (KeyBindings.CHANGE_SPELL_KEY.consumeClick()) {
-                    if (mc.screen == null && (mc.player.getMainHandItem().getItem() instanceof IWand || mc.player.getOffhandItem().getItem() instanceof IWand)) {
+                    if (mc.screen == null && SpellSelectionRadialScreen.canShow(mc.player)) {
                         mc.setScreen(new SpellSelectionRadialScreen());
                     }
                 }

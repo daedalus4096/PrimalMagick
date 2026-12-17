@@ -12,6 +12,7 @@ import com.verdantartifice.primalmagick.common.network.PacketHandler;
 import com.verdantartifice.primalmagick.common.network.packets.misc.SetActiveSpellPacket;
 import com.verdantartifice.primalmagick.common.spells.SpellManager;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -20,6 +21,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -190,6 +192,13 @@ public class SpellSelectionRadialScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    public static boolean canShow(Player player) {
+        ItemStack inMainHand = player.getMainHandItem();
+        ItemStack inOffHand = player.getOffhandItem();
+        return (inMainHand.getItem() instanceof IWand && inMainHand.has(DataComponentsPM.SPELL_CONTAINER.get())) ||
+                (inOffHand.getItem() instanceof IWand && inOffHand.has(DataComponentsPM.SPELL_CONTAINER.get()));
     }
 }
 
