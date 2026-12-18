@@ -28,6 +28,7 @@ public class EffectsPM {
     public static final IRegistryItem<MobEffect, EffectPM> MANA_IMPEDANCE = register("mana_impedance", () -> new EffectPM(MobEffectCategory.HARMFUL, 0x808080));
     public static final IRegistryItem<MobEffect, EffectPM> ENDERLOCK = register("enderlock", () -> new EffectPM(MobEffectCategory.HARMFUL, Sources.VOID.getColor()));
     public static final IRegistryItem<MobEffect, EffectPM> SOULPIERCED = register("soulpierced", () -> new EffectPM(MobEffectCategory.NEUTRAL, 0x808080));
+    public static final IRegistryItem<MobEffect, ArcingEffect> ARCING = register("arcing", () -> new ArcingEffect(MobEffectCategory.HARMFUL, Sources.SKY.getColor()));
 
     private static <T extends MobEffect> IRegistryItem<MobEffect, T> register(String name, Supplier<T> supplier) {
         return Services.MOB_EFFECTS_REGISTRY.register(name, supplier);
