@@ -11,12 +11,14 @@ import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,6 +38,7 @@ public class HolyDamageSpellPayload extends AbstractDamageSpellPayload<HolyDamag
     public static final StreamCodec<ByteBuf, HolyDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(HolyDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "holy_damage";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_HOLY));
     
     public static AbstractRequirement<?> getRequirement() {
@@ -55,6 +58,12 @@ public class HolyDamageSpellPayload extends AbstractDamageSpellPayload<HolyDamag
     @NotNull
     public Source getSource() {
         return Sources.HALLOWED;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

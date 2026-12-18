@@ -13,12 +13,14 @@ import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -45,6 +47,7 @@ public class SolarDamageSpellPayload extends AbstractDamageSpellPayload<SolarDam
     public static final StreamCodec<ByteBuf, SolarDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(SolarDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "solar_damage";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_SOLAR));
 
     public static AbstractRequirement<?> getRequirement() {
@@ -69,6 +72,12 @@ public class SolarDamageSpellPayload extends AbstractDamageSpellPayload<SolarDam
     @NotNull
     public Source getSource() {
         return Sources.SUN;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

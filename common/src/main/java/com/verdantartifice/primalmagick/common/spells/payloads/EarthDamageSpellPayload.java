@@ -11,12 +11,14 @@ import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -38,6 +40,7 @@ public class EarthDamageSpellPayload extends AbstractDamageSpellPayload<EarthDam
     public static final StreamCodec<ByteBuf, EarthDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(EarthDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "earth_damage";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.BASIC_SORCERY));
     
     public static AbstractRequirement<?> getRequirement() {
@@ -63,7 +66,13 @@ public class EarthDamageSpellPayload extends AbstractDamageSpellPayload<EarthDam
     public Source getSource() {
         return Sources.EARTH;
     }
-    
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
+    }
+
     @Override
     protected void applySecondaryEffects(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, DataComponentGetter sourceComponents) {
         if (target != null && target.getType() == HitResult.Type.ENTITY) {

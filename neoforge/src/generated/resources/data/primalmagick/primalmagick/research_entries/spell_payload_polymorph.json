@@ -6,7 +6,7 @@
   "finales": [],
   "flags": {},
   "icon": {
-    "location": "primalmagick:textures/gui/sprites/sources/moon.png"
+    "location": "primalmagick:textures/gui/sprites/spells/polymorph.png"
   },
   "key": {
     "rootKey": "primalmagick:spell_payload_polymorph"

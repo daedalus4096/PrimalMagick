@@ -7,9 +7,31 @@ import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.research.topics.EntryResearchTopic;
 import com.verdantartifice.primalmagick.common.research.topics.MainIndexResearchTopic;
-import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Source;
+import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
+import com.verdantartifice.primalmagick.common.spells.payloads.BloodDamageSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.BreakSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.ConjureAnimalSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.ConjureLavaSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.ConjureLightSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.ConjureStoneSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.ConjureWaterSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.ConsecrateSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.DrainSoulSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.FlameDamageSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.FlightSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.FrostDamageSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.HealingSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.HolyDamageSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.LightningDamageSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.LunarDamageSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.PolymorphSheepSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.PolymorphWolfSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.ShearSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.SolarDamageSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.TeleportSpellPayload;
+import com.verdantartifice.primalmagick.common.spells.payloads.VoidDamageSpellPayload;
 import com.verdantartifice.primalmagick.common.stats.StatsPM;
 import com.verdantartifice.primalmagick.common.tags.CommonTags;
 import com.verdantartifice.primalmagick.common.tags.ItemExtensionTags;
@@ -20,8 +42,8 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -368,6 +390,10 @@ public class ResearchEntries {
     // Research icons are drawn as raw textures, but a source's image is a GUI sprite id, so convert it to a texture path
     private static Identifier sourceIcon(Source source) {
         return source.getImage().withPrefix("textures/").withSuffix(".png");
+    }
+
+    private static Identifier rawTexture(Identifier spriteId) {
+        return spriteId.withPrefix("textures/gui/sprites/").withSuffix(".png");
     }
     
     public static ResourceKey<ResearchEntry> create(String name) {
@@ -1091,92 +1117,92 @@ public class ResearchEntries {
                 .stage().requiredTheories(2).end()
                 .stage().end()
                 .build());
-        register(context, SPELL_PAYLOAD_FROST, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SEA)).parent(BASIC_SORCERY)
+        register(context, SPELL_PAYLOAD_FROST, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(FrostDamageSpellPayload.SPRITE)).parent(BASIC_SORCERY)
                 .stage().requiredObservations(1).end()
                 .stage().attunement(Sources.SEA, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_LIGHTNING, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SKY)).parent(BASIC_SORCERY)
+        register(context, SPELL_PAYLOAD_LIGHTNING, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(LightningDamageSpellPayload.SPRITE)).parent(BASIC_SORCERY)
                 .stage().requiredObservations(1).end()
                 .stage().attunement(Sources.SKY, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_SOLAR, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SUN)).parent(SPELL_PAYLOAD_LIGHTNING)
+        register(context, SPELL_PAYLOAD_SOLAR, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(SolarDamageSpellPayload.SPRITE)).parent(SPELL_PAYLOAD_LIGHTNING)
                 .stage().requiredObservations(1).end()
                 .stage().attunement(Sources.SUN, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_LUNAR, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.MOON)).parent(SPELL_PAYLOAD_FROST)
+        register(context, SPELL_PAYLOAD_LUNAR, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(LunarDamageSpellPayload.SPRITE)).parent(SPELL_PAYLOAD_FROST)
                 .stage().requiredObservations(1).end()
                 .stage().attunement(Sources.MOON, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_BLOOD, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.BLOOD)).parent(EXPERT_SORCERY).parent(DISCOVER_BLOOD)
+        register(context, SPELL_PAYLOAD_BLOOD, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(BloodDamageSpellPayload.SPRITE)).parent(EXPERT_SORCERY).parent(DISCOVER_BLOOD)
                 .stage().requiredTheories(1).end()
                 .stage().attunement(Sources.BLOOD, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_FLAME, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.INFERNAL)).parent(EXPERT_SORCERY).parent(DISCOVER_INFERNAL)
+        register(context, SPELL_PAYLOAD_FLAME, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(FlameDamageSpellPayload.SPRITE)).parent(EXPERT_SORCERY).parent(DISCOVER_INFERNAL)
                 .stage().requiredTheories(1).end()
                 .stage().attunement(Sources.INFERNAL, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_VOID, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.VOID)).parent(EXPERT_SORCERY).parent(DISCOVER_VOID)
+        register(context, SPELL_PAYLOAD_VOID, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(VoidDamageSpellPayload.SPRITE)).parent(EXPERT_SORCERY).parent(DISCOVER_VOID)
                 .stage().requiredTheories(1).end()
                 .stage().attunement(Sources.VOID, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_HOLY, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.HALLOWED)).parent(MASTER_SORCERY).parent(DISCOVER_HALLOWED)
+        register(context, SPELL_PAYLOAD_HOLY, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(HolyDamageSpellPayload.SPRITE)).parent(MASTER_SORCERY).parent(DISCOVER_HALLOWED)
                 .stage().requiredTheories(2).end()
                 .stage().attunement(Sources.HALLOWED, 1).end()
                 .build());
-        register(context, SPELL_PAYLOAD_BREAK, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.EARTH)).parent(EXPERT_SORCERY)
+        register(context, SPELL_PAYLOAD_BREAK, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(BreakSpellPayload.SPRITE)).parent(EXPERT_SORCERY)
                 .stage().requiredStat(StatsPM.BLOCKS_BROKEN_BAREHANDED, 50).requiredTheories(1).end()
                 .stage().attunement(Sources.EARTH, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_CONJURE_STONE, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.EARTH)).parent(EXPERT_SORCERY)
+        register(context, SPELL_PAYLOAD_CONJURE_STONE, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(ConjureStoneSpellPayload.SPRITE)).parent(EXPERT_SORCERY)
                 .stage().requiredVanillaItemUsedStat(Items.COBBLESTONE, 100).requiredTheories(1).end()
                 .stage().attunement(Sources.EARTH, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_CONJURE_WATER, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SEA)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_FROST)
+        register(context, SPELL_PAYLOAD_CONJURE_WATER, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(ConjureWaterSpellPayload.SPRITE)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_FROST)
                 .stage().requiredResearch(DROWN_A_LITTLE).requiredTheories(1).end()
                 .stage().attunement(Sources.SEA, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_SHEAR, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SKY)).parent(EXPERT_SORCERY)
+        register(context, SPELL_PAYLOAD_SHEAR, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(ShearSpellPayload.SPRITE)).parent(EXPERT_SORCERY)
                 .parent(SPELL_PAYLOAD_LIGHTNING).parent(SPELL_PAYLOAD_BREAK)
                 .stage().requiredTheories(1).end()
                 .stage().attunement(Sources.SKY, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_FLIGHT, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SKY)).parent(SUPREME_SORCERY).parent(SPELL_PAYLOAD_LIGHTNING)
+        register(context, SPELL_PAYLOAD_FLIGHT, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(FlightSpellPayload.SPRITE)).parent(SUPREME_SORCERY).parent(SPELL_PAYLOAD_LIGHTNING)
                 .stage().requiredVanillaCustomStat(Stats.AVIATE_ONE_CM, 100000, IconDefinition.of(Items.ELYTRA)).requiredTheories(3).end()
                 .stage().attunement(Sources.SKY, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_CONJURE_LIGHT, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SUN)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_SOLAR)
+        register(context, SPELL_PAYLOAD_CONJURE_LIGHT, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(ConjureLightSpellPayload.SPRITE)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_SOLAR)
                 .stage().requiredVanillaItemUsedStat(Items.TORCH, 100).requiredTheories(1).end()
                 .stage().attunement(Sources.SUN, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_HEALING, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.SUN)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_SOLAR)
+        register(context, SPELL_PAYLOAD_HEALING, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(HealingSpellPayload.SPRITE)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_SOLAR)
                 .stage().requiredResearch(NEAR_DEATH_EXPERIENCE).requiredTheories(1).end()
                 .stage().attunement(Sources.SUN, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_POLYMORPH, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.MOON)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_LUNAR)
+        register(context, SPELL_PAYLOAD_POLYMORPH, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(PolymorphWolfSpellPayload.SPRITE)).parent(EXPERT_SORCERY).parent(SPELL_PAYLOAD_LUNAR)
                 .stage().requiredResearch(FURRY_FRIEND).requiredTheories(1).end()
                 .stage().attunement(Sources.MOON, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_POLYMORPH_SHEEP, key -> ResearchEntry.builder(key).discipline(discipline).flags(ResearchEntry.Flags.builder().hidden().finaleExempt()).icon(sourceIcon(Sources.MOON))
+        register(context, SPELL_PAYLOAD_POLYMORPH_SHEEP, key -> ResearchEntry.builder(key).discipline(discipline).flags(ResearchEntry.Flags.builder().hidden().finaleExempt()).icon(rawTexture(PolymorphSheepSpellPayload.SPRITE))
                 .stage().end()
                 .build());
-        register(context, SPELL_PAYLOAD_CONJURE_ANIMAL, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.BLOOD)).parent(MASTER_SORCERY).parent(SPELL_PAYLOAD_BLOOD)
+        register(context, SPELL_PAYLOAD_CONJURE_ANIMAL, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(ConjureAnimalSpellPayload.SPRITE)).parent(MASTER_SORCERY).parent(SPELL_PAYLOAD_BLOOD)
                 .stage().requiredResearch(BREED_ANIMAL).requiredTheories(2).end()
                 .stage().attunement(Sources.BLOOD, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_CONJURE_LAVA, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.INFERNAL)).parent(MASTER_SORCERY)
+        register(context, SPELL_PAYLOAD_CONJURE_LAVA, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(ConjureLavaSpellPayload.SPRITE)).parent(MASTER_SORCERY)
                 .parent(SPELL_PAYLOAD_CONJURE_WATER).parent(SPELL_PAYLOAD_FLAME)
                 .stage().requiredResearch(FEEL_THE_BURN).requiredTheories(2).end()
                 .stage().attunement(Sources.INFERNAL, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_DRAIN_SOUL, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.INFERNAL)).parent(MASTER_SORCERY).parent(SPELL_PAYLOAD_FLAME)
+        register(context, SPELL_PAYLOAD_DRAIN_SOUL, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(DrainSoulSpellPayload.SPRITE)).parent(MASTER_SORCERY).parent(SPELL_PAYLOAD_FLAME)
                 .stage().requiredItem(Items.SOUL_SAND).requiredItem(Items.SOUL_SOIL).requiredTheories(2).end()
                 .stage().attunement(Sources.INFERNAL, 3).recipe(ItemsPM.SOUL_GEM.get()).end()
                 .build());
-        register(context, SPELL_PAYLOAD_TELEPORT, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.VOID)).parent(MASTER_SORCERY).parent(SPELL_PAYLOAD_VOID)
+        register(context, SPELL_PAYLOAD_TELEPORT, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(TeleportSpellPayload.SPRITE)).parent(MASTER_SORCERY).parent(SPELL_PAYLOAD_VOID)
                 .stage().requiredStat(StatsPM.DISTANCE_TELEPORTED_CM, 10000).requiredTheories(2).end()
                 .stage().attunement(Sources.VOID, 3).end()
                 .build());
-        register(context, SPELL_PAYLOAD_CONSECRATE, key -> ResearchEntry.builder(key).discipline(discipline).icon(sourceIcon(Sources.HALLOWED)).parent(SUPREME_SORCERY).parent(SPELL_PAYLOAD_HOLY)
+        register(context, SPELL_PAYLOAD_CONSECRATE, key -> ResearchEntry.builder(key).discipline(discipline).icon(rawTexture(ConsecrateSpellPayload.SPRITE)).parent(SUPREME_SORCERY).parent(SPELL_PAYLOAD_HOLY)
                 .stage().requiredResearch(SCAN_NETHER_STAR).requiredTheories(3).end()
                 .stage().attunement(Sources.HALLOWED, 3).end()
                 .build());

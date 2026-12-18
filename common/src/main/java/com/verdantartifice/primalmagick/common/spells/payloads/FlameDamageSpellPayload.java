@@ -12,12 +12,14 @@ import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,6 +44,7 @@ public class FlameDamageSpellPayload extends AbstractDamageSpellPayload<FlameDam
     public static final StreamCodec<ByteBuf, FlameDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(FlameDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "flame_damage";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_FLAME));
 
     public static AbstractRequirement<?> getRequirement() {
@@ -66,6 +69,12 @@ public class FlameDamageSpellPayload extends AbstractDamageSpellPayload<FlameDam
     @NotNull
     public Source getSource() {
         return Sources.INFERNAL;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

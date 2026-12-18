@@ -5,6 +5,7 @@ import com.verdantartifice.primalmagick.common.spells.ISpellComponent;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +44,14 @@ public interface ISpellPayload extends ISpellComponent {
      */
     @NotNull
     Source getSource();
+
+    /**
+     * Get the sprite identifier of the payload's icon.
+     *
+     * @return the sprite identifier for the payload's icon
+     */
+    @NotNull
+    Identifier getSprite();
     
     /**
      * Get the base mana cost of a spell containing this payload, in whole mana points.

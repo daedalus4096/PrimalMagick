@@ -4,6 +4,7 @@ import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellManager;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import com.verdantartifice.primalmagick.common.spells.payloads.EmptySpellPayload;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.common.wands.IWand;
 import com.verdantartifice.primalmagick.common.wands.ManaManager;
@@ -19,6 +20,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * HUD overlay to show wand mana levels.
@@ -73,9 +75,7 @@ public class WandHudOverlay {
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, HUD_TEXTURE, x, y, 60, 0, 26, 26, 256, 256);
         
         // Render the spell icon, if present
-        if (spellIcon != null) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, spellIcon, x + 5, y + 5, 16, 16);
-        }
+        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, Objects.requireNonNullElse(spellIcon, EmptySpellPayload.SPRITE), x + 5, y + 5, 16, 16);
 
         return 26;
     }

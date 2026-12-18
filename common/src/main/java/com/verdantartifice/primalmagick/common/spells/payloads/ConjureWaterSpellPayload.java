@@ -10,9 +10,11 @@ import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -35,6 +37,7 @@ public class ConjureWaterSpellPayload extends AbstractConjureFluidSpellPayload<C
     public static final StreamCodec<ByteBuf, ConjureWaterSpellPayload> STREAM_CODEC = StreamCodec.unit(ConjureWaterSpellPayload.INSTANCE);
     
     public static final String TYPE = "conjure_water";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_WATER));
 
     public ConjureWaterSpellPayload() {
@@ -63,6 +66,12 @@ public class ConjureWaterSpellPayload extends AbstractConjureFluidSpellPayload<C
     @NotNull
     public Source getSource() {
         return Sources.SEA;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

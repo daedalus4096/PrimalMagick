@@ -11,9 +11,11 @@ import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -36,6 +38,7 @@ public class ConsecrateSpellPayload extends AbstractConjureBlockSpellPayload<Con
     public static final StreamCodec<ByteBuf, ConsecrateSpellPayload> STREAM_CODEC = StreamCodec.unit(ConsecrateSpellPayload.INSTANCE);
     
     public static final String TYPE = "consecrate";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONSECRATE));
 
     public ConsecrateSpellPayload() {
@@ -64,6 +67,12 @@ public class ConsecrateSpellPayload extends AbstractConjureBlockSpellPayload<Con
     @NotNull
     public Source getSource() {
         return Sources.HALLOWED;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

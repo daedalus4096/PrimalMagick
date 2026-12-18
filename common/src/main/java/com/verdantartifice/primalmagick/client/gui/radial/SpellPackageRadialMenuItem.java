@@ -20,7 +20,7 @@ public class SpellPackageRadialMenuItem extends ImageRadialMenuItem {
     @Nullable
     private static Identifier getIconTexture(SpellPackage spell) {
         Identifier icon = spell.getIcon();
-        return icon == null ? null : icon.withPrefix("textures/").withSuffix(".png");
+        return icon == null ? null : icon.withPrefix("textures/gui/sprites/").withSuffix(".png");
     }
     
     public SpellPackage getSpellPackage() {
