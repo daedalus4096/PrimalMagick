@@ -1,5 +1,6 @@
 {
   "values": [
-    "primalmagick:sorcery_sky"
+    "primalmagick:sorcery_sky",
+    "#primalmagick:is_arcing"
   ]
 }

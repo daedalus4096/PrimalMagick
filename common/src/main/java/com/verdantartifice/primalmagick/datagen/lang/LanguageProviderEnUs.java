@@ -1462,6 +1462,8 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.deathMessage(DamageTypesPM.SORCERY_INFERNAL).name("%1$s was killed by %2$s using sorcery").item("%1$s was killed by %2$s using %3$s").build();
         this.deathMessage(DamageTypesPM.SORCERY_VOID).name("%1$s was killed by %2$s using sorcery").item("%1$s was killed by %2$s using %3$s").build();
         this.deathMessage(DamageTypesPM.SORCERY_HALLOWED).name("%1$s was killed by %2$s using sorcery").item("%1$s was killed by %2$s using %3$s").build();
+        this.deathMessage(DamageTypesPM.ARCING).name("%1$s was zapped to death by %2$s").build();
+        this.deathMessage(DamageTypesPM.UNATTRIBUTED_ARCING).name("%1$s was zapped to death").build();
         
         // Generate wand component localizations
         this.wandComponent(WandCore.HEARTWOOD).name("Heartwood").build();
@@ -2076,7 +2078,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.spellPayload(EmptySpellPayload.TYPE).name("None").defaultName("").build();
         this.spellPayload(EarthDamageSpellPayload.TYPE).name("Earth Damage").defaultName("Earthen").detailTooltip("Earth Damage (%1$s damage)").build();
         this.spellPayload(FrostDamageSpellPayload.TYPE).name("Frost Damage").defaultName("Frost").detailTooltip("Frost Damage (%1$s damage, %2$s sec)").build();
-        this.spellPayload(LightningDamageSpellPayload.TYPE).name("Lightning Damage").defaultName("Lightning").detailTooltip("Lightning Damage (%1$s damage)").build();
+        this.spellPayload(LightningDamageSpellPayload.TYPE).name("Lightning Damage").defaultName("Lightning").detailTooltip("Lightning Damage (%1$s damage, %2$s sec)").build();
         this.spellPayload(SolarDamageSpellPayload.TYPE).name("Solar Damage").defaultName("Solar").detailTooltip("Solar Damage (%1$s damage, %2$s sec)").build();
         this.spellPayload(LunarDamageSpellPayload.TYPE).name("Lunar Damage").defaultName("Lunar").detailTooltip("Lunar Damage (%1$s damage, %2$s sec)").build();
         this.spellPayload(BloodDamageSpellPayload.TYPE).name("Blood Damage").defaultName("Blood").detailTooltip("Blood Damage (%1$s damage)").build();
@@ -2838,7 +2840,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.researchEntry(ResearchEntries.SPELL_PAYLOAD_LIGHTNING, lookupProvider).name("Spell Payload: Lightning")
             .stages()
                 .add("One of the most iconic attack spells in lore is the lightning bolt, right?  Let's see if I can recreate that with Sky mana.")
-                .add("It's not quite a lightning bolt yet, but Sky mana will indeed produce a powerful shock to anyone on the receiving end.<BR>Curiously, the damage of the lightning seems to scale differently at different power levels than for Earth damage.  Lower power levels will result in less damage than a comparable Earth spell, but higher power levels will hit harder.")
+                .add("It's not quite a lightning bolt yet, but Sky mana will indeed produce a powerful shock to anyone on the receiving end.<BR>The shock is roughly as powerful as an equivalent Earth spell, but instead of knocking the target back, it charges them with electricity for a few seconds. Other creatures near the initial target will be zapped while the arcing charge persists.<BR>The strength of the charge is proportional to the damage of the spell, and its duration can be configured separately.")
                 .end()
             .build();
         this.researchEntry(ResearchEntries.SPELL_PAYLOAD_SOLAR, lookupProvider).name("Spell Payload: Solar")

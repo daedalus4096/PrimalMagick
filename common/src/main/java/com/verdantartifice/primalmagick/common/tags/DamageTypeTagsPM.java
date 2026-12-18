@@ -12,6 +12,7 @@ import net.minecraft.world.damagesource.DamageType;
  * @author Daedalus4096
  */
 public class DamageTypeTagsPM {
+    public static final TagKey<DamageType> IS_ARCING = create("is_arcing");
     public static final TagKey<DamageType> IS_MAGIC = create("is_magic");
     public static final TagKey<DamageType> IS_SORCERY = create("is_sorcery");
     public static final TagKey<DamageType> IS_SORCERY_EARTH = create("is_sorcery/earth");

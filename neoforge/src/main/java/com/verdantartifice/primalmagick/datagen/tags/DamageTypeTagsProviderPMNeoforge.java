@@ -26,14 +26,19 @@ public class DamageTypeTagsProviderPMNeoforge extends KeyTagProvider<DamageType>
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
-        this.tag(DamageTypeTags.BYPASSES_ARMOR).add(DamageTypesPM.BLEEDING).add(DamageTypesPM.SORCERY_BLOOD);
+        this.tag(DamageTypeTags.BYPASSES_ARMOR).add(DamageTypesPM.BLEEDING).add(DamageTypesPM.SORCERY_BLOOD).addTag(DamageTypeTagsPM.IS_ARCING);
+        this.tag(DamageTypeTags.BYPASSES_COOLDOWN).addTag(DamageTypeTagsPM.IS_ARCING);
+        this.tag(DamageTypeTags.BYPASSES_WOLF_ARMOR).add(DamageTypesPM.BLEEDING).add(DamageTypesPM.SORCERY_BLOOD).addTag(DamageTypeTagsPM.IS_ARCING);
         this.tag(DamageTypeTags.IS_FIRE).add(DamageTypesPM.HELLISH_CHAIN).add(DamageTypesPM.SORCERY_INFERNAL);
+        this.tag(DamageTypeTags.NO_KNOCKBACK).add(DamageTypesPM.BLEEDING).addTag(DamageTypeTagsPM.IS_ARCING);
+        this.tag(DamageTypeTags.PANIC_CAUSES).addTag(DamageTypeTagsPM.IS_ARCING);
 
+        this.tag(DamageTypeTagsPM.IS_ARCING).add(DamageTypesPM.ARCING).add(DamageTypesPM.UNATTRIBUTED_ARCING);
         this.tag(DamageTypeTagsPM.IS_MAGIC).add(DamageTypes.MAGIC).addTag(DamageTypeTagsPM.IS_SORCERY);
         this.tag(DamageTypeTagsPM.IS_SORCERY).addTag(DamageTypeTagsPM.IS_SORCERY_EARTH).addTag(DamageTypeTagsPM.IS_SORCERY_SEA).addTag(DamageTypeTagsPM.IS_SORCERY_SKY).addTag(DamageTypeTagsPM.IS_SORCERY_SUN).addTag(DamageTypeTagsPM.IS_SORCERY_MOON).addTag(DamageTypeTagsPM.IS_SORCERY_BLOOD).addTag(DamageTypeTagsPM.IS_SORCERY_INFERNAL).addTag(DamageTypeTagsPM.IS_SORCERY_VOID).addTag(DamageTypeTagsPM.IS_SORCERY_HALLOWED);
         this.tag(DamageTypeTagsPM.IS_SORCERY_EARTH).add(DamageTypesPM.SORCERY_EARTH);
         this.tag(DamageTypeTagsPM.IS_SORCERY_SEA).add(DamageTypesPM.SORCERY_SEA);
-        this.tag(DamageTypeTagsPM.IS_SORCERY_SKY).add(DamageTypesPM.SORCERY_SKY);
+        this.tag(DamageTypeTagsPM.IS_SORCERY_SKY).add(DamageTypesPM.SORCERY_SKY).addTag(DamageTypeTagsPM.IS_ARCING);
         this.tag(DamageTypeTagsPM.IS_SORCERY_SUN).add(DamageTypesPM.SORCERY_SUN);
         this.tag(DamageTypeTagsPM.IS_SORCERY_MOON).add(DamageTypesPM.SORCERY_MOON);
         this.tag(DamageTypeTagsPM.IS_SORCERY_BLOOD).add(DamageTypesPM.SORCERY_BLOOD);

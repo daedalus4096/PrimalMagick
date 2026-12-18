@@ -32,6 +32,8 @@ public class DamageTypesPM {
     public static final ResourceKey<DamageType> SORCERY_INFERNAL = createSorcery("sorcery_infernal", Sources.INFERNAL);
     public static final ResourceKey<DamageType> SORCERY_VOID = createSorcery("sorcery_void", Sources.VOID);
     public static final ResourceKey<DamageType> SORCERY_HALLOWED = createSorcery("sorcery_hallowed", Sources.HALLOWED);
+    public static final ResourceKey<DamageType> ARCING = create("arcing");
+    public static final ResourceKey<DamageType> UNATTRIBUTED_ARCING = create("unattributed_arcing");
     
     private static ResourceKey<DamageType> create(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceUtils.loc(name));
@@ -64,5 +66,7 @@ public class DamageTypesPM {
         context.register(SORCERY_INFERNAL, new DamageType(String.join(".", Constants.MOD_ID, "sorcery_infernal"), 0F));
         context.register(SORCERY_VOID, new DamageType(String.join(".", Constants.MOD_ID, "sorcery_void"), 0F));
         context.register(SORCERY_HALLOWED, new DamageType(String.join(".", Constants.MOD_ID, "sorcery_hallowed"), 0F));
+        context.register(ARCING, new DamageType(String.join(".", Constants.MOD_ID, "arcing"), 0F));
+        context.register(UNATTRIBUTED_ARCING, new DamageType(String.join(".", Constants.MOD_ID, "unattributed_arcing"), 0F));
     }
 }

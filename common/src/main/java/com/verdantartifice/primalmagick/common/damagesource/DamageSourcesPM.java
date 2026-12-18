@@ -32,4 +32,12 @@ public class DamageSourcesPM {
     public static DamageSource sorcery(RegistryAccess registryAccess, Source source, Entity directSource, LivingEntity indirectSource) {
         return new DamageSource(registryAccess.lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypesPM.getSorceryType(source)), directSource, indirectSource);
     }
+
+    public static DamageSource arcing(RegistryAccess registryAccess, Entity directSource, Entity indirectSource) {
+        return new DamageSource(registryAccess.lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypesPM.ARCING), directSource, indirectSource);
+    }
+
+    public static DamageSource unattributedArcing(RegistryAccess registryAccess) {
+        return new DamageSource(registryAccess.lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypesPM.UNATTRIBUTED_ARCING));
+    }
 }
