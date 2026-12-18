@@ -40,7 +40,7 @@ public class EarthDamageSpellPayload extends AbstractDamageSpellPayload<EarthDam
     public static final StreamCodec<ByteBuf, EarthDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(EarthDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "earth_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.BASIC_SORCERY));
     
     public static AbstractRequirement<?> getRequirement() {

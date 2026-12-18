@@ -32,7 +32,7 @@ public class PolymorphWolfSpellPayload extends AbstractPolymorphSpellPayload<Pol
     public static final StreamCodec<ByteBuf, PolymorphWolfSpellPayload> STREAM_CODEC = StreamCodec.unit(PolymorphWolfSpellPayload.INSTANCE);
     
     public static final String TYPE = "polymorph";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_POLYMORPH));
 
     public static AbstractRequirement<?> getRequirement() {

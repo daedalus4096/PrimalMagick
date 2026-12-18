@@ -49,7 +49,7 @@ public class DrainSoulSpellPayload extends AbstractSpellPayload<DrainSoulSpellPa
     public static final StreamCodec<ByteBuf, DrainSoulSpellPayload> STREAM_CODEC = StreamCodec.unit(DrainSoulSpellPayload.INSTANCE);
     
     public static final String TYPE = "drain_soul";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_DRAIN_SOUL));
     protected static final Supplier<List<SpellProperty>> PROPERTIES = () -> List.of(SpellPropertiesPM.NON_ZERO_DURATION.get());
 

@@ -43,7 +43,7 @@ public class TeleportSpellPayload extends AbstractSpellPayload<TeleportSpellPayl
     public static final StreamCodec<ByteBuf, TeleportSpellPayload> STREAM_CODEC = StreamCodec.unit(TeleportSpellPayload.INSTANCE);
     
     public static final String TYPE = "teleport";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_TELEPORT));
 
     public static AbstractRequirement<?> getRequirement() {

@@ -47,7 +47,7 @@ public class SolarDamageSpellPayload extends AbstractDamageSpellPayload<SolarDam
     public static final StreamCodec<ByteBuf, SolarDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(SolarDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "solar_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_SOLAR));
 
     public static AbstractRequirement<?> getRequirement() {

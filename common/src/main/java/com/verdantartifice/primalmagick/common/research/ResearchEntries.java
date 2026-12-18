@@ -389,11 +389,11 @@ public class ResearchEntries {
 
     // Research icons are drawn as raw textures, but a source's image is a GUI sprite id, so convert it to a texture path
     private static Identifier sourceIcon(Source source) {
-        return rawTexture(source.getImage());
+        return source.getImage().withPrefix("textures/").withSuffix(".png");
     }
 
     private static Identifier rawTexture(Identifier spriteId) {
-        return spriteId.withPrefix("textures/").withSuffix(".png");
+        return spriteId.withPrefix("textures/gui/sprites/").withSuffix(".png");
     }
     
     public static ResourceKey<ResearchEntry> create(String name) {

@@ -51,7 +51,7 @@ public class BreakSpellPayload extends AbstractSpellPayload<BreakSpellPayload> {
     public static final StreamCodec<ByteBuf, BreakSpellPayload> STREAM_CODEC = StreamCodec.unit(BreakSpellPayload.INSTANCE);
     
     public static final String TYPE = "break";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_BREAK));
     protected static final Supplier<List<SpellProperty>> PROPERTIES = () -> Arrays.asList(SpellPropertiesPM.POWER.get(), SpellPropertiesPM.SILK_TOUCH.get());
 

@@ -59,7 +59,7 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
     public static final StreamCodec<ByteBuf, ConjureAnimalSpellPayload> STREAM_CODEC = StreamCodec.unit(ConjureAnimalSpellPayload.INSTANCE);
     
     public static final String TYPE = "conjure_animal";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_ANIMAL));
     
     public static AbstractRequirement<?> getRequirement() {

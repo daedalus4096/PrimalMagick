@@ -39,7 +39,7 @@ public class BloodDamageSpellPayload extends AbstractDamageSpellPayload<BloodDam
     public static final StreamCodec<ByteBuf, BloodDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(BloodDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "blood_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_BLOOD));
     
     public static AbstractRequirement<?> getRequirement() {

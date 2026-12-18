@@ -39,7 +39,7 @@ public class LightningDamageSpellPayload extends AbstractDamageSpellPayload<Ligh
     public static final StreamCodec<ByteBuf, LightningDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(LightningDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "lightning_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_LIGHTNING));
     
     public static AbstractRequirement<?> getRequirement() {

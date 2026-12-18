@@ -37,7 +37,7 @@ public class ConjureWaterSpellPayload extends AbstractConjureFluidSpellPayload<C
     public static final StreamCodec<ByteBuf, ConjureWaterSpellPayload> STREAM_CODEC = StreamCodec.unit(ConjureWaterSpellPayload.INSTANCE);
     
     public static final String TYPE = "conjure_water";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_WATER));
 
     public ConjureWaterSpellPayload() {

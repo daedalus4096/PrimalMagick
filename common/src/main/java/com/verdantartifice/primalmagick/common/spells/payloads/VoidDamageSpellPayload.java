@@ -48,7 +48,7 @@ public class VoidDamageSpellPayload extends AbstractDamageSpellPayload<VoidDamag
     public static final StreamCodec<ByteBuf, VoidDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(VoidDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "void_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_VOID));
 
     public static AbstractRequirement<?> getRequirement() {

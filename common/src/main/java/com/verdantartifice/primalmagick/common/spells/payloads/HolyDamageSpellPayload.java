@@ -38,7 +38,7 @@ public class HolyDamageSpellPayload extends AbstractDamageSpellPayload<HolyDamag
     public static final StreamCodec<ByteBuf, HolyDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(HolyDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "holy_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_HOLY));
     
     public static AbstractRequirement<?> getRequirement() {

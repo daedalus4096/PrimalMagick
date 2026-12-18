@@ -50,7 +50,7 @@ public class FrostDamageSpellPayload extends AbstractDamageSpellPayload<FrostDam
     public static final StreamCodec<ByteBuf, FrostDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(FrostDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "frost_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_FROST));
 
     public static AbstractRequirement<?> getRequirement() {

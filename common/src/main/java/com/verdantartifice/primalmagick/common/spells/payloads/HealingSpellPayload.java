@@ -52,7 +52,7 @@ public class HealingSpellPayload extends AbstractSpellPayload<HealingSpellPayloa
     public static final StreamCodec<ByteBuf, HealingSpellPayload> STREAM_CODEC = StreamCodec.unit(HealingSpellPayload.INSTANCE);
     
     public static final String TYPE = "healing";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_HEALING));
     protected static final Supplier<List<SpellProperty>> PROPERTIES = () -> List.of(SpellPropertiesPM.POWER.get());
 

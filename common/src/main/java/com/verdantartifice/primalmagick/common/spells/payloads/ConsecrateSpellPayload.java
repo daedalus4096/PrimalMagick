@@ -38,7 +38,7 @@ public class ConsecrateSpellPayload extends AbstractConjureBlockSpellPayload<Con
     public static final StreamCodec<ByteBuf, ConsecrateSpellPayload> STREAM_CODEC = StreamCodec.unit(ConsecrateSpellPayload.INSTANCE);
     
     public static final String TYPE = "consecrate";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONSECRATE));
 
     public ConsecrateSpellPayload() {

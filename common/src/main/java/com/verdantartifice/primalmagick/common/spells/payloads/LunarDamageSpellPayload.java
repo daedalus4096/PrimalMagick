@@ -47,7 +47,7 @@ public class LunarDamageSpellPayload extends AbstractDamageSpellPayload<LunarDam
     public static final StreamCodec<ByteBuf, LunarDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(LunarDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "lunar_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_LUNAR));
 
     public static AbstractRequirement<?> getRequirement() {

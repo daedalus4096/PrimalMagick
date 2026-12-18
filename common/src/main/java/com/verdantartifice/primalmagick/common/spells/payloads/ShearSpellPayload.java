@@ -63,7 +63,7 @@ public class ShearSpellPayload extends AbstractSpellPayload<ShearSpellPayload> {
     public static final StreamCodec<ByteBuf, ShearSpellPayload> STREAM_CODEC = StreamCodec.unit(ShearSpellPayload.INSTANCE);
     
     public static final String TYPE = "shear";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_SHEAR));
 
     public static AbstractRequirement<?> getRequirement() {

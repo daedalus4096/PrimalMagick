@@ -44,7 +44,7 @@ public class FlameDamageSpellPayload extends AbstractDamageSpellPayload<FlameDam
     public static final StreamCodec<ByteBuf, FlameDamageSpellPayload> STREAM_CODEC = StreamCodec.unit(FlameDamageSpellPayload.INSTANCE);
     
     public static final String TYPE = "flame_damage";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_FLAME));
 
     public static AbstractRequirement<?> getRequirement() {

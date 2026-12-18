@@ -37,7 +37,7 @@ public class ConjureLavaSpellPayload extends AbstractConjureFluidSpellPayload<Co
     public static final StreamCodec<ByteBuf, ConjureLavaSpellPayload> STREAM_CODEC = StreamCodec.unit(ConjureLavaSpellPayload.INSTANCE);
     
     public static final String TYPE = "conjure_lava";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_LAVA));
 
     public ConjureLavaSpellPayload() {

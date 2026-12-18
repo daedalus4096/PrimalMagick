@@ -31,7 +31,7 @@ public class PolymorphSheepSpellPayload extends AbstractPolymorphSpellPayload<Po
     public static final StreamCodec<ByteBuf, PolymorphSheepSpellPayload> STREAM_CODEC = StreamCodec.unit(PolymorphSheepSpellPayload.INSTANCE);
     
     public static final String TYPE = "polymorph_sheep";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_POLYMORPH_SHEEP));
 
     public static AbstractRequirement<?> getRequirement() {

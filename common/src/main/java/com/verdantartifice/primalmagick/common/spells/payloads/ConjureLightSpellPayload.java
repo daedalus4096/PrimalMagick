@@ -36,7 +36,7 @@ public class ConjureLightSpellPayload extends AbstractConjureBlockSpellPayload<C
     public static final StreamCodec<ByteBuf, ConjureLightSpellPayload> STREAM_CODEC = StreamCodec.unit(ConjureLightSpellPayload.INSTANCE);
     
     public static final String TYPE = "conjure_light";
-    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_LIGHT));
     
     public ConjureLightSpellPayload() {
