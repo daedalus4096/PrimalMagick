@@ -5,13 +5,16 @@ import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.research.requirements.AbstractRequirement;
 import com.verdantartifice.primalmagick.common.research.requirements.ResearchRequirement;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.wolf.WolfSoundVariants;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Definition of a polymorph spell.  Temporarily replaces the target living, non-player, non-boss
@@ -29,6 +32,7 @@ public class PolymorphWolfSpellPayload extends AbstractPolymorphSpellPayload<Pol
     public static final StreamCodec<ByteBuf, PolymorphWolfSpellPayload> STREAM_CODEC = StreamCodec.unit(PolymorphWolfSpellPayload.INSTANCE);
     
     public static final String TYPE = "polymorph";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_POLYMORPH));
 
     public static AbstractRequirement<?> getRequirement() {
@@ -52,6 +56,12 @@ public class PolymorphWolfSpellPayload extends AbstractPolymorphSpellPayload<Pol
     @Override
     protected EntityType<?> getNewEntityType() {
         return EntityType.WOLF;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

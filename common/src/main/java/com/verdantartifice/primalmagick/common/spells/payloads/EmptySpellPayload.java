@@ -8,9 +8,11 @@ import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -35,6 +37,7 @@ public class EmptySpellPayload extends AbstractSpellPayload<EmptySpellPayload> {
     public static final StreamCodec<ByteBuf, EmptySpellPayload> STREAM_CODEC = StreamCodec.unit(EmptySpellPayload.INSTANCE);
     
     public static final String TYPE = "none";
+    public static final Identifier SPRITE = ResourceUtils.loc("gui/sprites/spells/empty");
 
     @Override
     public void execute(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource, Entity projectileEntity) {
@@ -64,6 +67,12 @@ public class EmptySpellPayload extends AbstractSpellPayload<EmptySpellPayload> {
     @NotNull
     public Source getSource() {
         return Sources.EARTH;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

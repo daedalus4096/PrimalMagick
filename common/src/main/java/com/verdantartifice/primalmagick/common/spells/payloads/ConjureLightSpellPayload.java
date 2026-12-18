@@ -11,9 +11,11 @@ import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellProperty;
 import com.verdantartifice.primalmagick.common.spells.SpellPropertyConfiguration;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -34,6 +36,7 @@ public class ConjureLightSpellPayload extends AbstractConjureBlockSpellPayload<C
     public static final StreamCodec<ByteBuf, ConjureLightSpellPayload> STREAM_CODEC = StreamCodec.unit(ConjureLightSpellPayload.INSTANCE);
     
     public static final String TYPE = "conjure_light";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_CONJURE_LIGHT));
     
     public ConjureLightSpellPayload() {
@@ -62,6 +65,12 @@ public class ConjureLightSpellPayload extends AbstractConjureBlockSpellPayload<C
     @NotNull
     public Source getSource() {
         return Sources.SUN;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

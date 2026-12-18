@@ -6,7 +6,7 @@
   "finales": [],
   "flags": {},
   "icon": {
-    "location": "primalmagick:textures/gui/sprites/sources/sky.png"
+    "location": "primalmagick:textures/gui/sprites/spells/flight.png"
   },
   "key": {
     "rootKey": "primalmagick:spell_payload_flight"

@@ -5,12 +5,15 @@ import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.research.requirements.AbstractRequirement;
 import com.verdantartifice.primalmagick.common.research.requirements.ResearchRequirement;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Definition of a polymorph spell.  Temporarily replaces the target living, non-player, non-boss
@@ -28,6 +31,7 @@ public class PolymorphSheepSpellPayload extends AbstractPolymorphSpellPayload<Po
     public static final StreamCodec<ByteBuf, PolymorphSheepSpellPayload> STREAM_CODEC = StreamCodec.unit(PolymorphSheepSpellPayload.INSTANCE);
     
     public static final String TYPE = "polymorph_sheep";
+    public static final Identifier SPRITE = ResourceUtils.loc(TYPE).withPrefix("gui/sprites/spells/");
     protected static final AbstractRequirement<?> REQUIREMENT = new ResearchRequirement(new ResearchEntryKey(ResearchEntries.SPELL_PAYLOAD_POLYMORPH_SHEEP));
 
     public static AbstractRequirement<?> getRequirement() {
@@ -51,6 +55,12 @@ public class PolymorphSheepSpellPayload extends AbstractPolymorphSpellPayload<Po
     @Override
     protected EntityType<?> getNewEntityType() {
         return EntityType.SHEEP;
+    }
+
+    @Override
+    @NotNull
+    public Identifier getSprite() {
+        return SPRITE;
     }
 
     @Override

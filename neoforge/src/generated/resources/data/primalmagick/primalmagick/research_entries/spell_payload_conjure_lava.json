@@ -6,7 +6,7 @@
   "finales": [],
   "flags": {},
   "icon": {
-    "location": "primalmagick:textures/gui/sprites/sources/infernal.png"
+    "location": "primalmagick:textures/gui/sprites/spells/conjure_lava.png"
   },
   "key": {
     "rootKey": "primalmagick:spell_payload_conjure_lava"
