@@ -2840,7 +2840,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.researchEntry(ResearchEntries.SPELL_PAYLOAD_LIGHTNING, lookupProvider).name("Spell Payload: Lightning")
             .stages()
                 .add("One of the most iconic attack spells in lore is the lightning bolt, right?  Let's see if I can recreate that with Sky mana.")
-                .add("It's not quite a lightning bolt yet, but Sky mana will indeed produce a powerful shock to anyone on the receiving end.<BR>Curiously, the damage of the lightning seems to scale differently at different power levels than for Earth damage.  Lower power levels will result in less damage than a comparable Earth spell, but higher power levels will hit harder.")
+                .add("It's not quite a lightning bolt yet, but Sky mana will indeed produce a powerful shock to anyone on the receiving end.<BR>The shock is roughly as powerful as an equivalent Earth spell, but instead of knocking the target back, it charges them with electricity for a few seconds. Other creatures near the initial target will be zapped while the arcing charge persists.<BR>The strength of the charge is proportional to the damage of the spell, and its duration can be configured separately.")
                 .end()
             .build();
         this.researchEntry(ResearchEntries.SPELL_PAYLOAD_SOLAR, lookupProvider).name("Spell Payload: Solar")
