@@ -2725,7 +2725,7 @@
   "spells.primalmagick.payload.holy_damage.detail_tooltip": "Holy Damage (%1$s damage)",
   "spells.primalmagick.payload.holy_damage.type": "Holy Damage",
   "spells.primalmagick.payload.lightning_damage.default_name": "Lightning",
-  "spells.primalmagick.payload.lightning_damage.detail_tooltip": "Lightning Damage (%1$s damage)",
+  "spells.primalmagick.payload.lightning_damage.detail_tooltip": "Lightning Damage (%1$s damage, %2$s sec)",
   "spells.primalmagick.payload.lightning_damage.type": "Lightning Damage",
   "spells.primalmagick.payload.lunar_damage.default_name": "Lunar",
   "spells.primalmagick.payload.lunar_damage.detail_tooltip": "Lunar Damage (%1$s damage, %2$s sec)",
