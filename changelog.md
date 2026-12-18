@@ -7,6 +7,9 @@ v7.0.1
     * Added Quantity payload property to allow summoning more than one of the same animal type at a time
     * Flying animals are now conjured by casting the spell into the air
     * Updated the list of conjurable animals to include more recent additions
+* Revamped the Lightning Damage spell payload
+    * Lightning damage now features the same damage scaling with spell Power as most other damaging spell payloads; this will result in higher damage at low Power and lower damage at high Power than previously
+    * Lightning damage now applies an effect called Arcing, which does additional damage to other creatures near the initial target
 * Allowed Spelltomes to be placed on Chiseled and Carved Bookshelves
 * Made crafting a Manafruit a requirement to unlock Expert Ritual Magick
 * Made wand transforms no longer activate while the player has an active spell ready to cast
