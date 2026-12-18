@@ -1462,6 +1462,8 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.deathMessage(DamageTypesPM.SORCERY_INFERNAL).name("%1$s was killed by %2$s using sorcery").item("%1$s was killed by %2$s using %3$s").build();
         this.deathMessage(DamageTypesPM.SORCERY_VOID).name("%1$s was killed by %2$s using sorcery").item("%1$s was killed by %2$s using %3$s").build();
         this.deathMessage(DamageTypesPM.SORCERY_HALLOWED).name("%1$s was killed by %2$s using sorcery").item("%1$s was killed by %2$s using %3$s").build();
+        this.deathMessage(DamageTypesPM.ARCING).name("%1$s was zapped to death by %2$s").build();
+        this.deathMessage(DamageTypesPM.UNATTRIBUTED_ARCING).name("%1$s was zapped to death").build();
         
         // Generate wand component localizations
         this.wandComponent(WandCore.HEARTWOOD).name("Heartwood").build();
