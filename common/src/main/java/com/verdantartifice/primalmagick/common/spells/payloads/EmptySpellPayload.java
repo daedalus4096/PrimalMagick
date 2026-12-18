@@ -37,7 +37,7 @@ public class EmptySpellPayload extends AbstractSpellPayload<EmptySpellPayload> {
     public static final StreamCodec<ByteBuf, EmptySpellPayload> STREAM_CODEC = StreamCodec.unit(EmptySpellPayload.INSTANCE);
     
     public static final String TYPE = "none";
-    public static final Identifier SPRITE = ResourceUtils.loc("gui/sprites/spells/empty");
+    public static final Identifier SPRITE = ResourceUtils.loc("spells/empty");
 
     @Override
     public void execute(HitResult target, Vec3 burstPoint, @NotNull SpellPackage spell, @NotNull Level world, @NotNull LivingEntity caster, ItemStack spellSource, Entity projectileEntity) {

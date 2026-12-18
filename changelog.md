@@ -13,6 +13,7 @@ v7.0.1
 * Added a config option to adjust the challenge posed by ritual instability; defaults to scaling with world difficulty
 * Reduced graphical stutter when siphoning Mana Fonts
 * Added new icons for all spell payloads
+* Added a wand HUD icon to more clearly indicate when no spell is selected
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 * Fixed a bug where the spell selection screen could be shown for Mundane Wands
