@@ -7,11 +7,8 @@ import com.verdantartifice.primalmagick.common.research.requirements.AbstractReq
 import com.verdantartifice.primalmagick.common.research.requirements.ResearchRequirement;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
 
@@ -63,8 +60,4 @@ public class PolymorphSheepSpellPayload extends AbstractPolymorphSpellPayload<Po
         return SPRITE;
     }
 
-    @Override
-    protected SoundEvent getCastSoundEvent(HolderLookup.Provider lookupProvider) {
-        return SoundEvents.SHEEP_AMBIENT;
-    }
 }

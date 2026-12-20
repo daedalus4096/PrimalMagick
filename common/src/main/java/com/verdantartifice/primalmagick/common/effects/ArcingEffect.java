@@ -73,7 +73,7 @@ public class ArcingEffect extends MobEffect {
                 PacketHandler.sendToAllAround(new SpellBoltPacket(afflicted.getEyePosition(1.0F), target.getEyePosition(1.0F), Sources.SKY.getColor()),
                         level, afflicted.blockPosition(), 64.0D);
             });
-            level.playSound(null, afflicted.blockPosition(), SoundsPM.ELECTRIC.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (float)(level.getRandom().nextGaussian() * 0.05D));
+            level.playSound(null, afflicted.blockPosition(), SoundsPM.EFFECT_ARCING.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (float)(level.getRandom().nextGaussian() * 0.05D));
         }
     }
 

@@ -88,7 +88,7 @@ public class CombatEvents {
                     target.hurtServer(serverLevel, DamageSourcesPM.hellishChain(attackerLevel.registryAccess(), attacker), amount / 2.0F);
                     PacketHandler.sendToAllAround(new SpellBoltPacket(targetEntity.getEyePosition(1.0F), target.getEyePosition(1.0F), Sources.INFERNAL.getColor()),
                             serverLevel, targetEntity.blockPosition(), 64.0D);
-                    attackerLevel.playSound(null, targetEntity.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 1.0F + (float)(attackerLevel.getRandom().nextGaussian() * 0.05D));
+                    attackerLevel.playSound(null, targetEntity.blockPosition(), SoundsPM.EFFECT_HELLISH_CHAIN.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (float)(attackerLevel.getRandom().nextGaussian() * 0.05D));
                 }
             }
         }
