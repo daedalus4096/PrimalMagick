@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.spells.payloads;
 
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.common.misc.EntitySwapper;
+import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellManager;
@@ -13,7 +14,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
@@ -79,12 +79,10 @@ public abstract class AbstractPolymorphSpellPayload<T extends AbstractPolymorphS
     public int getBaseManaCost(SpellPropertyConfiguration properties) {
         return 5 * properties.get(SpellPropertiesPM.NON_ZERO_DURATION.get());
     }
-    
-    protected abstract SoundEvent getCastSoundEvent(HolderLookup.Provider lookupProvider);
 
     @Override
     public void playSounds(@NotNull Level world, @NotNull BlockPos origin) {
-        world.playSound(null, origin, this.getCastSoundEvent(world.registryAccess()), SoundSource.PLAYERS, 1.0F, 1.0F + (float)(world.getRandom().nextGaussian() * 0.05D));
+        world.playSound(null, origin, SoundsPM.SPELL_POLYMORPH.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (float)(world.getRandom().nextGaussian() * 0.05D));
     }
 
     protected int getDurationSeconds(SpellPackage spell, DataComponentGetter sourceComponents, LivingEntity caster, HolderLookup.Provider registries) {

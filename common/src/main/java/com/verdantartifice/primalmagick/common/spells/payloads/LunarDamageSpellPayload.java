@@ -82,7 +82,7 @@ public class LunarDamageSpellPayload extends AbstractDamageSpellPayload<LunarDam
 
     @Override
     public void playSounds(@NotNull Level world, @NotNull BlockPos origin) {
-        world.playSound(null, origin, SoundsPM.MOONBEAM.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (float)(world.getRandom().nextGaussian() * 0.05D));
+        world.playSound(null, origin, SoundsPM.SPELL_LUNAR_DAMAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (float)(world.getRandom().nextGaussian() * 0.05D));
     }
 
     @Override

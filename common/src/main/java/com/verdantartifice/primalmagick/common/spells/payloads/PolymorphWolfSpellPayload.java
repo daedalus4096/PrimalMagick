@@ -7,13 +7,9 @@ import com.verdantartifice.primalmagick.common.research.requirements.AbstractReq
 import com.verdantartifice.primalmagick.common.research.requirements.ResearchRequirement;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.wolf.WolfSoundVariants;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -64,8 +60,4 @@ public class PolymorphWolfSpellPayload extends AbstractPolymorphSpellPayload<Pol
         return SPRITE;
     }
 
-    @Override
-    protected SoundEvent getCastSoundEvent(HolderLookup.Provider lookupProvider) {
-        return lookupProvider.lookupOrThrow(Registries.WOLF_SOUND_VARIANT).getOrThrow(WolfSoundVariants.CLASSIC).value().adultSounds().ambientSound().value();
-    }
 }

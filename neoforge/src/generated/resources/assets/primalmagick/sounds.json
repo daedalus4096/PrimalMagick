@@ -4,9 +4,32 @@
       "primalmagick:angels"
     ]
   },
+  "arcing": {
+    "sounds": [
+      "primalmagick:effects/arcing/trigger1",
+      "primalmagick:effects/arcing/trigger2",
+      "primalmagick:effects/arcing/trigger3",
+      "primalmagick:effects/arcing/trigger4"
+    ]
+  },
   "blood": {
     "sounds": [
       "primalmagick:blood"
+    ]
+  },
+  "blood_damage": {
+    "sounds": [
+      "primalmagick:spells/blood_damage/cast1",
+      "primalmagick:spells/blood_damage/cast2",
+      "primalmagick:spells/blood_damage/cast3",
+      "primalmagick:spells/blood_damage/cast4"
+    ]
+  },
+  "break": {
+    "sounds": [
+      "primalmagick:spells/break/cast1",
+      "primalmagick:spells/break/cast2",
+      "primalmagick:spells/break/cast3"
     ]
   },
   "clank": {
@@ -23,6 +46,66 @@
       "primalmagick:coins3"
     ]
   },
+  "conjure_animal": {
+    "sounds": [
+      "primalmagick:spells/conjure_animal/cast1",
+      "primalmagick:spells/conjure_animal/cast2",
+      "primalmagick:spells/conjure_animal/cast3"
+    ]
+  },
+  "conjure_lava": {
+    "sounds": [
+      "primalmagick:spells/conjure_lava/cast1",
+      "primalmagick:spells/conjure_lava/cast2",
+      "primalmagick:spells/conjure_lava/cast3",
+      "primalmagick:spells/conjure_lava/cast4"
+    ]
+  },
+  "conjure_light": {
+    "sounds": [
+      "primalmagick:spells/conjure_light/cast1",
+      "primalmagick:spells/conjure_light/cast2",
+      "primalmagick:spells/conjure_light/cast3",
+      "primalmagick:spells/conjure_light/cast4"
+    ]
+  },
+  "conjure_stone": {
+    "sounds": [
+      "primalmagick:spells/conjure_stone/cast1",
+      "primalmagick:spells/conjure_stone/cast2",
+      "primalmagick:spells/conjure_stone/cast3"
+    ]
+  },
+  "conjure_water": {
+    "sounds": [
+      "primalmagick:spells/conjure_water/cast1",
+      "primalmagick:spells/conjure_water/cast2",
+      "primalmagick:spells/conjure_water/cast3"
+    ]
+  },
+  "consecrate": {
+    "sounds": [
+      "primalmagick:spells/consecrate/cast1",
+      "primalmagick:spells/consecrate/cast2",
+      "primalmagick:spells/consecrate/cast3",
+      "primalmagick:spells/consecrate/cast4"
+    ]
+  },
+  "drain_soul": {
+    "sounds": [
+      "primalmagick:spells/drain_soul/cast1",
+      "primalmagick:spells/drain_soul/cast2",
+      "primalmagick:spells/drain_soul/cast3",
+      "primalmagick:spells/drain_soul/cast4"
+    ]
+  },
+  "earth_damage": {
+    "sounds": [
+      "primalmagick:spells/earth_damage/cast1",
+      "primalmagick:spells/earth_damage/cast2",
+      "primalmagick:spells/earth_damage/cast3"
+    ]
+  },
   "egg_crack": {
     "sounds": [
       "primalmagick:egg_crack"
@@ -31,6 +114,26 @@
   "electric": {
     "sounds": [
       "primalmagick:electric"
+    ]
+  },
+  "flame_damage": {
+    "sounds": [
+      "primalmagick:spells/flame_damage/cast1",
+      "primalmagick:spells/flame_damage/cast2",
+      "primalmagick:spells/flame_damage/cast3",
+      "primalmagick:spells/flame_damage/cast4"
+    ]
+  },
+  "flight": {
+    "sounds": [
+      "primalmagick:spells/flight/cast1",
+      "primalmagick:spells/flight/cast2"
+    ]
+  },
+  "frost_damage": {
+    "sounds": [
+      "primalmagick:spells/frost_damage/cast1",
+      "primalmagick:spells/frost_damage/cast2"
     ]
   },
   "harp": {
@@ -43,11 +146,48 @@
       "primalmagick:heal"
     ]
   },
+  "healing": {
+    "sounds": [
+      "primalmagick:spells/healing/cast1",
+      "primalmagick:spells/healing/cast2",
+      "primalmagick:spells/healing/cast3",
+      "primalmagick:spells/healing/cast4"
+    ]
+  },
+  "hellish_chain": {
+    "sounds": [
+      "primalmagick:effects/hellish_chain/trigger1",
+      "primalmagick:effects/hellish_chain/trigger2",
+      "primalmagick:effects/hellish_chain/trigger3"
+    ]
+  },
+  "holy_damage": {
+    "sounds": [
+      "primalmagick:spells/holy_damage/cast1",
+      "primalmagick:spells/holy_damage/cast2",
+      "primalmagick:spells/holy_damage/cast3",
+      "primalmagick:spells/holy_damage/cast4"
+    ]
+  },
   "ice": {
     "sounds": [
       "primalmagick:ice1",
       "primalmagick:ice2",
       "primalmagick:ice3"
+    ]
+  },
+  "lightning_damage": {
+    "sounds": [
+      "primalmagick:spells/lightning_damage/cast1",
+      "primalmagick:spells/lightning_damage/cast2",
+      "primalmagick:spells/lightning_damage/cast3"
+    ]
+  },
+  "lunar_damage": {
+    "sounds": [
+      "primalmagick:spells/lunar_damage/cast1",
+      "primalmagick:spells/lunar_damage/cast2",
+      "primalmagick:spells/lunar_damage/cast3"
     ]
   },
   "moonbeam": {
@@ -58,6 +198,14 @@
   "page": {
     "sounds": [
       "primalmagick:page"
+    ]
+  },
+  "polymorph": {
+    "sounds": [
+      "primalmagick:spells/polymorph/cast1",
+      "primalmagick:spells/polymorph/cast2",
+      "primalmagick:spells/polymorph/cast3",
+      "primalmagick:spells/polymorph/cast4"
     ]
   },
   "poof": {
@@ -82,9 +230,25 @@
       "primalmagick:scan"
     ]
   },
+  "shear": {
+    "sounds": [
+      "primalmagick:spells/shear/cast1",
+      "primalmagick:spells/shear/cast2",
+      "primalmagick:spells/shear/cast3",
+      "primalmagick:spells/shear/cast4"
+    ]
+  },
   "shimmer": {
     "sounds": [
       "primalmagick:shimmer"
+    ]
+  },
+  "solar_damage": {
+    "sounds": [
+      "primalmagick:spells/solar_damage/cast1",
+      "primalmagick:spells/solar_damage/cast2",
+      "primalmagick:spells/solar_damage/cast3",
+      "primalmagick:spells/solar_damage/cast4"
     ]
   },
   "sunbeam": {
@@ -92,6 +256,14 @@
       "primalmagick:sunbeam1",
       "primalmagick:sunbeam2",
       "primalmagick:sunbeam3"
+    ]
+  },
+  "teleport": {
+    "sounds": [
+      "primalmagick:spells/teleport/cast1",
+      "primalmagick:spells/teleport/cast2",
+      "primalmagick:spells/teleport/cast3",
+      "primalmagick:spells/teleport/cast4"
     ]
   },
   "treefolk_death": {
@@ -105,6 +277,13 @@
       "primalmagick:treefolk_hurt1",
       "primalmagick:treefolk_hurt2",
       "primalmagick:treefolk_hurt3"
+    ]
+  },
+  "void_damage": {
+    "sounds": [
+      "primalmagick:spells/void_damage/cast1",
+      "primalmagick:spells/void_damage/cast2",
+      "primalmagick:spells/void_damage/cast3"
     ]
   },
   "whispers": {

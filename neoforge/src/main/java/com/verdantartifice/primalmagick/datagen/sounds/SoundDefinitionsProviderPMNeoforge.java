@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.datagen.sounds;
 import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.common.registries.IRegistryItem;
 import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
@@ -33,7 +34,7 @@ public class SoundDefinitionsProviderPMNeoforge extends SoundDefinitionsProvider
     
     @Override
     public void registerSounds() {
-        // Register sound event data
+        // Register legacy sound event data
         this.addSingle(SoundsPM.PAGE);
         this.addSingle(SoundsPM.POOF);
         this.addSingle(SoundsPM.SCAN);
@@ -56,7 +57,35 @@ public class SoundDefinitionsProviderPMNeoforge extends SoundDefinitionsProvider
         this.addMultiple(SoundsPM.CLANK, 3);
         this.addSingle(SoundsPM.HARP);
         this.addSingle(SoundsPM.RITUAL);
-        
+
+        // Register mob effect sound event data
+        this.addEffectTriggers(SoundsPM.EFFECT_ARCING, 4);
+        this.addEffectTriggers(SoundsPM.EFFECT_HELLISH_CHAIN, 3);
+
+        // Register spell sound event data
+        this.addSpellCasts(SoundsPM.SPELL_BLOOD_DAMAGE, 4);
+        this.addSpellCasts(SoundsPM.SPELL_BREAK, 3);
+        this.addSpellCasts(SoundsPM.SPELL_CONJURE_ANIMAL, 3);
+        this.addSpellCasts(SoundsPM.SPELL_CONJURE_LAVA, 4);
+        this.addSpellCasts(SoundsPM.SPELL_CONJURE_LIGHT, 4);
+        this.addSpellCasts(SoundsPM.SPELL_CONJURE_STONE, 3);
+        this.addSpellCasts(SoundsPM.SPELL_CONJURE_WATER, 3);
+        this.addSpellCasts(SoundsPM.SPELL_CONSECRATE, 4);
+        this.addSpellCasts(SoundsPM.SPELL_DRAIN_SOUL, 4);
+        this.addSpellCasts(SoundsPM.SPELL_EARTH_DAMAGE, 3);
+        this.addSpellCasts(SoundsPM.SPELL_FLAME_DAMAGE, 4);
+        this.addSpellCasts(SoundsPM.SPELL_FLIGHT, 2);
+        this.addSpellCasts(SoundsPM.SPELL_FROST_DAMAGE, 2);
+        this.addSpellCasts(SoundsPM.SPELL_HEALING, 4);
+        this.addSpellCasts(SoundsPM.SPELL_HOLY_DAMAGE, 4);
+        this.addSpellCasts(SoundsPM.SPELL_LIGHTNING_DAMAGE, 3);
+        this.addSpellCasts(SoundsPM.SPELL_LUNAR_DAMAGE, 3);
+        this.addSpellCasts(SoundsPM.SPELL_POLYMORPH, 4);
+        this.addSpellCasts(SoundsPM.SPELL_SHEAR, 4);
+        this.addSpellCasts(SoundsPM.SPELL_SOLAR_DAMAGE, 4);
+        this.addSpellCasts(SoundsPM.SPELL_TELEPORT, 4);
+        this.addSpellCasts(SoundsPM.SPELL_VOID_DAMAGE, 3);
+
         // Verify that all mod sound events have been registered
         this.verifyComplete();
     }
@@ -68,6 +97,20 @@ public class SoundDefinitionsProviderPMNeoforge extends SoundDefinitionsProvider
     private void addMultiple(IRegistryItem<SoundEvent, SoundEvent> eventSupplier, int count) {
         SoundDefinition def = definition();
         IntStream.rangeClosed(1, count).forEach(val -> def.with(sound(eventSupplier.getId().withSuffix(Integer.toString(val)))));
+        this.add(eventSupplier.get(), def);
+    }
+
+    private void addEffectTriggers(IRegistryItem<SoundEvent, SoundEvent> eventSupplier, int count) {
+        SoundDefinition def = definition();
+        Identifier baseId = ResourceUtils.loc(String.join("/", "effects", eventSupplier.getId().getPath(), "trigger"));
+        IntStream.rangeClosed(1, count).forEach(val -> def.with(sound(baseId.withSuffix(Integer.toString(val)))));
+        this.add(eventSupplier.get(), def);
+    }
+
+    private void addSpellCasts(IRegistryItem<SoundEvent, SoundEvent> eventSupplier, int count) {
+        SoundDefinition def = definition();
+        Identifier baseId = ResourceUtils.loc(String.join("/", "spells", eventSupplier.getId().getPath(), "cast"));
+        IntStream.rangeClosed(1, count).forEach(val -> def.with(sound(baseId.withSuffix(Integer.toString(val)))));
         this.add(eventSupplier.get(), def);
     }
 
