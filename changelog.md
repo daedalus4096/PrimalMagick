@@ -1,6 +1,7 @@
 v7.0.1
 ------
 * Added the ability to bookmark topics in the Grimoire, for easier navigation
+* Added new icons and sound effects for all spell payloads
 * Made wand transform recipes configurable by datapack
 * Revamped the Conjure Animal spell payload
     * Conjurable entities and their weights are now datapackable
@@ -15,7 +16,6 @@ v7.0.1
 * Made wand transforms no longer activate while the player has an active spell ready to cast
 * Added a config option to adjust the challenge posed by ritual instability; defaults to scaling with world difficulty
 * Reduced graphical stutter when siphoning Mana Fonts
-* Added new icons for all spell payloads
 * Added a wand HUD icon to more clearly indicate when no spell is selected
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
