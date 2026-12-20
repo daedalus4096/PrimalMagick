@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.effects;
 
-import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.common.damagesource.DamageSourcesPM;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
 import com.verdantartifice.primalmagick.common.network.packets.fx.SpellBoltPacket;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.slf4j.Logger;
 
 import java.util.List;
 
@@ -31,7 +29,6 @@ import java.util.List;
 public class ArcingEffect extends MobEffect {
     public static final int DAMAGE_INTERVAL = 40;
     public static final double MAX_RANGE = 4.0D;
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     public ArcingEffect(MobEffectCategory category, int color) {
         super(category, color);
@@ -40,7 +37,6 @@ public class ArcingEffect extends MobEffect {
     @Override
     public void applyInstantenousEffect(@NotNull ServerLevel level, @Nullable Entity source, @Nullable Entity owner, @NotNull LivingEntity mob, int amplification, double scale) {
         // Do an instant pulse with the indirect damage type upon application to generate correct anger in the targets
-        LOGGER.warn("Applying instant Arcing pulse to {}", mob);
         doPulse(level, mob, source, owner);
         super.applyInstantenousEffect(level, source, owner, mob, amplification, scale);
     }
@@ -48,7 +44,6 @@ public class ArcingEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(@NotNull ServerLevel level, @NotNull LivingEntity mob, int amplification) {
         // Subsequent pulses should use unattributed damage, since the original source of the effect is not available at this point
-        LOGGER.warn("Ticking periodic Arcing pulse to {}", mob);
         doPulse(level, mob, null, null);
         return super.applyEffectTick(level, mob, amplification);
     }
