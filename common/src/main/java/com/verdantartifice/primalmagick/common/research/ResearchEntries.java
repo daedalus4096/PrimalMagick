@@ -62,6 +62,7 @@ public class ResearchEntries {
     // Fundamentals research entries
     public static final ResourceKey<ResearchEntry> FIRST_STEPS = create("first_steps");
     public static final ResourceKey<ResearchEntry> THEORYCRAFTING = create("theorycrafting");
+    public static final ResourceKey<ResearchEntry> COLLABORATION = create("collaboration");
     public static final ResourceKey<ResearchEntry> ATTUNEMENTS = create("attunements");
     public static final ResourceKey<ResearchEntry> LINGUISTICS = create("linguistics");
     public static final ResourceKey<ResearchEntry> UNLOCK_MANAWEAVING = create("unlock_manaweaving");
@@ -427,6 +428,10 @@ public class ResearchEntries {
                         .recipe(ItemsPM.ENCHANTED_INK_AND_QUILL.get()).end()
                 .stage().requiredStat(StatsPM.THEORIES_FORMED, 1).recipe(ItemsPM.RESEARCH_TABLE.get()).recipe(ItemsPM.ENCHANTED_INK.get()).recipe(ItemsPM.ENCHANTED_INK_AND_QUILL.get()).end()
                 .stage().recipe(ItemsPM.RESEARCH_TABLE.get()).recipe(ItemsPM.ENCHANTED_INK.get()).recipe(ItemsPM.ENCHANTED_INK_AND_QUILL.get()).end()
+                .build());
+        register(context, COLLABORATION, key -> ResearchEntry.builder(key).discipline(discipline).parent(THEORYCRAFTING)
+                .stage().requiredObservations(1).end()
+                .stage().end()
                 .build());
         register(context, ATTUNEMENTS, key -> ResearchEntry.builder(key).discipline(discipline).parent(FIRST_STEPS)
                 .stage().requiredObservations(1).end()

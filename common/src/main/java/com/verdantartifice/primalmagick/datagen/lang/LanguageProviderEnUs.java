@@ -939,6 +939,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.item(ItemsPM.MANA_ORB_ADEPT).name("Adept's Mana Orb").build();
         this.item(ItemsPM.MANA_ORB_WIZARD).name("Wizard's Mana Orb").build();
         this.item(ItemsPM.MANA_ORB_ARCHMAGE).name("Archmage's Mana Orb").build();
+        this.item(ItemsPM.WHITEBOARD).name("Arcane Whiteboard").build();
         
         // Generate miscellaneous tooltip localizations
         this.tooltip("sanguine_core").sub("1").output("Durability: %1$d").end().build();
@@ -2419,6 +2420,12 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
                 .add("Okay, I think I've got this figured out.  I'm going to need to set up a dedicated space for my research work, and I'm going to need writing materials.  Lots of paper, and special enchanted ink.")
                 .add("My research table is in place, so it's time to get to work.<BR>Once I place some writing materials on my research table, I'll be able to start on the first research project that comes to mind.  Projects come in many different shapes and sizes, but they all require materials for the best chance of success.  The materials needed for a project will be listed at the bottom of its card.<BR>Sometimes the material will be consumed as part of completing the project.  If this is the case, it will be marked with an exclamation point.  For those without an exclamation point, I simply need to have the material on hand; it won't be lost.<BR>If the material is a block and it's not slated to be consumed by the project, then I don't even need to have it on my person.  Simply having the block placed near the research table, within five blocks, will be good enough.<BR>The current success chance of the project is listed on its completion button.  Selecting materials to use for the project will increase my chances of success.  Should the project be a success, I'll make progress towards forming a Theory.  If it fails, I'll gain nothing.<BR>Having one or more research aids within five blocks of my research table might also be a good idea, but it's not mandatory.  Research aids will unlock special research projects that are easier to complete and make more Theory progress.  My analysis table would be a good start.  There may be other blocks that make good research aids, but I'll have to experiment to find out what they are.")
                 .add("I've formed my first theory!  This will definitely prove useful later in my studies.<BR>I should expect research projects to become more difficult as I exhaust the low-hanging fruit.  They'll probably have lower starting success chances and require more research materials the more projects I complete.  This will only make bonus projects unlocked by research aids more economical, so I should definitely try to identify as many of them as I can.<BR>Remember, self: the research table only detects blocks within five blocks of itself.  Try an analysis table as a starting research aid.<BR>Another useful application of my new ink is that I can use it to create writable books using only a small amount of material.  This may come in handy should my inner poet resurface.")
+                .end()
+            .build();
+        this.researchEntry(ResearchEntries.COLLABORATION, lookupProvider).name("Collaboration")
+            .stages()
+                .add("The journey of magickal discovery may be a personal one, but that doesn't mean I have to walk it alone. I'm sure the ancients didn't. I should prepare some kind of tool to better collaborate with my peers.")
+                .add("This will do nicely! I've been able to construct a simple drawing board from a thin sheet of marble that I can use to share my discoveries. With a little bit of Enchanted Ink, I can write up everything I've learned in a way easy to grasp by others, and they can reciprocate!")
                 .end()
             .build();
         this.researchEntry(ResearchEntries.ATTUNEMENTS, lookupProvider).name("Attunements")

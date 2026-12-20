@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.util;
 
+import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
 import com.verdantartifice.primalmagick.common.network.packets.fx.TeleportArrivalPacket;
 import com.verdantartifice.primalmagick.common.stats.StatsManager;
@@ -67,6 +69,8 @@ public class EntityUtils {
             stack = new ItemStack(Items.END_CRYSTAL);
         } else if (entity.getType().equals(EntityType.PAINTING)) {
             stack = new ItemStack(Items.PAINTING);
+        } else if (entity.is(EntityTypesPM.WHITEBOARD.get())) {
+            stack = new ItemStack(ItemsPM.WHITEBOARD.get());
         }
         return stack;
     }

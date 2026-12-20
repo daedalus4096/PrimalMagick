@@ -524,6 +524,7 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         itemModels.generateFlatItem(ItemsPM.INFERNAL_NOTES.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsPM.VOID_NOTES.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsPM.SHEEP_TOME.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsPM.WHITEBOARD.get(), ModelTemplates.FLAT_ITEM);
 
         // Generate essence items
         EssenceItem.getAllEssences().forEach(item -> itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
