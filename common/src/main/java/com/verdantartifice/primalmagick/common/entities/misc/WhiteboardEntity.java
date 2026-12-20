@@ -1,0 +1,207 @@
+package com.verdantartifice.primalmagick.common.entities.misc;
+
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.WhiteboardDataComponent;
+import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
+import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
+import com.verdantartifice.primalmagick.common.research.ResearchEntry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerEntity;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class WhiteboardEntity extends HangingEntity {
+    private static final EntityDataAccessor<WhiteboardDataComponent> WHITEBOARD_DATA = SynchedEntityData.defineId(WhiteboardEntity.class, EntityDataSerializersPM.WHITEBOARD_DATA.get());
+
+    public static final float DEPTH = 0.0625F;
+    private static final int WIDTH = 3;
+    private static final int HEIGHT = 2;
+
+    public WhiteboardEntity(EntityType<? extends HangingEntity> type, Level level) {
+        super(type, level);
+    }
+
+    private WhiteboardEntity(Level level, BlockPos pos) {
+        super(EntityTypesPM.WHITEBOARD.get(), level, pos);
+    }
+
+    public WhiteboardEntity(Level level, BlockPos pos, Direction direction) {
+        this(level, pos);
+        this.setDirection(direction);
+    }
+
+    public WhiteboardEntity(Level level, BlockPos pos, Direction direction, WhiteboardDataComponent dataComponent) {
+        this(level, pos, direction);
+        this.setWhiteboardData(dataComponent);
+    }
+
+    @Override
+    protected void defineSynchedData(@NotNull SynchedEntityData.Builder entityData) {
+        super.defineSynchedData(entityData);
+        entityData.define(WHITEBOARD_DATA, WhiteboardDataComponent.EMPTY);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(@NotNull EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
+        if (WHITEBOARD_DATA.equals(accessor)) {
+            this.recalculateBoundingBox();
+        }
+    }
+
+    private void setWhiteboardData(@NotNull WhiteboardDataComponent data) {
+        this.entityData.set(WHITEBOARD_DATA, data);
+    }
+
+    public WhiteboardDataComponent getWhiteboardData() {
+        return this.entityData.get(WHITEBOARD_DATA);
+    }
+
+    public <T> @Nullable T get(@NotNull DataComponentType<? extends T> type) {
+        return type == DataComponentsPM.WHITEBOARD.get() ? castComponentValue(type, this.getWhiteboardData()) : super.get(type);
+    }
+
+    @Override
+    protected void applyImplicitComponents(@NotNull DataComponentGetter components) {
+        this.applyImplicitComponentIfPresent(components, DataComponentsPM.WHITEBOARD.get());
+        super.applyImplicitComponents(components);
+    }
+
+    @Override
+    protected <T> boolean applyImplicitComponent(@NotNull DataComponentType<T> type, @NotNull T value) {
+        if (type == DataComponentsPM.WHITEBOARD.get()) {
+            this.setWhiteboardData(castComponentValue(DataComponentsPM.WHITEBOARD.get(), value));
+            return true;
+        } else {
+            return super.applyImplicitComponent(type, value);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+        output.store("Facing", Direction.LEGACY_ID_CODEC_2D, this.getDirection());
+        super.addAdditionalSaveData(output);
+
+        ValueOutput.ValueOutputList childList = output.childrenList("ResearchEntries");
+        this.getWhiteboardData().entries().stream().map(Holder::unwrapKey).forEach(entryOpt -> {
+            entryOpt.ifPresent(entryKey -> {
+                ValueOutput child = childList.addChild();
+                child.store("Id", Identifier.CODEC, entryKey.identifier());
+            });
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    protected void readAdditionalSaveData(@NotNull ValueInput input) {
+        Direction direction = input.read("Facing", Direction.LEGACY_ID_CODEC_2D).orElse(Direction.SOUTH);
+        super.readAdditionalSaveData(input);
+        this.setDirection(direction);
+
+        List<Holder<ResearchEntry>> data = new ArrayList<>();
+        HolderLookup.Provider registries = Objects.requireNonNull(input.lookup());
+        input.childrenList("ResearchEntries").ifPresent(childList -> {
+            childList.forEach(child -> {
+                child.read("Id", Identifier.CODEC).map(id -> ResourceKey.create(RegistryKeysPM.RESEARCH_ENTRIES, id)).flatMap(registries::get).ifPresent(data::add);
+            });
+        });
+        this.setWhiteboardData(new WhiteboardDataComponent(data));
+    }
+
+    @Override
+    @NotNull
+    protected AABB calculateBoundingBox(@NotNull BlockPos blockPos, @NotNull Direction direction) {
+        final float shiftToBlockWall = 0.46875F;
+        Vec3 attachedToWall = Vec3.atCenterOf(pos).relative(direction, -shiftToBlockWall);
+        double horizontalOffset = this.offsetForPaintingSize(WIDTH);
+        double verticalOffset = this.offsetForPaintingSize(HEIGHT);
+        Direction left = direction.getCounterClockWise();
+        Vec3 position = attachedToWall.relative(left, horizontalOffset).relative(Direction.UP, verticalOffset);
+        Direction.Axis axis = direction.getAxis();
+        double xSize = axis == Direction.Axis.X ? (double)DEPTH : (double)WIDTH;
+        double zSize = axis == Direction.Axis.Z ? (double)DEPTH : (double)WIDTH;
+        return AABB.ofSize(position, xSize, HEIGHT, zSize);
+    }
+
+    private double offsetForPaintingSize(int size) {
+        return size % 2 == 0 ? (double)0.5F : (double)0.0F;
+    }
+
+    @Override
+    public void playPlacementSound() {
+        this.playSound(SoundEvents.PAINTING_PLACE, 1.0F, 1.0F);
+    }
+
+    @Override
+    public void dropItem(ServerLevel serverLevel, @Nullable Entity entity) {
+        if (serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
+            this.playSound(SoundEvents.PAINTING_BREAK, 1.0F, 1.0F);
+            if (entity instanceof Player player && player.hasInfiniteMaterials()) {
+                return;
+            }
+
+            this.spawnAtLocation(serverLevel, ItemsPM.WHITEBOARD.get());
+        }
+    }
+
+    @Override
+    public void snapTo(double x, double y, double z, float yRot, float xRot) {
+        this.setPos(x, y, z);
+    }
+
+    @Override
+    @NotNull
+    public Vec3 trackingPosition() {
+        return Vec3.atLowerCornerOf(this.pos);
+    }
+
+    @Override
+    @NotNull
+    public Packet<ClientGamePacketListener> getAddEntityPacket(@NotNull ServerEntity serverEntity) {
+        return new ClientboundAddEntityPacket(this, this.getDirection().get3DDataValue(), this.getPos());
+    }
+
+    @Override
+    public void recreateFromPacket(@NotNull ClientboundAddEntityPacket packet) {
+        super.recreateFromPacket(packet);
+        this.setDirection(Direction.from3DDataValue(packet.getData()));
+    }
+
+    @Override
+    public @Nullable ItemStack getPickResult() {
+        return new ItemStack(ItemsPM.WHITEBOARD.get());
+    }
+}

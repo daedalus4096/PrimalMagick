@@ -11,6 +11,7 @@ import com.verdantartifice.primalmagick.common.components.ManaDiscountDataCompon
 import com.verdantartifice.primalmagick.common.components.MoreInfoDataComponent;
 import com.verdantartifice.primalmagick.common.components.ResearchDiscoveryDataComponent;
 import com.verdantartifice.primalmagick.common.components.StyledItemLore;
+import com.verdantartifice.primalmagick.common.components.WhiteboardDataComponent;
 import com.verdantartifice.primalmagick.common.creative.CreativeModeTabsPM;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
@@ -51,6 +52,7 @@ import com.verdantartifice.primalmagick.common.items.misc.SanguineCoreItem;
 import com.verdantartifice.primalmagick.common.items.misc.SeascribePenItem;
 import com.verdantartifice.primalmagick.common.items.misc.SpellcraftingAltarBlockItem;
 import com.verdantartifice.primalmagick.common.items.misc.TickStickItem;
+import com.verdantartifice.primalmagick.common.items.misc.WhiteboardItem;
 import com.verdantartifice.primalmagick.common.items.tools.AbstractTieredBowItem;
 import com.verdantartifice.primalmagick.common.items.tools.ForbiddenBowItem;
 import com.verdantartifice.primalmagick.common.items.tools.ForbiddenSwordItem;
@@ -684,6 +686,7 @@ public class ItemsPM {
     public static final IRegistryItem<Item, Item> INFERNAL_NOTES = registerSimpleItemSupplier("infernal_notes", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(Sources.INFERNAL)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.infernal_notes.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
     public static final IRegistryItem<Item, Item> VOID_NOTES = registerSimpleItemSupplier("void_notes", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(Sources.VOID)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("item.primalmagick.void_notes.tooltip")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
     public static final IRegistryItem<Item, Item> SHEEP_TOME = registerSimpleItemSupplier("sheep_tome", () -> new Item.Properties().rarity(Rarity.UNCOMMON).component(DataComponentsPM.RESEARCH_DISCOVERY.get(), new ResearchDiscoveryDataComponent(ResearchEntries.SPELL_PAYLOAD_POLYMORPH_SHEEP)).component(DataComponents.CONSUMABLE, ConsumablesPM.DEFAULT_TOME).component(DataComponentsPM.STYLED_ITEM_LORE.get(), new StyledItemLore(List.of(Component.translatable("tooltip.primalmagick.research_item")), Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))));
+    public static final IRegistryItem<Item, WhiteboardItem> WHITEBOARD = registerSupplier("whiteboard", WhiteboardItem::new, () -> new Item.Properties().stacksTo(1).component(DataComponentsPM.WHITEBOARD.get(), WhiteboardDataComponent.EMPTY));
 
     // Register dust essence items
     public static final IRegistryItem<Item, EssenceItem> ESSENCE_DUST_EARTH = registerSupplier("essence_dust_earth", props -> new EssenceItem(EssenceType.DUST, Sources.EARTH, props));
