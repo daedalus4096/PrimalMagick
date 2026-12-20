@@ -1070,6 +1070,9 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.tooltip("bookmark_stub").sub("left_click").output("Click to bookmark topic").end().build();
         this.tooltip("bookmark_stub").sub("shift_click").output("Shift-click to change color").end().build();
         this.tooltip("bookmark_main").sub("left_click").output("Click to navigate to main index").end().build();
+        this.tooltip("whiteboard").sub("entry_count").sub("empty").output("No discoveries written").end().build();
+        this.tooltip("whiteboard").sub("entry_count").sub("single").output("1 discovery written").end().build();
+        this.tooltip("whiteboard").sub("entry_count").sub("multiple").output("%1$d discoveries written").end().build();
 
         // Generate miscellaneous GUI label localizations
         this.label("crafting").sub("mana").output("%1$s %2$s mana").end().build();

@@ -27,5 +27,6 @@ public class TooltipEventListeners {
         event.registerComponentAppenderAfter(DataComponentsPM.MANA_DISCOUNT.get(), DataComponentsPM.INSCRIBED_RUNES.get(), TooltipAppender.createComponentAppender(DataComponentsPM.MANA_DISCOUNT.get()));
         event.registerComponentAppenderAfter(DataComponentsPM.MODULAR_WAND.get(), DataComponentsPM.MANA_DISCOUNT.get(), TooltipAppender.createComponentAppender(DataComponentsPM.MODULAR_WAND.get()));
         event.registerComponentAppenderAfter(DataComponentsPM.WARD_LEVEL.get(), DataComponentsPM.MODULAR_WAND.get(), TooltipAppender.createComponentAppender(DataComponentsPM.WARD_LEVEL.get()));
+        event.registerComponentAppenderAfter(DataComponentsPM.WHITEBOARD.get(), DataComponents.PAINTING_VARIANT, TooltipAppender.createComponentAppender(DataComponentsPM.WHITEBOARD.get()));
     }
 }

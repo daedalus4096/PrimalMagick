@@ -14,11 +14,13 @@ import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.common.util.StreamCodecUtils;
 import com.verdantartifice.primalmagick.platform.Services;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -75,6 +77,14 @@ public record ResearchEntry(ResearchEntryKey key, Optional<ResearchDisciplineKey
                 ResearchStage.streamCodec().apply(ByteBufCodecs.list()), ResearchEntry::stages,
                 ResearchAddendum.streamCodec().apply(ByteBufCodecs.list()), ResearchEntry::addenda,
                 ResearchEntry::new);
+    }
+
+    public static Codec<Holder<ResearchEntry>> holderCodec() {
+        return RegistryFixedCodec.create(RegistryKeysPM.RESEARCH_ENTRIES);
+    }
+
+    public static StreamCodec<RegistryFriendlyByteBuf, Holder<ResearchEntry>> holderStreamCodec() {
+        return ByteBufCodecs.holder(RegistryKeysPM.RESEARCH_ENTRIES, streamCodec());
     }
     
     public static Builder builder(ResourceKey<ResearchEntry> key) {
