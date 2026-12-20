@@ -2226,7 +2226,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.concoction("fuse").sub("long").output("5s").end().build();
         
         // Generate keybind localizations
-        this.add(KeyBindings.KEY_CATEGORY.id().toString(), Constants.MOD_NAME);
+        this.add("key.category.primalmagick.primalmagick", Constants.MOD_NAME);
         this.keyMapping(KeyBindings.CHANGE_SPELL_KEY, "change_spell").name("Change Active Spell").build();
         this.keyMapping(KeyBindings.CARPET_FORWARD_KEY, "carpet_forward").name("Flying Carpet Forward").build();
         this.keyMapping(KeyBindings.CARPET_BACKWARD_KEY, "carpet_backward").name("Flying Carpet Backward").build();

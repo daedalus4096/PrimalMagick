@@ -20,6 +20,7 @@ v7.0.1
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 * Fixed a bug where the spell selection screen could be shown for Mundane Wands
+* Fixed a localization error in the registered key binding category
 
 v7.0.0-beta
 -----------
