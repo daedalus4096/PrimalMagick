@@ -46,8 +46,8 @@ public class WhiteboardEntity extends HangingEntity {
     private static final EntityDataAccessor<WhiteboardDataComponent> WHITEBOARD_DATA = SynchedEntityData.defineId(WhiteboardEntity.class, EntityDataSerializersPM.WHITEBOARD_DATA.get());
 
     public static final float DEPTH = 0.0625F;
-    private static final int WIDTH = 3;
-    private static final int HEIGHT = 2;
+    public static final int WIDTH = 3;
+    public static final int HEIGHT = 2;
 
     public WhiteboardEntity(EntityType<? extends HangingEntity> type, Level level) {
         super(type, level);

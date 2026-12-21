@@ -23,6 +23,7 @@ import com.verdantartifice.primalmagick.client.renderers.entity.SinCrystalRender
 import com.verdantartifice.primalmagick.client.renderers.entity.SpellMineRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.SpellProjectileRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.TreefolkRenderer;
+import com.verdantartifice.primalmagick.client.renderers.entity.WhiteboardRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.FlyingCarpetModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.InnerDemonModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.PixieHouseModel;
@@ -113,6 +114,7 @@ public class EntityRendererEvents {
         entityRenderers.register(EntityTypesPM.BASIC_GUARDIAN_PIXIE.get(), BasicGuardianPixieRenderer::new);
         entityRenderers.register(EntityTypesPM.GRAND_GUARDIAN_PIXIE.get(), GrandGuardianPixieRenderer::new);
         entityRenderers.register(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE.get(), MajesticGuardianPixieRenderer::new);
+        entityRenderers.register(EntityTypesPM.WHITEBOARD.get(), WhiteboardRenderer::new);
     }
 
     public interface EntityRendererRegistrar {
