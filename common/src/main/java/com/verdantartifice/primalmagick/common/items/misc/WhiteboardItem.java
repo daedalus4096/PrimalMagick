@@ -35,7 +35,7 @@ public class WhiteboardItem extends Item {
             return InteractionResult.FAIL;
         } else {
             Level level = context.getLevel();
-            WhiteboardEntity entity = new WhiteboardEntity(level, pos, clickedFace);
+            WhiteboardEntity entity = new WhiteboardEntity(level, blockPos, clickedFace);
             EntityType.<WhiteboardEntity>createDefaultStackConfig(level, itemInHand, player).accept(entity);
             if (entity.survives()) {
                 if (!level.isClientSide()) {

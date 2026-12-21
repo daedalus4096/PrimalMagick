@@ -73,14 +73,6 @@ public class WhiteboardEntity extends HangingEntity {
         entityData.define(WHITEBOARD_DATA, WhiteboardDataComponent.EMPTY);
     }
 
-    @Override
-    public void onSyncedDataUpdated(@NotNull EntityDataAccessor<?> accessor) {
-        super.onSyncedDataUpdated(accessor);
-        if (WHITEBOARD_DATA.equals(accessor)) {
-            this.recalculateBoundingBox();
-        }
-    }
-
     private void setWhiteboardData(@NotNull WhiteboardDataComponent data) {
         this.entityData.set(WHITEBOARD_DATA, data);
     }
