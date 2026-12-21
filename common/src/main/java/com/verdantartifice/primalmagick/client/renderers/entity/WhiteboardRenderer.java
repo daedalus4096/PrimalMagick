@@ -38,10 +38,10 @@ import java.util.stream.Collectors;
  * @author Daedalus4096
  */
 public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, WhiteboardRenderState> {
-    private static final SpriteId TEXTURE_BLANK = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/blank"));
-    private static final SpriteId TEXTURE_FILLED = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/filled"));
-    private static final SpriteId TEXTURE_UNLEARNED = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/unlearned"));
-    private static final SpriteId TEXTURE_BACK = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/back"));
+    public static final SpriteId TEXTURE_BLANK = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/blank"));
+    public static final SpriteId TEXTURE_FILLED = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/filled"));
+    public static final SpriteId TEXTURE_UNLEARNED = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/unlearned"));
+    public static final SpriteId TEXTURE_BACK = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("whiteboard/back"));
 
     private final TextureAtlasSprite blankSprite;
     private final TextureAtlasSprite filledSprite;

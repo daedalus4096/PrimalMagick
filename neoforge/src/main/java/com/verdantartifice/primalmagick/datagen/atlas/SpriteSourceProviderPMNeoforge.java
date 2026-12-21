@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.datagen.atlas;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.Constants;
+import com.verdantartifice.primalmagick.client.renderers.entity.WhiteboardRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.PixieHouseSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.tile.ManaInjectorTER;
 import com.verdantartifice.primalmagick.client.renderers.tile.ManaRelayTER;
@@ -87,6 +88,10 @@ public class SpriteSourceProviderPMNeoforge extends SpriteSourceProvider {
         this.addSingle(blockAtlas, ManaInjectorTER.FORBIDDEN_FRAME_TOP.texture());
         this.addSingle(blockAtlas, ManaInjectorTER.HEAVENLY_FRAME_TOP.texture());
         this.addSingle(blockAtlas, ManaInjectorTER.FRAME_BOTTOM.texture());
+        this.addSingle(blockAtlas, WhiteboardRenderer.TEXTURE_BLANK.texture());
+        this.addSingle(blockAtlas, WhiteboardRenderer.TEXTURE_FILLED.texture());
+        this.addSingle(blockAtlas, WhiteboardRenderer.TEXTURE_UNLEARNED.texture());
+        this.addSingle(blockAtlas, WhiteboardRenderer.TEXTURE_BACK.texture());
 
         // Add custom item stack renderer textures to the item atlas
         this.addSingle(itemAtlas, SacredShieldItem.TEXTURE);
