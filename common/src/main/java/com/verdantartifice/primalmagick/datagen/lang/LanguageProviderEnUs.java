@@ -1174,6 +1174,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.entity(EntityTypesPM.BASIC_GUARDIAN_PIXIE).name("Guardian Pixie").build();
         this.entity(EntityTypesPM.GRAND_GUARDIAN_PIXIE).name("Grand Guardian Pixie").build();
         this.entity(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE).name("Majestic Guardian Pixie").build();
+        this.entity(EntityTypesPM.WHITEBOARD).name("Arcane Whiteboard").build();
 
         // Generate status effect localizations
         this.mobEffect(EffectsPM.FLYING).name("Flying").build();
@@ -1703,6 +1704,10 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.event("linguistics_item").sub("success").output("Your linguistics knowledge has improved").end().build();
         this.event("linguistics_item").sub("fluent").output("You are already fluent in this language").end().build();
         this.event("enderward").sub("block").output("An unseen force blocks your teleportation").end().build();
+        this.event("whiteboard").sub("read_success").output("Learned %1$d discoveries").end().build();
+        this.event("whiteboard").sub("write_success").output("Recorded %1$d discoveries").end().build();
+        this.event("whiteboard").sub("erase_success").output("Erased %1$d discoveries").end().build();
+        this.event("whiteboard").sub("not_enough_ink").output("Requires %1$d Enchanted Ink").end().build();
         
         this.tip("thanks").name("Thanks for playing Primal Magick! You rock!").build();
         this.tip("discord").name("Looking to connect with fellow Primal Magick players? Join our Discord! You can find an invite link on either CurseForge or Modrinth.").build();

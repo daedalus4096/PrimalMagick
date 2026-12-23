@@ -25,6 +25,7 @@ public class ResearchEntryTagsProviderPMNeoforge extends KeyTagProvider<Research
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider pProvider) {
-        this.tag(ResearchEntryTagsPM.OPAQUE).add(ResearchEntries.DISCOVER_BLOOD).add(ResearchEntries.DISCOVER_INFERNAL).add(ResearchEntries.DISCOVER_VOID).add(ResearchEntries.DISCOVER_HALLOWED).add(ResearchEntries.DISCOVER_FORBIDDEN);
+        this.tag(ResearchEntryTagsPM.OPAQUE).addTag(ResearchEntryTagsPM.SOURCE_UNLOCK).add(ResearchEntries.DISCOVER_FORBIDDEN);
+        this.tag(ResearchEntryTagsPM.SOURCE_UNLOCK).add(ResearchEntries.DISCOVER_BLOOD).add(ResearchEntries.DISCOVER_INFERNAL).add(ResearchEntries.DISCOVER_VOID).add(ResearchEntries.DISCOVER_HALLOWED);
     }
 }

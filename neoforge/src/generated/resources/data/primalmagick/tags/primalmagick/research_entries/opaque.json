@@ -1,9 +1,6 @@
 {
   "values": [
-    "primalmagick:discover_blood",
-    "primalmagick:discover_infernal",
-    "primalmagick:discover_void",
-    "primalmagick:discover_hallowed",
+    "#primalmagick:source_unlock",
     "primalmagick:discover_forbidden"
   ]
 }

@@ -10,8 +10,10 @@ import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
+import com.verdantartifice.primalmagick.common.tags.ResearchEntryTagsPM;
 import com.verdantartifice.primalmagick.common.util.InventoryUtils;
 import com.verdantartifice.primalmagick.platform.Services;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -52,6 +54,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class WhiteboardEntity extends HangingEntity {
     private static final EntityDataAccessor<WhiteboardDataComponent> WHITEBOARD_DATA = SynchedEntityData.defineId(WhiteboardEntity.class, EntityDataSerializersPM.WHITEBOARD_DATA.get());
@@ -214,45 +217,60 @@ public class WhiteboardEntity extends HangingEntity {
     @NotNull
     public InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand, @NotNull Vec3 location) {
         if (this.isAlive()) {
+            RegistryAccess registries = player.registryAccess();
+            Set<Holder<ResearchEntry>> boardEntries = new HashSet<>(this.getWhiteboardData().entries());
+
             if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
                 // Erase the whiteboard
                 this.setWhiteboardData(WhiteboardDataComponent.EMPTY);
                 if (!player.getAbilities().instabuild) {
                     player.setItemInHand(hand, new ItemStack(Items.BUCKET));
                 }
+                player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.erase_success", boardEntries.size()).withStyle(ChatFormatting.GREEN));
                 player.playSound(SoundEvents.BUCKET_EMPTY);
                 return InteractionResult.SUCCESS;
-            } else if (player.isSecondaryUseActive()) {
-                // Write to the whiteboard if enough enchanted ink is in inventory
-                RegistryAccess registries = player.registryAccess();
-                Set<Holder<ResearchEntry>> entries = new HashSet<>(this.getWhiteboardData().entries());
-                int beforeSize = entries.size();
-                Services.CAPABILITIES.knowledge(player).ifPresent(knowledge -> {
-                    // Add all of the player's research keys to the whiteboard's collection; duplicates filtered out by set addition
-                    knowledge.getResearchSet().stream()
-                            .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
-                            .filter(Objects::nonNull)
-                            .map(key -> registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()))
-                            .forEach(holderOpt -> holderOpt.ifPresent(entries::add));
-                });
-                int afterSize = entries.size();
-                if (afterSize > beforeSize) {
-                    // Check to see if the player has enough enchanted ink
-                    if (InventoryUtils.consumeItem(player, ItemsPM.ENCHANTED_INK.get(), afterSize - beforeSize, false)) {
-                        this.setWhiteboardData(new WhiteboardDataComponent(entries.stream().toList()));
+            } else {
+                // Retrieve all of the player's eligible research entries; eligible entries are the set of non-internal ones plus source unlocks
+                Set<Holder<ResearchEntry>> playerEntries = Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
+                                .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
+                                .filter(Objects::nonNull)
+                                .map(key -> registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
+                                .filter(Objects::nonNull)
+                                .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
+                                .map(holder -> (Holder<ResearchEntry>)holder)
+                                .collect(Collectors.toSet()))
+                        .orElseGet(HashSet::new);
+
+                if (player.isSecondaryUseActive()) {
+                    // Write to the whiteboard if enough enchanted ink is in inventory
+                    int beforeSize = boardEntries.size();
+                    boardEntries.addAll(playerEntries); // Union the board and player entries, letting set mechanics filter out duplicates
+                    int afterSize = boardEntries.size();
+                    if (afterSize > beforeSize) {
+                        // Check to see if the player has enough enchanted ink, waiving if in creative mode
+                        int requiredInk = afterSize - beforeSize;
+                        if (player.getAbilities().instabuild || InventoryUtils.consumeItem(player, ItemsPM.ENCHANTED_INK.get(), requiredInk, false)) {
+                            this.setWhiteboardData(new WhiteboardDataComponent(boardEntries.stream().toList()));
+                            player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.write_success", requiredInk).withStyle(ChatFormatting.GREEN));
+                            player.playSound(SoundsPM.WRITING.get());
+                            return InteractionResult.SUCCESS;
+                        } else {
+                            player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.not_enough_ink", requiredInk).withStyle(ChatFormatting.RED));
+                            return InteractionResult.FAIL;
+                        }
+                    }
+                } else {
+                    // Read from the whiteboard
+                    int beforeSize = boardEntries.size();
+                    boardEntries.removeAll(playerEntries);  // Calculate the set difference of board and player entries, saving what's left
+                    int afterSize = boardEntries.size();
+                    if (beforeSize > afterSize) {
+                        boardEntries.forEach(entryHolder -> ResearchManager.forceGrantWithAllParents(player, entryHolder));
+                        player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.read_success", afterSize).withStyle(ChatFormatting.GREEN));
                         player.playSound(SoundsPM.WRITING.get());
                         return InteractionResult.SUCCESS;
-                    } else {
-                        // TODO Localize
-                        player.sendOverlayMessage(Component.literal("Not enough enchanted ink, need " + (afterSize - beforeSize)));
-                        return InteractionResult.FAIL;
                     }
                 }
-            } else {
-                // Read from the whiteboard
-                this.getWhiteboardData().entries().forEach(entryHolder -> ResearchManager.forceGrantWithAllParents(player, entryHolder));
-                player.playSound(SoundsPM.WRITING.get());
-                return InteractionResult.SUCCESS;
             }
         }
         return InteractionResult.PASS;
