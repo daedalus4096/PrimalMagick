@@ -10,6 +10,7 @@ import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -33,7 +34,6 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -157,6 +157,36 @@ public class GuiUtils {
         float scale = 0.03F;
         double shiftX = 0.0D;
         double startDeltaX = ((16.0D * sources.getSources().size()) / 2.0D) * scale;
+        float bgStartDx = -6.0F;
+        float bgStartDy = -6.0F;
+        float bgWidth = (16.0F * sources.getSources().size()) + 12.0F;
+        float bgHeight = 28.0F;
+        float bgZPos = 0.001F;
+
+        // Render a tooltip background for the source icons
+        poseStack.pushPose();
+        poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5F, z - interpolatedPlayerZ);
+        poseStack.mulPose(Axis.YP.rotationDegrees(rotYaw));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.translate(-startDeltaX, 0.0D, 0.0D);
+        poseStack.scale(scale, scale, scale);
+        SpriteId backgroundSpriteId = new SpriteId(Sheets.GUI_SHEET, TooltipRenderUtil.getBackgroundSprite(null));
+        SpriteId frameSpriteId = new SpriteId(Sheets.GUI_SHEET, TooltipRenderUtil.getFrameSprite(null));
+        TextureAtlasSprite backgroundSprite = mc.getAtlasManager().get(backgroundSpriteId);
+        TextureAtlasSprite frameSprite = mc.getAtlasManager().get(frameSpriteId);
+        submitNodeCollector.submitCustomGeometry(poseStack, backgroundSpriteId.renderType(RenderTypes::entityCutout), ((pose, vertexConsumer) -> {
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy + bgHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU0(), backgroundSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + bgWidth, bgStartDy + bgHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU1(), backgroundSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + bgWidth, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU1(), backgroundSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU0(), backgroundSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+        }));
+        submitNodeCollector.submitCustomGeometry(poseStack, frameSpriteId.renderType(RenderTypes::entityCutout), ((pose, vertexConsumer) -> {
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy + bgHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU0(), frameSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + bgWidth, bgStartDy + bgHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU1(), frameSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + bgWidth, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU1(), frameSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU0(), frameSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+        }));
+        poseStack.popPose();
 
         for (Source source : sources.getSourcesSorted()) {
             int amount = sources.getAmount(source);
