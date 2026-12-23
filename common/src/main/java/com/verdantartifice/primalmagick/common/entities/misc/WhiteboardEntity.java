@@ -7,10 +7,15 @@ import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
+import com.verdantartifice.primalmagick.common.research.ResearchManager;
+import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
+import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
+import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.protocol.Packet;
@@ -23,6 +28,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.HangingEntity;
@@ -39,8 +46,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 public class WhiteboardEntity extends HangingEntity {
     private static final EntityDataAccessor<WhiteboardDataComponent> WHITEBOARD_DATA = SynchedEntityData.defineId(WhiteboardEntity.class, EntityDataSerializersPM.WHITEBOARD_DATA.get());
@@ -195,5 +204,47 @@ public class WhiteboardEntity extends HangingEntity {
     @Override
     public @Nullable ItemStack getPickResult() {
         return new ItemStack(ItemsPM.WHITEBOARD.get());
+    }
+
+    @Override
+    @NotNull
+    public InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand, @NotNull Vec3 location) {
+        if (this.level() instanceof ServerLevel serverLevel && this.isAlive()) {
+            if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
+                // Erase the whiteboard
+                this.setWhiteboardData(WhiteboardDataComponent.EMPTY);
+                if (!player.getAbilities().instabuild) {
+                    player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+                }
+                player.playSound(SoundEvents.BUCKET_EMPTY);
+                return InteractionResult.SUCCESS;
+            } else if (player.isSecondaryUseActive()) {
+                // TODO Write to the whiteboard if enough enchanted ink is in inventory
+                RegistryAccess registries = player.registryAccess();
+                Set<Holder<ResearchEntry>> entries = new HashSet<>(this.getWhiteboardData().entries());
+                int beforeSize = entries.size();
+                Services.CAPABILITIES.knowledge(player).ifPresent(knowledge -> {
+                    // Add all of the player's research keys to the whiteboard's collection; duplicates filtered out by set addition
+                    knowledge.getResearchSet().stream()
+                            .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
+                            .filter(Objects::nonNull)
+                            .map(key -> registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()))
+                            .forEach(holderOpt -> holderOpt.ifPresent(entries::add));
+                });
+                int afterSize = entries.size();
+                if (afterSize > beforeSize) {
+                    // TODO Check to see if the player has enough enchanted ink
+                    this.setWhiteboardData(new WhiteboardDataComponent(entries.stream().toList()));
+                    player.playSound(SoundsPM.WRITING.get());
+                    return InteractionResult.SUCCESS;
+                }
+            } else {
+                // Read from the whiteboard
+                this.getWhiteboardData().entries().forEach(entryHolder -> ResearchManager.forceGrantWithAllParents(player, entryHolder));
+                player.playSound(SoundsPM.WRITING.get());
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return InteractionResult.PASS;
     }
 }
