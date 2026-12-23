@@ -5,6 +5,10 @@
   },
   "finales": [],
   "flags": {},
+  "icon": {
+    "isItem": true,
+    "location": "primalmagick:whiteboard"
+  },
   "key": {
     "rootKey": "primalmagick:collaboration"
   },
@@ -32,7 +36,9 @@
       "parentKey": {
         "rootKey": "primalmagick:collaboration"
       },
-      "recipes": [],
+      "recipes": [
+        "primalmagick:whiteboard"
+      ],
       "revelations": [],
       "siblings": [],
       "textTranslationKey": "research.primalmagick.collaboration.text.stage.2"

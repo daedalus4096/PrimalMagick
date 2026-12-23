@@ -429,9 +429,9 @@ public class ResearchEntries {
                 .stage().requiredStat(StatsPM.THEORIES_FORMED, 1).recipe(ItemsPM.RESEARCH_TABLE.get()).recipe(ItemsPM.ENCHANTED_INK.get()).recipe(ItemsPM.ENCHANTED_INK_AND_QUILL.get()).end()
                 .stage().recipe(ItemsPM.RESEARCH_TABLE.get()).recipe(ItemsPM.ENCHANTED_INK.get()).recipe(ItemsPM.ENCHANTED_INK_AND_QUILL.get()).end()
                 .build());
-        register(context, COLLABORATION, key -> ResearchEntry.builder(key).discipline(discipline).parent(THEORYCRAFTING)
+        register(context, COLLABORATION, key -> ResearchEntry.builder(key).discipline(discipline).icon(ItemsPM.WHITEBOARD.get()).parent(THEORYCRAFTING)
                 .stage().requiredObservations(1).end()
-                .stage().end()
+                .stage().recipe(ItemsPM.WHITEBOARD.get()).end()
                 .build());
         register(context, ATTUNEMENTS, key -> ResearchEntry.builder(key).discipline(discipline).parent(FIRST_STEPS)
                 .stage().requiredObservations(1).end()
