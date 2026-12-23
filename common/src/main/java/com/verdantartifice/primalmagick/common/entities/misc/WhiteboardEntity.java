@@ -174,7 +174,9 @@ public class WhiteboardEntity extends HangingEntity {
                 return;
             }
 
-            this.spawnAtLocation(serverLevel, ItemsPM.WHITEBOARD.get());
+            ItemStack dropStack = new ItemStack(ItemsPM.WHITEBOARD.get());
+            dropStack.set(DataComponentsPM.WHITEBOARD.get(), this.getWhiteboardData());
+            this.spawnAtLocation(serverLevel, dropStack);
         }
     }
 
@@ -209,7 +211,7 @@ public class WhiteboardEntity extends HangingEntity {
     @Override
     @NotNull
     public InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand, @NotNull Vec3 location) {
-        if (this.level() instanceof ServerLevel serverLevel && this.isAlive()) {
+        if (this.isAlive()) {
             if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
                 // Erase the whiteboard
                 this.setWhiteboardData(WhiteboardDataComponent.EMPTY);
