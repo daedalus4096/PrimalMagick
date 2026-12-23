@@ -10,6 +10,7 @@ import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.sounds.SoundsPM;
+import com.verdantartifice.primalmagick.common.util.InventoryUtils;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +19,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -221,7 +223,7 @@ public class WhiteboardEntity extends HangingEntity {
                 player.playSound(SoundEvents.BUCKET_EMPTY);
                 return InteractionResult.SUCCESS;
             } else if (player.isSecondaryUseActive()) {
-                // TODO Write to the whiteboard if enough enchanted ink is in inventory
+                // Write to the whiteboard if enough enchanted ink is in inventory
                 RegistryAccess registries = player.registryAccess();
                 Set<Holder<ResearchEntry>> entries = new HashSet<>(this.getWhiteboardData().entries());
                 int beforeSize = entries.size();
@@ -235,10 +237,16 @@ public class WhiteboardEntity extends HangingEntity {
                 });
                 int afterSize = entries.size();
                 if (afterSize > beforeSize) {
-                    // TODO Check to see if the player has enough enchanted ink
-                    this.setWhiteboardData(new WhiteboardDataComponent(entries.stream().toList()));
-                    player.playSound(SoundsPM.WRITING.get());
-                    return InteractionResult.SUCCESS;
+                    // Check to see if the player has enough enchanted ink
+                    if (InventoryUtils.consumeItem(player, ItemsPM.ENCHANTED_INK.get(), afterSize - beforeSize, false)) {
+                        this.setWhiteboardData(new WhiteboardDataComponent(entries.stream().toList()));
+                        player.playSound(SoundsPM.WRITING.get());
+                        return InteractionResult.SUCCESS;
+                    } else {
+                        // TODO Localize
+                        player.sendOverlayMessage(Component.literal("Not enough enchanted ink, need " + (afterSize - beforeSize)));
+                        return InteractionResult.FAIL;
+                    }
                 }
             } else {
                 // Read from the whiteboard
