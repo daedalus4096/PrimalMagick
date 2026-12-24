@@ -9,5 +9,8 @@ public class WhiteboardRenderState extends EntityRenderState {
     public boolean isBlank = true;
     public boolean hasUnlearned = false;
     public boolean showTooltip = false;
+    public int boardEntryCount;
+    public int unlearnedCount;
+    public int contributableCount;
     public float partialTicks;
 }

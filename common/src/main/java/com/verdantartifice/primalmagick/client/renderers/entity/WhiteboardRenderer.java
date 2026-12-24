@@ -1,12 +1,16 @@
 package com.verdantartifice.primalmagick.client.renderers.entity;
 
+import com.google.common.collect.Sets;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.verdantartifice.primalmagick.client.renderers.entity.state.WhiteboardRenderState;
 import com.verdantartifice.primalmagick.common.entities.misc.WhiteboardEntity;
+import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
+import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
+import com.verdantartifice.primalmagick.common.tags.ResearchEntryTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.Minecraft;
@@ -25,6 +29,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
@@ -34,6 +39,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -72,7 +78,7 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
         this.renderWhiteboard(poseStack, submitNodeCollector, RenderTypes.entitySolidZOffsetForward(this.backSprite.atlasLocation()),
                 state.lightCoordsPerBlock, WhiteboardEntity.WIDTH, WhiteboardEntity.HEIGHT, frontSprite, this.backSprite);
         if (state.showTooltip) {
-            this.renderTooltip(state, poseStack, submitNodeCollector, List.of(Component.literal("Line 3"), Component.literal("Line C"), Component.literal("DOOM")));   // FIXME
+            this.renderTooltip(state, poseStack, submitNodeCollector, this.getTooltipLines(state));
         }
         poseStack.popPose();
 
@@ -92,16 +98,37 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
     @Override
     public void extractRenderState(@NotNull WhiteboardEntity entity, @NotNull WhiteboardRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+
         Direction direction = entity.getDirection();
         state.direction = direction;
         state.isBlank = entity.getWhiteboardData().entries().isEmpty();
         state.partialTicks = partialTicks;
 
-        if (Minecraft.getInstance().hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity) {
+        if (player != null && mc.hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity) {
             state.showTooltip = true;
+            Set<Holder<ResearchEntry>> boardEntries = new HashSet<>(entity.getWhiteboardData().entries());
+            int boardSize = boardEntries.size();
+
+            // Retrieve all of the player's eligible research entries; eligible entries are the set of non-internal ones plus source unlocks
+            Set<Holder<ResearchEntry>> playerEntries = Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
+                            .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
+                            .filter(Objects::nonNull)
+                            .map(key -> player.registryAccess().lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
+                            .filter(Objects::nonNull)
+                            .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
+                            .map(holder -> (Holder<ResearchEntry>)holder)
+                            .collect(Collectors.toSet()))
+                    .orElseGet(HashSet::new);
+            int unionSize = Sets.union(boardEntries, playerEntries).size();
+            int differenceSize = Sets.difference(boardEntries, playerEntries).size();
+
+            state.boardEntryCount = boardSize;
+            state.contributableCount = unionSize - boardSize;
+            state.unlearnedCount = differenceSize;
         }
 
-        Player player = Minecraft.getInstance().player;
         state.hasUnlearned = Services.CAPABILITIES.knowledge(player).map(knowledge -> {
             Set<AbstractResearchKey<?>> boardEntries = entity.getWhiteboardData().entries().stream()
                     .map(holder -> holder.unwrapKey().orElse(null))
@@ -216,6 +243,14 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
 
     private static void vertex(PoseStack.Pose pose, VertexConsumer buffer, float x, float y, float u, float v, float z, int nx, int ny, int nz, int lightCoords) {
         buffer.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(lightCoords).setNormal(pose, (float)nx, (float)ny, (float)nz);
+    }
+
+    private List<Component> getTooltipLines(@NotNull WhiteboardRenderState state) {
+        // FIXME
+        return List.of(
+                Component.literal("Written: " + state.boardEntryCount),
+                Component.literal("Unlearned: " + state.unlearnedCount),
+                Component.literal("Can contribute: " + state.contributableCount));
     }
 
     private void renderTooltip(@NotNull WhiteboardRenderState state, @NotNull PoseStack poseStack, @NotNull SubmitNodeCollector submitNodeCollector, @NotNull List<Component> lines) {
