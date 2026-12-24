@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.entities.misc;
 
+import com.google.common.collect.Sets;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.components.WhiteboardDataComponent;
 import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
@@ -219,6 +220,7 @@ public class WhiteboardEntity extends HangingEntity {
         if (this.isAlive()) {
             RegistryAccess registries = player.registryAccess();
             Set<Holder<ResearchEntry>> boardEntries = new HashSet<>(this.getWhiteboardData().entries());
+            int boardSize = boardEntries.size();
 
             if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
                 // Erase the whiteboard
@@ -240,33 +242,30 @@ public class WhiteboardEntity extends HangingEntity {
                                 .map(holder -> (Holder<ResearchEntry>)holder)
                                 .collect(Collectors.toSet()))
                         .orElseGet(HashSet::new);
+                Set<Holder<ResearchEntry>> union = Sets.union(boardEntries, playerEntries).immutableCopy();
+                int unionSize = union.size();
+                int differenceSize = Sets.difference(boardEntries, playerEntries).size();
 
                 if (player.isSecondaryUseActive()) {
                     // Write to the whiteboard if enough enchanted ink is in inventory
-                    int beforeSize = boardEntries.size();
-                    boardEntries.addAll(playerEntries); // Union the board and player entries, letting set mechanics filter out duplicates
-                    int afterSize = boardEntries.size();
-                    if (afterSize > beforeSize) {
+                    int contributableCount = unionSize - boardSize;
+                    if (contributableCount > 0) {
                         // Check to see if the player has enough enchanted ink, waiving if in creative mode
-                        int requiredInk = afterSize - beforeSize;
-                        if (player.getAbilities().instabuild || InventoryUtils.consumeItem(player, ItemsPM.ENCHANTED_INK.get(), requiredInk, false)) {
-                            this.setWhiteboardData(new WhiteboardDataComponent(boardEntries.stream().toList()));
-                            player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.write_success", requiredInk).withStyle(ChatFormatting.GREEN));
+                        if (player.getAbilities().instabuild || InventoryUtils.consumeItem(player, ItemsPM.ENCHANTED_INK.get(), contributableCount, false)) {
+                            this.setWhiteboardData(new WhiteboardDataComponent(union.stream().toList()));
+                            player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.write_success", contributableCount).withStyle(ChatFormatting.GREEN));
                             player.playSound(SoundsPM.WRITING.get());
                             return InteractionResult.SUCCESS;
                         } else {
-                            player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.not_enough_ink", requiredInk).withStyle(ChatFormatting.RED));
+                            player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.not_enough_ink", contributableCount).withStyle(ChatFormatting.RED));
                             return InteractionResult.FAIL;
                         }
                     }
                 } else {
                     // Read from the whiteboard
-                    int beforeSize = boardEntries.size();
-                    boardEntries.removeAll(playerEntries);  // Calculate the set difference of board and player entries, saving what's left
-                    int afterSize = boardEntries.size();
-                    if (beforeSize > afterSize) {
+                    if (differenceSize > 0) {
                         boardEntries.forEach(entryHolder -> ResearchManager.forceGrantWithAllParents(player, entryHolder));
-                        player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.read_success", afterSize).withStyle(ChatFormatting.GREEN));
+                        player.sendOverlayMessage(Component.translatable("event.primalmagick.whiteboard.read_success", differenceSize).withStyle(ChatFormatting.GREEN));
                         player.playSound(SoundsPM.WRITING.get());
                         return InteractionResult.SUCCESS;
                     }

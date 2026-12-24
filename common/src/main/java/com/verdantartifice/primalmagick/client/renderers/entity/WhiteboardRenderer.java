@@ -13,6 +13,7 @@ import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.tags.ResearchEntryTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.platform.Services;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Tooltip;
@@ -246,11 +247,24 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
     }
 
     private List<Component> getTooltipLines(@NotNull WhiteboardRenderState state) {
-        // FIXME
-        return List.of(
-                Component.literal("Written: " + state.boardEntryCount),
-                Component.literal("Unlearned: " + state.unlearnedCount),
-                Component.literal("Can contribute: " + state.contributableCount));
+        List<Component> retVal = new ArrayList<>();
+        if (state.boardEntryCount <= 0) {
+            retVal.add(Component.translatable("tooltip.primalmagick.whiteboard.entry_count.empty"));
+        } else if (state.boardEntryCount == 1) {
+            retVal.add(Component.translatable("tooltip.primalmagick.whiteboard.entry_count.single"));
+        } else {
+            retVal.add(Component.translatable("tooltip.primalmagick.whiteboard.entry_count.multiple", state.boardEntryCount));
+        }
+        if (state.unlearnedCount > 0) {
+            retVal.add(Component.translatable("tooltip.primalmagick.whiteboard.interact.learn", state.unlearnedCount).withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
+        }
+        if (state.contributableCount > 0) {
+            retVal.add(Component.translatable("tooltip.primalmagick.whiteboard.interact.contribute", state.contributableCount).withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
+        }
+        if (state.boardEntryCount > 0) {
+            retVal.add(Component.translatable("tooltip.primalmagick.whiteboard.interact.erase").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+        }
+        return retVal;
     }
 
     private void renderTooltip(@NotNull WhiteboardRenderState state, @NotNull PoseStack poseStack, @NotNull SubmitNodeCollector submitNodeCollector, @NotNull List<Component> lines) {

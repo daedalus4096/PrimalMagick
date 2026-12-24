@@ -1074,6 +1074,9 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.tooltip("whiteboard").sub("entry_count").sub("empty").output("No discoveries written").end().build();
         this.tooltip("whiteboard").sub("entry_count").sub("single").output("1 discovery written").end().build();
         this.tooltip("whiteboard").sub("entry_count").sub("multiple").output("%1$d discoveries written").end().build();
+        this.tooltip("whiteboard").sub("interact").sub("learn").output("Right-click to learn %1$d discoveries").end().build();
+        this.tooltip("whiteboard").sub("interact").sub("contribute").output("Shift-right-click to record %1$d discoveries with Enchanted Ink").end().build();
+        this.tooltip("whiteboard").sub("interact").sub("erase").output("Right click with a water bucket to erase").end().build();
 
         // Generate miscellaneous GUI label localizations
         this.label("crafting").sub("mana").output("%1$s %2$s mana").end().build();
