@@ -107,7 +107,7 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
         state.isBlank = entity.getWhiteboardData().entries().isEmpty();
         state.partialTicks = partialTicks;
 
-        if (player != null && mc.hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity) {
+        if (player != null && player.isShiftKeyDown() && mc.hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity) {
             state.showTooltip = true;
             Set<Holder<ResearchEntry>> boardEntries = new HashSet<>(entity.getWhiteboardData().entries());
             int boardSize = boardEntries.size();

@@ -246,7 +246,7 @@ public class WhiteboardEntity extends HangingEntity {
                 int unionSize = union.size();
                 int differenceSize = Sets.difference(boardEntries, playerEntries).size();
 
-                if (player.isSecondaryUseActive()) {
+                if (player.getItemInHand(hand).is(ItemsPM.ENCHANTED_INK.get())) {
                     // Write to the whiteboard if enough enchanted ink is in inventory
                     int contributableCount = unionSize - boardSize;
                     if (contributableCount > 0) {
