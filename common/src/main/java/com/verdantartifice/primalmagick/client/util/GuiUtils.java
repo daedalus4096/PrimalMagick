@@ -10,6 +10,7 @@ import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
@@ -142,7 +143,43 @@ public class GuiUtils {
         guiGraphics.pose().popMatrix();
     }
 
-    public static void renderTooltipBackground(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, float width, float height, float partialTicks) {
+    public static void renderTooltipBillboard(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, List<Component> lines, float partialTicks) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || lines.isEmpty()) {
+            return;
+        }
+
+        double interpolatedPlayerX = mc.player.xo + (partialTicks * (mc.player.getX() - mc.player.xo));
+        double interpolatedPlayerY = mc.player.yo + (partialTicks * (mc.player.getY() - mc.player.yo));
+        double interpolatedPlayerZ = mc.player.zo + (partialTicks * (mc.player.getZ() - mc.player.zo));
+        double dx = (interpolatedPlayerX - x + 0.5D);
+        double dz = (interpolatedPlayerZ - z + 0.5D);
+        float rotYaw = 180.0F + (float)(Mth.atan2(dx, dz) * 180.0D / Math.PI);
+
+        List<FormattedCharSequence> fittedLines = new ArrayList<>();
+        lines.stream().map(line -> Tooltip.splitTooltip(mc, line)).forEach(fittedLines::addAll);
+        float textWidth = fittedLines.stream().mapToInt(mc.font::width).max().orElse(0);
+        float textHeight = fittedLines.size() * mc.font.lineHeight;
+        float scale = 0.03F;
+        double startDeltaX = textWidth / 2.0D;
+
+        // Render the tooltip background
+        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, textWidth, textHeight, partialTicks);
+
+        // Render each line of the tooltip in sequence
+        for (FormattedCharSequence line : fittedLines) {
+            poseStack.pushPose();
+            poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5F, z - interpolatedPlayerZ);
+            poseStack.mulPose(Axis.YP.rotationDegrees(rotYaw));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.scale(scale, scale, scale);
+            poseStack.translate(-textWidth / 2.0D, 0.0D, 0.0D);
+            submitNodeCollector.submitText(poseStack, 0F, 0F, line, true, Font.DisplayMode.NORMAL, 15728880, -1, 0, 0);
+            poseStack.popPose();
+        }
+    }
+
+    public static void renderTooltipBackgroundBillboard(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, float width, float height, float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             return;
@@ -209,7 +246,7 @@ public class GuiUtils {
         double startDeltaX = (16.0D * sources.getSources().size()) / 2.0D;
 
         // Render a tooltip background for the source icons
-        renderTooltipBackground(poseStack, submitNodeCollector, x, y, z, 16.0F * sources.getSources().size(), 16.0F, partialTicks);
+        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, 16.0F * sources.getSources().size(), 16.0F, partialTicks);
 
         for (Source source : sources.getSourcesSorted()) {
             int amount = sources.getAmount(source);
