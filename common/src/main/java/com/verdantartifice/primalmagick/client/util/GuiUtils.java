@@ -160,26 +160,27 @@ public class GuiUtils {
         lines.stream().map(line -> Tooltip.splitTooltip(mc, line)).forEach(fittedLines::addAll);
         float textWidth = fittedLines.stream().mapToInt(mc.font::width).max().orElse(0);
         float textHeight = fittedLines.size() * mc.font.lineHeight;
-        float scale = 0.03F;
-        double startDeltaX = textWidth / 2.0D;
+        float scale = 0.015F;
+        double shiftY = 0D;
 
         // Render the tooltip background
-        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, textWidth, textHeight, partialTicks);
+        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, textWidth, textHeight, scale, partialTicks);
 
         // Render each line of the tooltip in sequence
         for (FormattedCharSequence line : fittedLines) {
             poseStack.pushPose();
-            poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5F, z - interpolatedPlayerZ);
+            poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5D, z - interpolatedPlayerZ);
             poseStack.mulPose(Axis.YP.rotationDegrees(rotYaw));
             poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
-            poseStack.scale(scale, scale, scale);
-            poseStack.translate(-textWidth / 2.0D, 0.0D, 0.0D);
+            poseStack.scale(scale, scale, -scale);
+            poseStack.translate(-textWidth / 2.0D, shiftY, 0.0D);
             submitNodeCollector.submitText(poseStack, 0F, 0F, line, true, Font.DisplayMode.NORMAL, 15728880, -1, 0, 0);
             poseStack.popPose();
+            shiftY += mc.font.lineHeight + 1;
         }
     }
 
-    public static void renderTooltipBackgroundBillboard(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, float width, float height, float partialTicks) {
+    public static void renderTooltipBackgroundBillboard(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, float width, float height, float scale, float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             return;
@@ -198,7 +199,6 @@ public class GuiUtils {
         float paddedWidth = width + 12.0F;
         float paddedHeight = height + 12.0F;
         float bgZPos = 0.001F;
-        float scale = 0.03F;
 
         poseStack.pushPose();
 
@@ -246,7 +246,7 @@ public class GuiUtils {
         double startDeltaX = (16.0D * sources.getSources().size()) / 2.0D;
 
         // Render a tooltip background for the source icons
-        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, 16.0F * sources.getSources().size(), 16.0F, partialTicks);
+        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, 16.0F * sources.getSources().size(), 16.0F, scale, partialTicks);
 
         for (Source source : sources.getSourcesSorted()) {
             int amount = sources.getAmount(source);

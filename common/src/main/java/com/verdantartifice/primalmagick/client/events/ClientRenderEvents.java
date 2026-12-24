@@ -6,6 +6,7 @@ import com.verdantartifice.primalmagick.client.config.KeyBindings;
 import com.verdantartifice.primalmagick.client.util.GuiUtils;
 import com.verdantartifice.primalmagick.common.affinities.AffinityManager;
 import com.verdantartifice.primalmagick.common.affinities.AffinityTooltipComponent;
+import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -26,7 +27,7 @@ import java.util.List;
 
 /**
  * Respond to client-only rendering events.
- * 
+ *
  * @author Daedalus4096
  */
 public class ClientRenderEvents {
@@ -64,15 +65,21 @@ public class ClientRenderEvents {
         if (mc.hitResult instanceof EntityHitResult target) {
             if (mc.player != null && (mc.player.getMainHandItem().getItem() == ItemsPM.ARCANOMETER.get() || mc.player.getOffhandItem().getItem() == ItemsPM.ARCANOMETER.get())) {
                 Entity entity = target.getEntity();
+                double interpolatedEntityX = entity.xo + (partialTicks * (entity.getX() - entity.xo));
+                double interpolatedEntityY = entity.yo + (partialTicks * (entity.getY() - entity.yo));
+                double interpolatedEntityZ = entity.zo + (partialTicks * (entity.getZ() - entity.zo));
+
                 AffinityManager.getInstance().getAffinityValues(entity.getType(), entity.level()).ifPresent(affinities -> {
                     boolean isScanned = ResearchManager.isScanned(EntityReference.of(entity), mc.player);
                     if (isScanned && !affinities.isEmpty()) {
-                        double interpolatedEntityX = entity.xo + (partialTicks * (entity.getX() - entity.xo));
-                        double interpolatedEntityY = entity.yo + (partialTicks * (entity.getY() - entity.yo));
-                        double interpolatedEntityZ = entity.zo + (partialTicks * (entity.getZ() - entity.zo));
                         GuiUtils.renderSourcesBillboard(poseStack, submitNodeCollector, interpolatedEntityX, interpolatedEntityY + entity.getBbHeight(), interpolatedEntityZ, affinities, partialTicks);
                     }
                 });
+
+                if (entity.is(EntityTypesPM.WHITEBOARD.get())) {
+                    // FIXME Remove once done iterating
+                    GuiUtils.renderTooltipBillboard(poseStack, submitNodeCollector, interpolatedEntityX, interpolatedEntityY, interpolatedEntityZ + 1D, List.of(Component.literal("Line 1"), Component.literal("Line B")), partialTicks);
+                }
             }
         }
     }

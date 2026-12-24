@@ -8,4 +8,6 @@ public class WhiteboardRenderState extends EntityRenderState {
     public int[] lightCoordsPerBlock = new int[0];
     public boolean isBlank = true;
     public boolean hasUnlearned = false;
+    public boolean showTooltip = false;
+    public float partialTicks;
 }

@@ -10,6 +10,7 @@ import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -23,11 +24,16 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -64,7 +70,11 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
         TextureAtlasSprite frontSprite = this.getFrontTexture(state);
         this.renderWhiteboard(poseStack, submitNodeCollector, RenderTypes.entitySolidZOffsetForward(this.backSprite.atlasLocation()),
                 state.lightCoordsPerBlock, WhiteboardEntity.WIDTH, WhiteboardEntity.HEIGHT, frontSprite, this.backSprite);
+        if (state.showTooltip) {
+            this.renderTooltip(state, poseStack, submitNodeCollector, List.of(Component.literal("Line 3"), Component.literal("Line C")));   // FIXME
+        }
         poseStack.popPose();
+
         super.submit(state, poseStack, submitNodeCollector, camera);
     }
 
@@ -84,6 +94,11 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
         Direction direction = entity.getDirection();
         state.direction = direction;
         state.isBlank = entity.getWhiteboardData().entries().isEmpty();
+        state.partialTicks = partialTicks;
+
+        if (Minecraft.getInstance().hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity) {
+            state.showTooltip = true;
+        }
 
         Player player = Minecraft.getInstance().player;
         state.hasUnlearned = Services.CAPABILITIES.knowledge(player).map(knowledge -> {
@@ -200,5 +215,39 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
 
     private static void vertex(PoseStack.Pose pose, VertexConsumer buffer, float x, float y, float u, float v, float z, int nx, int ny, int nz, int lightCoords) {
         buffer.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(lightCoords).setNormal(pose, (float)nx, (float)ny, (float)nz);
+    }
+
+    private void renderTooltip(@NotNull WhiteboardRenderState state, @NotNull PoseStack poseStack, @NotNull SubmitNodeCollector submitNodeCollector, @NotNull List<Component> lines) {
+        Minecraft mc = Minecraft.getInstance();
+        poseStack.pushPose();
+        poseStack.translate(0, 0, -0.5D);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.scale(0.03F, 0.03F, -0.03F);
+        FormattedCharSequence line = FormattedCharSequence.forward("Hardcoded", Style.EMPTY);
+        submitNodeCollector.submitText(poseStack, -mc.font.width(line) / 2F, -mc.font.lineHeight / 2F, line, true, Font.DisplayMode.NORMAL, 15728880, -1, 0, 0);
+        poseStack.popPose();
+
+//        Minecraft mc = Minecraft.getInstance();
+//        List<FormattedCharSequence> fittedLines = new ArrayList<>();
+//        lines.stream().map(line -> Tooltip.splitTooltip(mc, line)).forEach(fittedLines::addAll);
+//        float textWidth = fittedLines.stream().mapToInt(mc.font::width).max().orElse(0);
+//        float textHeight = fittedLines.size() * mc.font.lineHeight;
+//        float scale = 0.015F;
+//        double startX = -textWidth / 2D;
+//        double startY = -textHeight / 2D;
+//        double shiftY = 0D;
+//
+//        poseStack.pushPose();
+//        poseStack.translate(startX, startY, -0.5D);
+//        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+//        poseStack.scale(scale, scale, -scale);
+//        for (FormattedCharSequence line : fittedLines) {
+//            poseStack.pushPose();
+//            poseStack.translate(-textWidth / 2.0D, shiftY, 0.0D);
+//            submitNodeCollector.submitText(poseStack, 0F, 0F, line, true, Font.DisplayMode.NORMAL, 15728880, -1, 0, 0);
+//            poseStack.popPose();
+//            shiftY += mc.font.lineHeight + 1;
+//        }
+//        poseStack.popPose();
     }
 }
