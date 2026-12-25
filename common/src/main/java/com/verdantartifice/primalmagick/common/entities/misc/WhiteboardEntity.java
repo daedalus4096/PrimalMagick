@@ -64,7 +64,7 @@ public class WhiteboardEntity extends HangingEntity {
     public static final int WIDTH = 3;
     public static final int HEIGHT = 2;
 
-    public WhiteboardEntity(EntityType<? extends HangingEntity> type, Level level) {
+    public WhiteboardEntity(EntityType<? extends WhiteboardEntity> type, Level level) {
         super(type, level);
     }
 
