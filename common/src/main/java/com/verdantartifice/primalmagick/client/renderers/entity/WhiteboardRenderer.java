@@ -8,7 +8,6 @@ import com.verdantartifice.primalmagick.client.renderers.entity.state.Whiteboard
 import com.verdantartifice.primalmagick.common.entities.misc.WhiteboardEntity;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
-import com.verdantartifice.primalmagick.common.research.keys.AbstractResearchKey;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.tags.ResearchEntryTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
@@ -87,7 +86,7 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
     }
 
     private TextureAtlasSprite getFrontTexture(@NotNull WhiteboardRenderState state) {
-        return state.isBlank ? this.blankSprite : (state.hasUnlearned ? this.unlearnedSprite : this.filledSprite);
+        return state.boardEntryCount <= 0 ? this.blankSprite : (state.unlearnedCount > 0 ? this.unlearnedSprite : this.filledSprite);
     }
 
     @Override
@@ -104,42 +103,32 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
 
         Direction direction = entity.getDirection();
         state.direction = direction;
-        state.isBlank = entity.getWhiteboardData().entries().isEmpty();
         state.partialTicks = partialTicks;
 
-        if (player != null && player.isShiftKeyDown() && mc.hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity) {
-            state.showTooltip = true;
-            Set<Holder<ResearchEntry>> boardEntries = new HashSet<>(entity.getWhiteboardData().entries());
-            int boardSize = boardEntries.size();
+        Set<Holder<ResearchEntry>> boardEntries = new HashSet<>(entity.getWhiteboardData().entries());
+        int boardSize = boardEntries.size();
 
-            // Retrieve all of the player's eligible research entries; eligible entries are the set of non-internal ones plus source unlocks
-            Set<Holder<ResearchEntry>> playerEntries = Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
-                            .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
-                            .filter(Objects::nonNull)
-                            .map(key -> player.registryAccess().lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
-                            .filter(Objects::nonNull)
-                            .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
-                            .map(holder -> (Holder<ResearchEntry>)holder)
-                            .collect(Collectors.toSet()))
-                    .orElseGet(HashSet::new);
-            int unionSize = Sets.union(boardEntries, playerEntries).size();
-            int differenceSize = Sets.difference(boardEntries, playerEntries).size();
+        // Retrieve all of the player's eligible research entries; eligible entries are the set of non-internal ones plus source unlocks
+        Set<Holder<ResearchEntry>> playerEntries = Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
+                        .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
+                        .filter(Objects::nonNull)
+                        .map(key -> entity.registryAccess().lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
+                        .filter(Objects::nonNull)
+                        .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
+                        .map(holder -> (Holder<ResearchEntry>)holder)
+                        .collect(Collectors.toSet()))
+                .orElseGet(HashSet::new);
+        int unionSize = Sets.union(boardEntries, playerEntries).size();
+        int differenceSize = Sets.difference(boardEntries, playerEntries).size();
 
-            state.boardEntryCount = boardSize;
-            state.contributableCount = unionSize - boardSize;
-            state.unlearnedCount = differenceSize;
-        }
+        state.boardEntryCount = boardSize;
+        state.contributableCount = unionSize - boardSize;
+        state.unlearnedCount = differenceSize;
 
-        state.hasUnlearned = Services.CAPABILITIES.knowledge(player).map(knowledge -> {
-            Set<AbstractResearchKey<?>> boardEntries = entity.getWhiteboardData().entries().stream()
-                    .map(holder -> holder.unwrapKey().orElse(null))
-                    .filter(Objects::nonNull)
-                    .map(ResearchEntryKey::new)
-                    .collect(Collectors.toSet());
-            Set<AbstractResearchKey<?>> playerEntries = knowledge.getResearchSet();
-            boardEntries.removeAll(playerEntries);
-            return !boardEntries.isEmpty();
-        }).orElse(false);
+        state.showTooltip = player != null &&
+                player.isShiftKeyDown() &&
+                mc.hitResult instanceof EntityHitResult ehr &&
+                ehr.getEntity() == entity;
 
         int width = WhiteboardEntity.WIDTH;
         int height = WhiteboardEntity.HEIGHT;
