@@ -26,6 +26,12 @@ public record WhiteboardSettings(@NotNull TooltipDisplay tooltipDisplay) {
             TooltipDisplay.STREAM_CODEC, WhiteboardSettings::tooltipDisplay,
             WhiteboardSettings::new);
 
+    public static final WhiteboardSettings DEFAULT = new WhiteboardSettings(TooltipDisplay.DEFAULT);
+
+    public WhiteboardSettings(@NotNull WhiteboardSettings other) {
+        this(other.tooltipDisplay);
+    }
+
     public WhiteboardSettings withTooltipDisplay(@NotNull TooltipDisplay tooltipDisplay) {
         return new WhiteboardSettings(tooltipDisplay);
     }
@@ -35,9 +41,21 @@ public record WhiteboardSettings(@NotNull TooltipDisplay tooltipDisplay) {
     }
 
     public enum TooltipDisplay implements StringRepresentable {
+        /**
+         * Show the whiteboard tooltip if the player is looking at the whiteboard and within interaction range
+         */
         DEFAULT(0, "default"),
+        /**
+         * As default, but also require that the player be sneaking to show the whiteboard tooltip.
+         */
         REQUIRE_SNEAKING(1, "require_sneaking"),
+        /**
+         * Never show the whiteboard tooltip to the player.
+         */
         NEVER(2, "never"),
+        /**
+         * Always show the whiteboard tooltip to the player.
+         */
         ALWAYS(3, "always");
 
         private static final IntFunction<TooltipDisplay> BY_ID = ByIdMap.continuous(TooltipDisplay::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
