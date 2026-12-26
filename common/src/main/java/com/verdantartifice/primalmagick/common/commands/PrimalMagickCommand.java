@@ -282,6 +282,7 @@ public class PrimalMagickCommand {
         resetAttunements(source, player);
         resetStats(source, player);
         resetLinguistics(source, player);
+        resetSettings(source, player);
         return 0;
     }
 
@@ -895,6 +896,18 @@ public class PrimalMagickCommand {
             source.sendFailure(Component.translatable("commands.primalmagick.affinities.explain.not_found", itemId.toString()));
         }
                 
+        return 0;
+    }
+
+    private static int resetSettings(CommandSourceStack source, ServerPlayer target) {
+        Services.CAPABILITIES.settings(target).ifPresentOrElse(settings -> {
+            // Reset all player settings
+            settings.clear();
+            source.sendSuccess(() -> Component.translatable("commands.primalmagick.settings.reset", target.getName()), true);
+            if (source.getPlayer() == null || source.getPlayer().getId() != target.getId()) {
+                target.sendSystemMessage(Component.translatable("commands.primalmagick.settings.reset.target", source.getTextName()));
+            }
+        }, () -> source.sendFailure(Component.translatable("commands.primalmagick.error")));
         return 0;
     }
 }

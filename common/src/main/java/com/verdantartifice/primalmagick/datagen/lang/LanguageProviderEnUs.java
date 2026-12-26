@@ -1638,6 +1638,8 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.command("affinities").sub("explain").sub("from_recipe").output("Affinities for item %1$s are derived from recipe %2$s").end().build();
         this.command("affinities").sub("explain").sub("from_data").output("Affinities for item %1$s are explicitly set").end().build();
         this.command("affinities").sub("explain").sub("not_found").output("Affinity data not found for item %1$s").end().build();
+        this.command("settings").sub("reset").output("Resetting all saved settings for %1$s").end().build();
+        this.command("settings").sub("reset").sub("target").output("%1$s has reset all your saved settings").end().build();
         this.command("error").name("Error executing command").build();
         
         // Generate event output localizations

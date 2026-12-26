@@ -512,6 +512,8 @@
   "commands.primalmagick.scans.grant.target": "%1$s granted you %2$s scan research",
   "commands.primalmagick.scans.grant_all": "Granting %1$d scan research entries to %2$s",
   "commands.primalmagick.scans.grant_all.target": "%2$s granted you %1$d scan research entries",
+  "commands.primalmagick.settings.reset": "Resetting all saved settings for %1$s",
+  "commands.primalmagick.settings.reset.target": "%1$s has reset all your saved settings",
   "commands.primalmagick.source.noexist": "Source %1$s does not exist",
   "commands.primalmagick.sources.list": "%1$s has unlocked sources: %2$s",
   "commands.primalmagick.sources.unlock.already_unlocked": "%1$s has already unlocked source %2$s",
