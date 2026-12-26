@@ -1711,7 +1711,11 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.event("whiteboard").sub("write_success").output("Recorded %1$d discoveries").end().build();
         this.event("whiteboard").sub("erase_success").output("Erased %1$d discoveries").end().build();
         this.event("whiteboard").sub("not_enough_ink").output("Requires %1$d Enchanted Ink").end().build();
-        
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("default").output("Arcane Whiteboards will show you their tooltips only when near and looked directly at.").end().build();
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("require_sneaking").output("Arcane Whiteboards will show you their tooltips only when near, sneaking, and looked directly at.").end().build();
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("never").output("Arcane Whiteboards will never show you their tooltips.").end().build();
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("always").output("Arcane Whiteboards will always show you their tooltips.").end().build();
+
         this.tip("thanks").name("Thanks for playing Primal Magick! You rock!").build();
         this.tip("discord").name("Looking to connect with fellow Primal Magick players? Join our Discord! You can find an invite link on either CurseForge or Modrinth.").build();
         this.tip("more_tips").name("More tips will unlock as you progress through your arcane research, so keep checking back.").build();

@@ -2,9 +2,11 @@ package com.verdantartifice.primalmagick.common.settings;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.common.entities.misc.WhiteboardEntity;
 import com.verdantartifice.primalmagick.common.util.EnumUtils;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
@@ -96,6 +98,12 @@ public record WhiteboardSettings(@NotNull TooltipDisplay tooltipDisplay) {
 
         private static boolean isStudyingBoard(@Nullable HitResult hitResult, @NotNull WhiteboardEntity entity) {
             return hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity;
+        }
+
+        @NotNull
+        public Component getActivationMessage() {
+            String key = String.join(".", "event", Constants.MOD_ID, "settings", "whiteboard", "tooltip_display", this.getSerializedName());
+            return Component.translatable(key);
         }
     }
 }

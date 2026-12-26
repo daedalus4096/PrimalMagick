@@ -222,7 +222,13 @@ public class WhiteboardEntity extends HangingEntity {
             Set<Holder<ResearchEntry>> boardEntries = new HashSet<>(this.getWhiteboardData().entries());
             int boardSize = boardEntries.size();
 
-            if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
+            if (player.getItemInHand(hand).is(ItemsPM.MAGNIFYING_GLASS.get())) {
+                // Cycle the tooltip display mode in the player's settings
+                Services.CAPABILITIES.settings(player).ifPresent(settings -> {
+                    settings.setWhiteboardSettings(settings.getWhiteboardSettings().withNextTooltipDisplay());
+                    player.sendSystemMessage(settings.getWhiteboardSettings().tooltipDisplay().getActivationMessage());
+                });
+            } else if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
                 // Erase the whiteboard
                 this.setWhiteboardData(WhiteboardDataComponent.EMPTY);
                 if (!player.getAbilities().instabuild) {
