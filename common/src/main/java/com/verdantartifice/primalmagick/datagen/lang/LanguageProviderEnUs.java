@@ -2437,7 +2437,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.researchEntry(ResearchEntries.COLLABORATION, lookupProvider).name("Collaboration")
             .stages()
                 .add("The journey of magickal discovery may be a personal one, but that doesn't mean I have to walk it alone. I'm sure the ancients didn't. I should prepare some kind of tool to better collaborate with my peers.")
-                .add("This will do nicely! I've been able to construct a simple drawing board from a thin sheet of marble that I can use to share my discoveries. With a little bit of Enchanted Ink, I can write up everything I've learned in a way easy to grasp by others, and they can reciprocate!")
+                .add("This will do nicely! I've been able to construct a simple drawing board from a thin sheet of marble that I can use to share my discoveries. With a little bit of Enchanted Ink in hand, I can write up everything I've learned in a way easy to grasp by others, and they can reciprocate!<br>The Enchanted Ink written on the board will be visible to me in color if there's something for me to learn there, or simple black if not. Even cooler, it will project a message into the air when looked at from close by, detailing how to use it. Should I get tired of this message, I can change when it shows by using a Magnifying Glass on the board.")
                 .end()
             .build();
         this.researchEntry(ResearchEntries.ATTUNEMENTS, lookupProvider).name("Attunements")
