@@ -232,6 +232,7 @@ public class WhiteboardEntity extends HangingEntity {
                         player.sendSystemMessage(settings.getWhiteboardSettings().tooltipDisplay().getActivationMessage());
                     }
                 });
+                return InteractionResult.SUCCESS;
             } else if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
                 // Erase the whiteboard
                 this.setWhiteboardData(WhiteboardDataComponent.EMPTY);
