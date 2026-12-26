@@ -423,8 +423,9 @@ public class PlayerEvents {
             Services.CAPABILITIES.linguistics(player).ifPresent(linguistics -> linguistics.sync(player));
         }
         if (immediate) {
-            // Cooldowns and wards don't do scheduled syncs, so only sync if it needs to be done immediately
+            // Cooldowns, settings, and wards don't do scheduled syncs, so only sync if it needs to be done immediately
             Services.CAPABILITIES.cooldowns(player).ifPresent(cooldowns -> cooldowns.sync(player));
+            Services.CAPABILITIES.settings(player).ifPresent(settings -> settings.sync(player));
             Services.CAPABILITIES.ward(player).ifPresent(wardCap -> wardCap.sync(player));
         }
     }

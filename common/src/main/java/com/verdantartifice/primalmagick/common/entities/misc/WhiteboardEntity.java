@@ -32,6 +32,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -226,7 +227,10 @@ public class WhiteboardEntity extends HangingEntity {
                 // Cycle the tooltip display mode in the player's settings
                 Services.CAPABILITIES.settings(player).ifPresent(settings -> {
                     settings.setWhiteboardSettings(settings.getWhiteboardSettings().withNextTooltipDisplay());
-                    player.sendSystemMessage(settings.getWhiteboardSettings().tooltipDisplay().getActivationMessage());
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        settings.sync(serverPlayer);
+                        player.sendSystemMessage(settings.getWhiteboardSettings().tooltipDisplay().getActivationMessage());
+                    }
                 });
             } else if (player.getItemInHand(hand).is(Items.WATER_BUCKET)) {
                 // Erase the whiteboard
