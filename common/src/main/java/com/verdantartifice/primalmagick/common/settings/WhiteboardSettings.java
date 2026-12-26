@@ -2,13 +2,18 @@ package com.verdantartifice.primalmagick.common.settings;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.common.entities.misc.WhiteboardEntity;
 import com.verdantartifice.primalmagick.common.util.EnumUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.IntFunction;
 
@@ -78,6 +83,19 @@ public record WhiteboardSettings(@NotNull TooltipDisplay tooltipDisplay) {
         @NotNull
         public String getSerializedName() {
             return this.name;
+        }
+
+        public boolean shouldDisplay(@Nullable Player player, @Nullable HitResult hitResult, @NotNull WhiteboardEntity entity) {
+            return switch (this) {
+                case ALWAYS -> true;
+                case NEVER -> false;
+                case DEFAULT -> isStudyingBoard(hitResult, entity);
+                case REQUIRE_SNEAKING -> player != null && player.isShiftKeyDown() && isStudyingBoard(hitResult, entity);
+            };
+        }
+
+        private static boolean isStudyingBoard(@Nullable HitResult hitResult, @NotNull WhiteboardEntity entity) {
+            return hitResult instanceof EntityHitResult ehr && ehr.getEntity() == entity;
         }
     }
 }

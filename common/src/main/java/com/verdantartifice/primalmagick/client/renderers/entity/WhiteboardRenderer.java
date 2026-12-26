@@ -125,10 +125,7 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
         state.contributableCount = unionSize - boardSize;
         state.unlearnedCount = differenceSize;
 
-        state.showTooltip = player != null &&
-                player.isShiftKeyDown() &&
-                mc.hitResult instanceof EntityHitResult ehr &&
-                ehr.getEntity() == entity;
+        state.showTooltip = Services.CAPABILITIES.settings(player).map(settings -> settings.getWhiteboardSettings().tooltipDisplay().shouldDisplay(player, mc.hitResult, entity)).orElse(false);
 
         int width = WhiteboardEntity.WIDTH;
         int height = WhiteboardEntity.HEIGHT;
