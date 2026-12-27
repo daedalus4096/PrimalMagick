@@ -25,6 +25,7 @@ v7.0.1
 * Fixed a localization error in the registered key binding category
 * Fixed a bug where the Desalinator GUI didn't show water in its internal tank
 * Fixed a bug with removing items from Auto-Chargers
+* Fixed a bug where the Arcane Workbench would show mana costs for unlearned recipes
 
 v7.0.0-beta
 -----------

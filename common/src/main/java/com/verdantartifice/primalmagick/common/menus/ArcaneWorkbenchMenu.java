@@ -202,11 +202,13 @@ public class ArcaneWorkbenchMenu extends AbstractCraftingMenu implements IRecipe
         if (arcaneOptional.isPresent()) {
             // If the inputs match a defined arcane recipe, show the output if the player can use it
             RecipeHolder<IArcaneRecipe> recipe = arcaneOptional.get();
-            displayOpt = RecipeUtils.getFirstDisplay(recipe);
-            if (menu.canUseArcaneRecipe(resultSlots, player, recipe)) {
-                ItemStack recipeResult = recipe.value().assemble(input);
-                if (recipeResult.isItemEnabled(level.enabledFeatures())) {
-                    result = recipeResult;
+            if (menu.meetsRequirements(player, recipe)) {
+                displayOpt = RecipeUtils.getFirstDisplay(recipe);
+                if (menu.wandContainsEnoughMana(player, recipe) && resultSlots.setRecipeUsed(player, recipe)) {
+                    ItemStack recipeResult = recipe.value().assemble(input);
+                    if (recipeResult.isItemEnabled(level.enabledFeatures())) {
+                        result = recipeResult;
+                    }
                 }
             }
         } else {
@@ -230,15 +232,16 @@ public class ArcaneWorkbenchMenu extends AbstractCraftingMenu implements IRecipe
         PacketHandler.sendToPlayer(new SetActiveRecipeDisplayPacket(menu.containerId, displayOpt), player);
     }
 
-    protected boolean canUseArcaneRecipe(ResultContainer resultSlots, ServerPlayer player, RecipeHolder<IArcaneRecipe> recipeHolder) {
-        // Players must know the correct research and the wand must have enough mana in order to use the recipe
+    protected boolean meetsRequirements(Player player, RecipeHolder<IArcaneRecipe> recipeHolder) {
         IArcaneRecipe recipe = recipeHolder.value();
-        return resultSlots.setRecipeUsed(player, recipeHolder) &&
-                (recipe.getRequirement().isEmpty() || recipe.getRequirement().get().isMetBy(player)) &&
-                (recipe.getManaCosts().isEmpty() || this.wandContainsEnoughMana(player, recipe));
+        return (recipe.getRequirement().isEmpty() || recipe.getRequirement().get().isMetBy(player));
     }
     
-    protected boolean wandContainsEnoughMana(Player player, IArcaneRecipe recipe) {
+    protected boolean wandContainsEnoughMana(Player player, RecipeHolder<IArcaneRecipe> recipeHolder) {
+        IArcaneRecipe recipe = recipeHolder.value();
+        if (recipe.getManaCosts().isEmpty()) {
+            return true;
+        }
         ItemStack stack = this.getWand();
         if (stack == null || stack.isEmpty() || !(stack.getItem() instanceof IWand wand)) {
             return false;
