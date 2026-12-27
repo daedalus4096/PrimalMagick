@@ -21,6 +21,7 @@ v7.0.1
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 * Fixed a bug where the spell selection screen could be shown for Mundane Wands
 * Fixed a localization error in the registered key binding category
+* Fixed a bug where the Desalinator GUI didn't show water in its internal tank
 
 v7.0.0-beta
 -----------

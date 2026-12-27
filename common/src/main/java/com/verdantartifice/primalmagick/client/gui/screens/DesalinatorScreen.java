@@ -20,8 +20,8 @@ import org.jspecify.annotations.NonNull;
  */
 public class DesalinatorScreen extends AbstractContainerScreenPM<DesalinatorMenu> {
     protected static final Identifier TEXTURE = ResourceUtils.loc("textures/gui/desalinator.png");
-    protected static final Identifier WATER_TEXTURE = ResourceUtils.loc("textures/block/water_still.png");
     protected static final Identifier PROGRESS_SPRITE = ResourceUtils.loc("progress_arrow");
+    protected static final Identifier WATER_SPRITE = ResourceUtils.loc("desalinator/water_still");
     protected static final Identifier GAUGE_SPRITE = ResourceUtils.loc("desalinator/gauge_markers");
     protected static final int TANK_HEIGHT = 71;
 
@@ -69,7 +69,7 @@ public class DesalinatorScreen extends AbstractContainerScreenPM<DesalinatorMenu
         int tick = this.menu.getTile().getTicks();
         int frameOffsetY = tick % 28;
         int vOffset = 16 * frameOffsetY;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, WATER_TEXTURE, this.leftPos + 52, this.topPos + 17 + dy, 16, height, 0, vOffset, 16, height, 16, 512);
+        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, WATER_SPRITE, 16, 512, 0, vOffset, this.leftPos + 52, this.topPos + 17 + dy, 16, height);
         guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, GAUGE_SPRITE, this.leftPos + 52, this.topPos + 17, 16, 71);
     }
 }
