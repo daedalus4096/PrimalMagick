@@ -7,6 +7,7 @@ import net.minecraft.tags.TagKey;
 
 public class ResearchEntryTagsPM {
     public static final TagKey<ResearchEntry> OPAQUE = create("opaque");
+    public static final TagKey<ResearchEntry> SOURCE_UNLOCK = create("source_unlock");
     
     private static TagKey<ResearchEntry> create(String name) {
         return TagKey.create(RegistryKeysPM.RESEARCH_ENTRIES, ResourceUtils.loc(name));

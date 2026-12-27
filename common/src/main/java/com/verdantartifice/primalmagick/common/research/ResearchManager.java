@@ -204,6 +204,10 @@ public class ResearchManager {
         }
         return retVal;
     }
+
+    public static void forceGrantWithAllParents(@Nullable Player player, @NotNull Holder<ResearchEntry> entryHolder) {
+        entryHolder.unwrapKey().ifPresent(key -> forceGrantWithAllParents(player, key));
+    }
     
     public static void forceGrantWithAllParents(@Nullable Player player, @NotNull ResourceKey<ResearchEntry> rawKey) {
         forceGrantWithAllParents(player, new ResearchEntryKey(rawKey));

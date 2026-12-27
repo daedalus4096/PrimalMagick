@@ -8,6 +8,7 @@ import com.verdantartifice.primalmagick.common.capabilities.IPlayerCompanions;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerCooldowns;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerKnowledge;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerLinguistics;
+import com.verdantartifice.primalmagick.common.capabilities.IPlayerSettings;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerStats;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerWard;
 import com.verdantartifice.primalmagick.common.tiles.base.AbstractTilePM;
@@ -29,6 +30,7 @@ public interface ICapabilityService {
     Optional<IPlayerCompanions> companions(@Nullable Player player);
     Optional<IPlayerWard> ward(@Nullable Player player);
     Optional<IPlayerLinguistics> linguistics(@Nullable Player player);
+    Optional<IPlayerSettings> settings(@Nullable Player player);
 
     Optional<IEntitySwappers> swappers(@Nullable Entity entity);
 

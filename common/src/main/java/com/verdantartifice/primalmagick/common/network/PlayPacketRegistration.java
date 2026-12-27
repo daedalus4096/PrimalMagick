@@ -10,6 +10,7 @@ import com.verdantartifice.primalmagick.common.network.packets.data.SyncKnowledg
 import com.verdantartifice.primalmagick.common.network.packets.data.SyncLinguisticsPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SyncProgressPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SyncResearchFlagsPacket;
+import com.verdantartifice.primalmagick.common.network.packets.data.SyncSettingsPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SyncStatsPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SyncWardPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.TileToClientPacket;
@@ -80,6 +81,7 @@ public class PlayPacketRegistration {
                 .registerPacket(ContainerSetVarintDataPacket.type(), ContainerSetVarintDataPacket.class, ContainerSetVarintDataPacket.STREAM_CODEC, ContainerSetVarintDataPacket::onMessage)
                 .registerPacket(UnlockDisciplinePacket.type(), UnlockDisciplinePacket.class, UnlockDisciplinePacket.STREAM_CODEC, UnlockDisciplinePacket::onMessage)
                 .registerPacket(SetActiveRecipeDisplayPacket.type(), SetActiveRecipeDisplayPacket.class, SetActiveRecipeDisplayPacket.STREAM_CODEC, SetActiveRecipeDisplayPacket::onMessage)
+                .registerPacket(SyncSettingsPacket.type(), SyncSettingsPacket.class, SyncSettingsPacket.STREAM_CODEC, SyncSettingsPacket::onMessage)
                 // Server-bound play channel packets
                 .registerPacket(SyncProgressPacket.type(), SyncProgressPacket.class, SyncProgressPacket.STREAM_CODEC, SyncProgressPacket::onMessage)
                 .registerPacket(SyncResearchFlagsPacket.type(), SyncResearchFlagsPacket.class, SyncResearchFlagsPacket.STREAM_CODEC, SyncResearchFlagsPacket::onMessage)

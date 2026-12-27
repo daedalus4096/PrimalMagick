@@ -31,6 +31,8 @@ public class CapabilitiesNeoforge {
             () -> AttachmentType.serializable(PlayerWardNeoforge::new).copyOnDeath().build());
     public static final Supplier<AttachmentType<PlayerLinguisticsNeoforge>> LINGUISTICS = CAPABILITIES.register("linguistics",
             () -> AttachmentType.serializable(PlayerLinguisticsNeoforge::new).copyOnDeath().build());
+    public static final Supplier<AttachmentType<PlayerSettingsNeoforge>> SETTINGS = CAPABILITIES.register("settings",
+            () -> AttachmentType.serializable(PlayerSettingsNeoforge::new).copyOnDeath().build());
     public static final Supplier<AttachmentType<EntitySwappersNeoforge>> ENTITY_SWAPPERS = CAPABILITIES.register("entity_swappers",
             () -> AttachmentType.serializable(EntitySwappersNeoforge::new).build());    // Do not copy swappers on death
 

@@ -28,6 +28,42 @@ public class InventoryUtils {
      * inventory that total the given count, rather than requiring a single stack of that size.
      * 
      * @param player the player whose inventory to search
+     * @param item the item being searched for
+     * @param count the amount of the item being searched for
+     * @param matchNBT whether the test should consider the stacks' NBT data
+     * @return true if the player is carrying at least that many of the given item, false otherwise
+     */
+    public static boolean isPlayerCarrying(@Nullable Player player, @Nonnull Item item, int count, boolean matchNBT) {
+        if (player == null) {
+            return false;
+        }
+        if (count <= 0) {
+            return true;
+        }
+        ItemStack sampleStack = new ItemStack(item);
+        for (ItemStack searchStack : player.getInventory().getNonEquipmentItems()) {
+            // Determine if the stack items, and optionally NBT, match
+            boolean areEqual = matchNBT ?
+                    ItemStack.isSameItemSameComponents(sampleStack, searchStack) :
+                    searchStack.is(item);
+            if (areEqual) {
+                count -= searchStack.getCount();
+                if (count <= 0) {
+                    // Once a sufficient number of the given item are found, return true
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Determine if the given player is carrying the given item in their main inventory.  Does not
+     * consider equipped items or nested inventories (e.g. backpacks).  If the given stack has a count
+     * higher than one, this method will search for any combination of itemstacks in the player's
+     * inventory that total the given count, rather than requiring a single stack of that size.
+     *
+     * @param player the player whose inventory to search
      * @param stack the itemstack being searched for
      * @param matchNBT whether the test should consider the stacks' NBT data
      * @return true if the player is carrying at least that many of the given item, false otherwise
@@ -55,7 +91,7 @@ public class InventoryUtils {
         }
         return false;
     }
-    
+
     /**
      * Determine if the given player is carrying the given item in their main inventory.  Does not
      * consider equipped items or nested inventories (e.g. backpacks).  If the given stack has a count
@@ -115,7 +151,63 @@ public class InventoryUtils {
         }
         return false;
     }
-    
+
+    /**
+     * Attempts to remove the given quantity of the given item from the player's main inventory.  Does
+     * not consider equipped items or nested inventories (e.g. backpacks).  If the given stack has a
+     * count higher than one, this method will search for any combination of itemstacks in the player's
+     * inventory that total the given count, rather than requiring a single stack of that size.  Should
+     * the item being removed have a container (e.g. an empty bucket from a milk bucket), the container
+     * will be refunded to the player.
+     *
+     * @param player the player whose inventory to search
+     * @param item the item to be removed
+     * @param count the quantity of item to be removed
+     * @param matchNBT whether the test should consider the stacks' NBT data
+     * @return true if the given item was removed in the given quantity, false otherwise
+     */
+    public static boolean consumeItem(@Nullable Player player, @Nonnull Item item, int count, boolean matchNBT) {
+        if (player == null) {
+            return false;
+        }
+        if (count <= 0) {
+            return true;
+        }
+        if (!isPlayerCarrying(player, item, count, matchNBT)) {
+            // If the player is not carrying enough of the given item, return false immediately
+            return false;
+        }
+        ItemStack sampleStack = new ItemStack(item);
+        for (int index = 0; index < player.getInventory().getNonEquipmentItems().size(); index++) {
+            ItemStack searchStack = player.getInventory().getNonEquipmentItems().get(index);
+            // Determine if the stack items, and optionally NBT, match
+            boolean areEqual = matchNBT ?
+                    ItemStack.isSameItemSameComponents(sampleStack, searchStack) :
+                    searchStack.is(item);
+            if (areEqual) {
+                if (searchStack.getCount() > count) {
+                    searchStack.shrink(count);
+                    count = 0;
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, index, searchStack));
+                    }
+                } else {
+                    count -= searchStack.getCount();
+                    player.getInventory().getNonEquipmentItems().set(index, ItemStack.EMPTY);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, index, ItemStack.EMPTY));
+                    }
+                }
+                if (count <= 0) {
+                    // Once a sufficient number of the given item are removed, refund container(s) and return true
+                    addRefundItem(sampleStack, count, player);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /**
      * Attempts to remove the given quantity of the given item from the player's main inventory.  Does
      * not consider equipped items or nested inventories (e.g. backpacks).  If the given stack has a

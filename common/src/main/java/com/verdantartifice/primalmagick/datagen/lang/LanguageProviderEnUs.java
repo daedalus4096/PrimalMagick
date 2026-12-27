@@ -939,6 +939,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.item(ItemsPM.MANA_ORB_ADEPT).name("Adept's Mana Orb").build();
         this.item(ItemsPM.MANA_ORB_WIZARD).name("Wizard's Mana Orb").build();
         this.item(ItemsPM.MANA_ORB_ARCHMAGE).name("Archmage's Mana Orb").build();
+        this.item(ItemsPM.WHITEBOARD).name("Arcane Whiteboard").build();
         
         // Generate miscellaneous tooltip localizations
         this.tooltip("sanguine_core").sub("1").output("Durability: %1$d").end().build();
@@ -1070,6 +1071,12 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.tooltip("bookmark_stub").sub("left_click").output("Click to bookmark topic").end().build();
         this.tooltip("bookmark_stub").sub("shift_click").output("Shift-click to change color").end().build();
         this.tooltip("bookmark_main").sub("left_click").output("Click to navigate to main index").end().build();
+        this.tooltip("whiteboard").sub("entry_count").sub("empty").output("No discoveries written").end().build();
+        this.tooltip("whiteboard").sub("entry_count").sub("single").output("1 discovery written").end().build();
+        this.tooltip("whiteboard").sub("entry_count").sub("multiple").output("%1$d discoveries written").end().build();
+        this.tooltip("whiteboard").sub("interact").sub("learn").output("Right-click to learn %1$d discoveries").end().build();
+        this.tooltip("whiteboard").sub("interact").sub("contribute").output("Right-click with Enchanted Ink to record %1$d discoveries").end().build();
+        this.tooltip("whiteboard").sub("interact").sub("erase").output("Right click with a Water Bucket to erase").end().build();
 
         // Generate miscellaneous GUI label localizations
         this.label("crafting").sub("mana").output("%1$s %2$s mana").end().build();
@@ -1170,6 +1177,7 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.entity(EntityTypesPM.BASIC_GUARDIAN_PIXIE).name("Guardian Pixie").build();
         this.entity(EntityTypesPM.GRAND_GUARDIAN_PIXIE).name("Grand Guardian Pixie").build();
         this.entity(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE).name("Majestic Guardian Pixie").build();
+        this.entity(EntityTypesPM.WHITEBOARD).name("Arcane Whiteboard").build();
 
         // Generate status effect localizations
         this.mobEffect(EffectsPM.FLYING).name("Flying").build();
@@ -1630,6 +1638,8 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.command("affinities").sub("explain").sub("from_recipe").output("Affinities for item %1$s are derived from recipe %2$s").end().build();
         this.command("affinities").sub("explain").sub("from_data").output("Affinities for item %1$s are explicitly set").end().build();
         this.command("affinities").sub("explain").sub("not_found").output("Affinity data not found for item %1$s").end().build();
+        this.command("settings").sub("reset").output("Resetting all saved settings for %1$s").end().build();
+        this.command("settings").sub("reset").sub("target").output("%1$s has reset all your saved settings").end().build();
         this.command("error").name("Error executing command").build();
         
         // Generate event output localizations
@@ -1699,7 +1709,15 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.event("linguistics_item").sub("success").output("Your linguistics knowledge has improved").end().build();
         this.event("linguistics_item").sub("fluent").output("You are already fluent in this language").end().build();
         this.event("enderward").sub("block").output("An unseen force blocks your teleportation").end().build();
-        
+        this.event("whiteboard").sub("read_success").output("Learned %1$d discoveries").end().build();
+        this.event("whiteboard").sub("write_success").output("Recorded %1$d discoveries").end().build();
+        this.event("whiteboard").sub("erase_success").output("Erased %1$d discoveries").end().build();
+        this.event("whiteboard").sub("not_enough_ink").output("Requires %1$d Enchanted Ink").end().build();
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("default").output("Arcane Whiteboards will show you their tooltips only when near and looked directly at.").end().build();
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("require_sneaking").output("Arcane Whiteboards will show you their tooltips only when near, sneaking, and looked directly at.").end().build();
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("never").output("Arcane Whiteboards will never show you their tooltips.").end().build();
+        this.event("settings").sub("whiteboard").sub("tooltip_display").sub("always").output("Arcane Whiteboards will always show you their tooltips.").end().build();
+
         this.tip("thanks").name("Thanks for playing Primal Magick! You rock!").build();
         this.tip("discord").name("Looking to connect with fellow Primal Magick players? Join our Discord! You can find an invite link on either CurseForge or Modrinth.").build();
         this.tip("more_tips").name("More tips will unlock as you progress through your arcane research, so keep checking back.").build();
@@ -2416,6 +2434,12 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
                 .add("Okay, I think I've got this figured out.  I'm going to need to set up a dedicated space for my research work, and I'm going to need writing materials.  Lots of paper, and special enchanted ink.")
                 .add("My research table is in place, so it's time to get to work.<BR>Once I place some writing materials on my research table, I'll be able to start on the first research project that comes to mind.  Projects come in many different shapes and sizes, but they all require materials for the best chance of success.  The materials needed for a project will be listed at the bottom of its card.<BR>Sometimes the material will be consumed as part of completing the project.  If this is the case, it will be marked with an exclamation point.  For those without an exclamation point, I simply need to have the material on hand; it won't be lost.<BR>If the material is a block and it's not slated to be consumed by the project, then I don't even need to have it on my person.  Simply having the block placed near the research table, within five blocks, will be good enough.<BR>The current success chance of the project is listed on its completion button.  Selecting materials to use for the project will increase my chances of success.  Should the project be a success, I'll make progress towards forming a Theory.  If it fails, I'll gain nothing.<BR>Having one or more research aids within five blocks of my research table might also be a good idea, but it's not mandatory.  Research aids will unlock special research projects that are easier to complete and make more Theory progress.  My analysis table would be a good start.  There may be other blocks that make good research aids, but I'll have to experiment to find out what they are.")
                 .add("I've formed my first theory!  This will definitely prove useful later in my studies.<BR>I should expect research projects to become more difficult as I exhaust the low-hanging fruit.  They'll probably have lower starting success chances and require more research materials the more projects I complete.  This will only make bonus projects unlocked by research aids more economical, so I should definitely try to identify as many of them as I can.<BR>Remember, self: the research table only detects blocks within five blocks of itself.  Try an analysis table as a starting research aid.<BR>Another useful application of my new ink is that I can use it to create writable books using only a small amount of material.  This may come in handy should my inner poet resurface.")
+                .end()
+            .build();
+        this.researchEntry(ResearchEntries.COLLABORATION, lookupProvider).name("Collaboration")
+            .stages()
+                .add("The journey of magickal discovery may be a personal one, but that doesn't mean I have to walk it alone. I'm sure the ancients didn't. I should prepare some kind of tool to better collaborate with my peers.")
+                .add("This will do nicely! I've been able to construct a simple drawing board from a thin sheet of marble that I can use to share my discoveries. With a little bit of Enchanted Ink in hand, I can write up everything I've learned in a way easy to grasp by others, and they can reciprocate!<BR>The Enchanted Ink written on the board will be visible to me in color if there's something for me to learn there, or simple black if not. Even cooler, it will project a message into the air when looked at from close by, detailing how to use it. Should I get tired of this message, I can change when it shows by using a Magnifying Glass on the board.")
                 .end()
             .build();
         this.researchEntry(ResearchEntries.ATTUNEMENTS, lookupProvider).name("Attunements")

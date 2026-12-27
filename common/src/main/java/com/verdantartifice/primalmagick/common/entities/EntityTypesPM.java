@@ -8,6 +8,7 @@ import com.verdantartifice.primalmagick.common.entities.misc.FriendlyWitchEntity
 import com.verdantartifice.primalmagick.common.entities.misc.InnerDemonEntity;
 import com.verdantartifice.primalmagick.common.entities.misc.PixieHouseEntity;
 import com.verdantartifice.primalmagick.common.entities.misc.SinCrystalEntity;
+import com.verdantartifice.primalmagick.common.entities.misc.WhiteboardEntity;
 import com.verdantartifice.primalmagick.common.entities.pixies.companions.AbstractPixieEntity;
 import com.verdantartifice.primalmagick.common.entities.pixies.companions.BasicBloodPixieEntity;
 import com.verdantartifice.primalmagick.common.entities.pixies.companions.BasicEarthPixieEntity;
@@ -254,6 +255,11 @@ public class EntityTypesPM {
             .sized(0.5F, 0.5F)
             .clientTrackingRange(10)
             .noSummon());
+    public static final IRegistryItem<EntityType<?>, EntityType<WhiteboardEntity>> WHITEBOARD = register("whiteboard", WhiteboardEntity::new, MobCategory.MISC, builder -> builder
+            .noLootTable()
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(10)
+            .updateInterval(Integer.MAX_VALUE));
 
     private static <T extends Entity> IRegistryItem<EntityType<?>, EntityType<T>> register(String name, EntityType.EntityFactory<T> factory, MobCategory category, UnaryOperator<EntityType.Builder<T>> builder) {
         return Services.ENTITY_TYPES_REGISTRY.registerEntityType(name, factory, category, builder);

@@ -26,7 +26,7 @@ import java.util.List;
 
 /**
  * Respond to client-only rendering events.
- * 
+ *
  * @author Daedalus4096
  */
 public class ClientRenderEvents {
@@ -64,12 +64,13 @@ public class ClientRenderEvents {
         if (mc.hitResult instanceof EntityHitResult target) {
             if (mc.player != null && (mc.player.getMainHandItem().getItem() == ItemsPM.ARCANOMETER.get() || mc.player.getOffhandItem().getItem() == ItemsPM.ARCANOMETER.get())) {
                 Entity entity = target.getEntity();
+                double interpolatedEntityX = entity.xo + (partialTicks * (entity.getX() - entity.xo));
+                double interpolatedEntityY = entity.yo + (partialTicks * (entity.getY() - entity.yo));
+                double interpolatedEntityZ = entity.zo + (partialTicks * (entity.getZ() - entity.zo));
+
                 AffinityManager.getInstance().getAffinityValues(entity.getType(), entity.level()).ifPresent(affinities -> {
                     boolean isScanned = ResearchManager.isScanned(EntityReference.of(entity), mc.player);
                     if (isScanned && !affinities.isEmpty()) {
-                        double interpolatedEntityX = entity.xo + (partialTicks * (entity.getX() - entity.xo));
-                        double interpolatedEntityY = entity.yo + (partialTicks * (entity.getY() - entity.yo));
-                        double interpolatedEntityZ = entity.zo + (partialTicks * (entity.getZ() - entity.zo));
                         GuiUtils.renderSourcesBillboard(poseStack, submitNodeCollector, interpolatedEntityX, interpolatedEntityY + entity.getBbHeight(), interpolatedEntityZ, affinities, partialTicks);
                     }
                 });

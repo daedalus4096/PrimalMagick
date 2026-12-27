@@ -10,6 +10,8 @@ import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -33,7 +35,6 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -141,6 +142,92 @@ public class GuiUtils {
         
         guiGraphics.pose().popMatrix();
     }
+
+    public static void renderTooltipBillboard(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, List<Component> lines, float partialTicks) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || lines.isEmpty()) {
+            return;
+        }
+
+        double interpolatedPlayerX = mc.player.xo + (partialTicks * (mc.player.getX() - mc.player.xo));
+        double interpolatedPlayerY = mc.player.yo + (partialTicks * (mc.player.getY() - mc.player.yo));
+        double interpolatedPlayerZ = mc.player.zo + (partialTicks * (mc.player.getZ() - mc.player.zo));
+        double dx = (interpolatedPlayerX - x + 0.5D);
+        double dz = (interpolatedPlayerZ - z + 0.5D);
+        float rotYaw = 180.0F + (float)(Mth.atan2(dx, dz) * 180.0D / Math.PI);
+
+        List<FormattedCharSequence> fittedLines = new ArrayList<>();
+        lines.stream().map(line -> Tooltip.splitTooltip(mc, line)).forEach(fittedLines::addAll);
+        float textWidth = fittedLines.stream().mapToInt(mc.font::width).max().orElse(0);
+        float textHeight = fittedLines.size() * mc.font.lineHeight;
+        float scale = 0.015F;
+        double shiftY = 0D;
+
+        // Render the tooltip background
+        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, textWidth, textHeight, scale, partialTicks);
+
+        // Render each line of the tooltip in sequence
+        for (FormattedCharSequence line : fittedLines) {
+            poseStack.pushPose();
+            poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5D, z - interpolatedPlayerZ);
+            poseStack.mulPose(Axis.YP.rotationDegrees(rotYaw));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.scale(scale, scale, -scale);
+            poseStack.translate(-textWidth / 2.0D, shiftY, 0.0D);
+            submitNodeCollector.submitText(poseStack, 0F, 0F, line, true, Font.DisplayMode.NORMAL, 15728880, -1, 0, 0);
+            poseStack.popPose();
+            shiftY += mc.font.lineHeight + 1;
+        }
+    }
+
+    public static void renderTooltipBackgroundBillboard(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, float width, float height, float scale, float partialTicks) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return;
+        }
+
+        double interpolatedPlayerX = mc.player.xo + (partialTicks * (mc.player.getX() - mc.player.xo));
+        double interpolatedPlayerY = mc.player.yo + (partialTicks * (mc.player.getY() - mc.player.yo));
+        double interpolatedPlayerZ = mc.player.zo + (partialTicks * (mc.player.getZ() - mc.player.zo));
+        double dx = (interpolatedPlayerX - x + 0.5D);
+        double dz = (interpolatedPlayerZ - z + 0.5D);
+        float rotYaw = 180.0F + (float)(Mth.atan2(dx, dz) * 180.0D / Math.PI);
+
+        float startDeltaX = width / 2.0F;
+        float bgStartDx = -6.0F;
+        float bgStartDy = -6.0F;
+        float paddedWidth = width + 12.0F;
+        float paddedHeight = height + 12.0F;
+        float bgZPos = 0.001F;
+
+        poseStack.pushPose();
+
+        poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5F, z - interpolatedPlayerZ);
+        poseStack.mulPose(Axis.YP.rotationDegrees(rotYaw));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.scale(scale, scale, scale);
+        poseStack.translate(-startDeltaX, 0.0D, 0.0D);
+
+        SpriteId backgroundSpriteId = new SpriteId(Sheets.GUI_SHEET, TooltipRenderUtil.getBackgroundSprite(null));
+        SpriteId frameSpriteId = new SpriteId(Sheets.GUI_SHEET, TooltipRenderUtil.getFrameSprite(null));
+        TextureAtlasSprite backgroundSprite = mc.getAtlasManager().get(backgroundSpriteId);
+        TextureAtlasSprite frameSprite = mc.getAtlasManager().get(frameSpriteId);
+
+        submitNodeCollector.submitCustomGeometry(poseStack, backgroundSpriteId.renderType(RenderTypes::entityCutout), ((pose, vertexConsumer) -> {
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy + paddedHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU0(), backgroundSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + paddedWidth, bgStartDy + paddedHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU1(), backgroundSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + paddedWidth, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU1(), backgroundSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(backgroundSprite.getU0(), backgroundSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+        }));
+        submitNodeCollector.submitCustomGeometry(poseStack, frameSpriteId.renderType(RenderTypes::entityCutout), ((pose, vertexConsumer) -> {
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy + paddedHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU0(), frameSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + paddedWidth, bgStartDy + paddedHeight, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU1(), frameSprite.getV1()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx + paddedWidth, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU1(), frameSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+            vertexConsumer.addVertex(pose, bgStartDx, bgStartDy, bgZPos).setColor(1.0F, 1.0F, 1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setUv(frameSprite.getU0(), frameSprite.getV0()).setUv2(240, 240).setNormal(1, 0, 0);
+        }));
+
+        poseStack.popPose();
+    }
     
     public static void renderSourcesBillboard(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, double x, double y, double z, SourceList sources, float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
@@ -156,7 +243,7 @@ public class GuiUtils {
         float rotYaw = 180.0F + (float)(Mth.atan2(dx, dz) * 180.0D / Math.PI);
         float scale = 0.03F;
         double shiftX = 0.0D;
-        double startDeltaX = ((16.0D * sources.getSources().size()) / 2.0D) * scale;
+        double startDeltaX = (16.0D * sources.getSources().size()) / 2.0D;
 
         for (Source source : sources.getSourcesSorted()) {
             int amount = sources.getAmount(source);
@@ -165,8 +252,8 @@ public class GuiUtils {
                 poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5F, z - interpolatedPlayerZ);
                 poseStack.mulPose(Axis.YP.rotationDegrees(rotYaw));
                 poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
-                poseStack.translate(shiftX - startDeltaX, 0.0D, 0.0D);
                 poseStack.scale(scale, scale, scale);
+                poseStack.translate(shiftX - startDeltaX, 0.0D, 0.0D);
 
                 Identifier texLoc = source.isDiscovered(mc.player) ? source.getImage() : Source.getUnknownImage();
                 SpriteId texSprite = new SpriteId(Sheets.GUI_SHEET, texLoc);
@@ -187,7 +274,7 @@ public class GuiUtils {
                 poseStack.popPose();
 
                 poseStack.popPose();
-                shiftX += 16.0D * scale;
+                shiftX += 16.0D;
             }
         }
     }

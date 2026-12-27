@@ -22,6 +22,7 @@ public class TooltipEventListeners {
         event.registerComponentAppenderBeforeAll(DataComponentsPM.SPELL_CONTAINER.get(), TooltipAppender.createComponentAppender(DataComponentsPM.SPELL_CONTAINER.get()));
         event.registerComponentAppenderBeforeAll(DataComponentsPM.MORE_INFO.get(), TooltipAppender.createComponentAppender(DataComponentsPM.MORE_INFO.get()));
         event.registerComponentAppenderBeforeAll(DataComponentsPM.STATIC_BOOK.get(), TooltipAppender.createComponentAppender(DataComponentsPM.STATIC_BOOK.get()));
+        event.registerComponentAppenderBeforeAll(DataComponentsPM.WHITEBOARD.get(), TooltipAppender.createComponentAppender(DataComponentsPM.WHITEBOARD.get()));
         event.registerComponentAppenderAfter(DataComponentsPM.STYLED_ITEM_LORE.get(), DataComponents.LORE, TooltipAppender.createComponentAppender(DataComponentsPM.STYLED_ITEM_LORE.get()));
         event.registerComponentAppenderAfter(DataComponentsPM.INSCRIBED_RUNES.get(), DataComponents.ENCHANTMENTS, TooltipAppender.createComponentAppender(DataComponentsPM.INSCRIBED_RUNES.get()));
         event.registerComponentAppenderAfter(DataComponentsPM.MANA_DISCOUNT.get(), DataComponentsPM.INSCRIBED_RUNES.get(), TooltipAppender.createComponentAppender(DataComponentsPM.MANA_DISCOUNT.get()));

@@ -734,6 +734,15 @@ public abstract class Recipes extends RecipeProvider {
             .addIngredient(Items.WRITABLE_BOOK)
             .requiredResearch(ResearchEntries.LINGUISTICS)
             .build(this.output);
+        this.arcaneShaped(ItemsPM.WHITEBOARD.get())
+            .patternLine("SSS")
+            .patternLine("SMS")
+            .patternLine("SSS")
+            .key('S', CommonTags.Items.RODS_WOODEN)
+            .key('M', ItemsPM.MARBLE.get())
+            .requiredResearch(ResearchEntries.COLLABORATION)
+            .manaCost(SourceList.EMPTY.add(Sources.EARTH, 5).add(Sources.SEA, 5).add(Sources.SKY, 5).add(Sources.SUN, 5).add(Sources.MOON, 5))
+            .build(this.output);
         
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ItemsPM.HEARTWOOD.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.CHARCOAL, 0.15F, 200)
             .unlockedBy("has_heartwood", has(ItemsPM.HEARTWOOD.get()))

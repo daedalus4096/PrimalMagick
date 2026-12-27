@@ -47,6 +47,22 @@
     {
       "type": "minecraft:single",
       "resource": "primalmagick:entity/mana_injector/frame_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "primalmagick:entity/whiteboard/blank"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "primalmagick:entity/whiteboard/filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "primalmagick:entity/whiteboard/unlearned"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "primalmagick:entity/whiteboard/back"
     }
   ]
 }

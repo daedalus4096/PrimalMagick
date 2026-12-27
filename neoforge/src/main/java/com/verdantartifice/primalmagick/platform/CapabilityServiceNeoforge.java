@@ -9,6 +9,7 @@ import com.verdantartifice.primalmagick.common.capabilities.IPlayerCompanions;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerCooldowns;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerKnowledge;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerLinguistics;
+import com.verdantartifice.primalmagick.common.capabilities.IPlayerSettings;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerStats;
 import com.verdantartifice.primalmagick.common.capabilities.IPlayerWard;
 import com.verdantartifice.primalmagick.common.capabilities.ItemStackHandlerPMNeoforge;
@@ -63,6 +64,11 @@ public class CapabilityServiceNeoforge implements ICapabilityService {
     @Override
     public Optional<IPlayerLinguistics> linguistics(Player player) {
         return player == null ? Optional.empty() : Optional.of(player.getData(CapabilitiesNeoforge.LINGUISTICS));
+    }
+
+    @Override
+    public Optional<IPlayerSettings> settings(@Nullable Player player) {
+        return player == null ? Optional.empty() : Optional.of(player.getData(CapabilitiesNeoforge.SETTINGS));
     }
 
     @Override
