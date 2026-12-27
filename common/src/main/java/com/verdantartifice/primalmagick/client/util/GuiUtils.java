@@ -245,9 +245,6 @@ public class GuiUtils {
         double shiftX = 0.0D;
         double startDeltaX = (16.0D * sources.getSources().size()) / 2.0D;
 
-        // Render a tooltip background for the source icons
-        renderTooltipBackgroundBillboard(poseStack, submitNodeCollector, x, y, z, 16.0F * sources.getSources().size(), 16.0F, scale, partialTicks);
-
         for (Source source : sources.getSourcesSorted()) {
             int amount = sources.getAmount(source);
             if (amount > 0) {
