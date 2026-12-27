@@ -2,6 +2,7 @@ v7.0.1
 ------
 * Added the ability to bookmark topics in the Grimoire, for easier navigation
 * Added new icons and sound effects for all spell payloads
+* Added the Arcane Whiteboard, to better collaborate with your peers
 * Made wand transform recipes configurable by datapack
 * Revamped the Conjure Animal spell payload
     * Conjurable entities and their weights are now datapackable
