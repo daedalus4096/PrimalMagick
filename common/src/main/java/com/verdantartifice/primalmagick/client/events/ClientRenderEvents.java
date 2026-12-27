@@ -6,7 +6,6 @@ import com.verdantartifice.primalmagick.client.config.KeyBindings;
 import com.verdantartifice.primalmagick.client.util.GuiUtils;
 import com.verdantartifice.primalmagick.common.affinities.AffinityManager;
 import com.verdantartifice.primalmagick.common.affinities.AffinityTooltipComponent;
-import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -75,11 +74,6 @@ public class ClientRenderEvents {
                         GuiUtils.renderSourcesBillboard(poseStack, submitNodeCollector, interpolatedEntityX, interpolatedEntityY + entity.getBbHeight(), interpolatedEntityZ, affinities, partialTicks);
                     }
                 });
-
-                if (entity.is(EntityTypesPM.WHITEBOARD.get())) {
-                    // FIXME Remove once done iterating
-                    GuiUtils.renderTooltipBillboard(poseStack, submitNodeCollector, interpolatedEntityX, interpolatedEntityY, interpolatedEntityZ + 1D, List.of(Component.literal("Line 1"), Component.literal("Line B")), partialTicks);
-                }
             }
         }
     }
