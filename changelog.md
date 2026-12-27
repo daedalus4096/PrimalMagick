@@ -17,11 +17,13 @@ v7.0.1
 * Added a config option to adjust the challenge posed by ritual instability; defaults to scaling with world difficulty
 * Reduced graphical stutter when siphoning Mana Fonts
 * Added a wand HUD icon to more clearly indicate when no spell is selected
+* Auto-Chargers no longer require an empty main hand to remove their contents
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 * Fixed a bug where the spell selection screen could be shown for Mundane Wands
 * Fixed a localization error in the registered key binding category
 * Fixed a bug where the Desalinator GUI didn't show water in its internal tank
+* Fixed a bug with removing items from Auto-Chargers
 
 v7.0.0-beta
 -----------

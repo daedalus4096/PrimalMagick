@@ -85,21 +85,32 @@ public class AutoChargerBlock extends BaseEntityBlock implements SimpleWaterlogg
                     player.getInventory().setChanged();
                     level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
                     return InteractionResult.SUCCESS;
-                } else if (!charger.getItem().isEmpty() && stack.isEmpty()) {
-                    // If the hand is empty and a wand is in the charger, remove the wand
-                    ItemStack chargerStack = charger.removeItem();
-                    if (!chargerStack.isEmpty() && !player.getInventory().add(chargerStack)) {
-                        player.drop(chargerStack, false);
-                    }
-                    player.getInventory().setChanged();
-                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
-                    return InteractionResult.SUCCESS;
                 }
             }
         }
         return super.useItemOn(stack, state, level, pos, player, handIn, hit);
     }
-    
+
+    @Override
+    @NotNull
+    protected InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+                                               @NotNull Player player, @NotNull BlockHitResult hitResult) {
+        BlockEntity tile = level.getBlockEntity(pos);
+        if (tile instanceof AutoChargerTileEntity charger) {
+            if (!charger.getItem().isEmpty()) {
+                // If the hand is empty and a wand is in the charger, remove the wand
+                ItemStack chargerStack = charger.removeItem();
+                if (!chargerStack.isEmpty() && !player.getInventory().add(chargerStack)) {
+                    player.drop(chargerStack, false);
+                }
+                player.getInventory().setChanged();
+                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return super.useWithoutItem(state, level, pos, player, hitResult);
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         pBuilder.add(BlockStateProperties.WATERLOGGED);
