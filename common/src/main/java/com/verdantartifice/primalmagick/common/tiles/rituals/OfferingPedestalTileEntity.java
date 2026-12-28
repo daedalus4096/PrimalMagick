@@ -83,6 +83,10 @@ public abstract class OfferingPedestalTileEntity extends AbstractTileSidedInvent
         return this.removeItem(INPUT_INV_INDEX, 0, count);
     }
 
+    public ItemStack replaceItem(ItemStack newStack) {
+        return this.replaceItem(INPUT_INV_INDEX, 0, newStack);
+    }
+
     @Override
     protected int getInventoryCount() {
         return 1;

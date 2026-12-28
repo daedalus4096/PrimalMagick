@@ -62,6 +62,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -695,7 +696,8 @@ public abstract class RitualAltarTileEntity extends AbstractTileSidedInventoryPM
                  saltBlock.isBlockSaltPowered(altar.level, altar.channeledOfferingPos) ) {
                 if (altar.activeCount >= altar.nextCheckCount) {
                     // Once the channel is complete, consume it and mark the step as complete
-                    pedestalTile.removeItem(1);
+                    ItemStackTemplate remainder = pedestalTile.getItem().getItem().getCraftingRemainder();
+                    pedestalTile.replaceItem(remainder == null ? ItemStack.EMPTY : remainder.create());
                     altar.currentStepComplete = true;
                     altar.channeledOfferingPos = null;
                 } else {

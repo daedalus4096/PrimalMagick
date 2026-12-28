@@ -19,6 +19,7 @@ v7.0.1
 * Reduced graphical stutter when siphoning Mana Fonts
 * Added a wand HUD icon to more clearly indicate when no spell is selected
 * Auto-Chargers no longer require an empty main hand to remove their contents
+* Ritual offerings with containers will now return the container when consumed
 * Fixed a bug preventing mod plants from being usable in the Composter
 * Fixed a bug where the Mana Efficiency enchantment only functioned for wands under certain circumstances
 * Fixed a bug where the spell selection screen could be shown for Mundane Wands
