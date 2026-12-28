@@ -77,7 +77,7 @@ public class WindGeneratorTER implements BlockEntityRenderer<WindGeneratorTileEn
         poseStack.scale(baseScale, baseScale, baseScale);
         poseStack.scale(coreScale, coreScale, coreScale);
         submitNodeCollector.submitModelPart(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid),
-                renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(CORE), ARGB.opaque(renderState.coreColor),
+                15728880, OverlayTexture.NO_OVERLAY, this.context.sprites().get(CORE), ARGB.opaque(renderState.coreColor),
                 renderState.breakProgress);
         poseStack.popPose();
     }

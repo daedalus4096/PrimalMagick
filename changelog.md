@@ -27,6 +27,7 @@ v7.0.1
 * Fixed a bug with removing items from Auto-Chargers
 * Fixed a bug where the Arcane Workbench would show mana costs for unlearned recipes
 * Fixed a bug where the Zephyr Engine and Void Turbine would blow in a different direction than their apparent facing
+* Fixed a bug where the inner cores of the Zephyr Engine and Void Turbine were not rendering in color
 
 v7.0.0-beta
 -----------
