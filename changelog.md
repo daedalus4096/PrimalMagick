@@ -26,6 +26,7 @@ v7.0.1
 * Fixed a bug where the Desalinator GUI didn't show water in its internal tank
 * Fixed a bug with removing items from Auto-Chargers
 * Fixed a bug where the Arcane Workbench would show mana costs for unlearned recipes
+* Fixed a bug where the Zephyr Engine and Void Turbine would blow in a different direction than their apparent facing
 
 v7.0.0-beta
 -----------

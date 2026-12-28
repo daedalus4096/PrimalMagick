@@ -858,7 +858,7 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
     private void createDirectionalExistingBlock(Block block, BlockModelGenerators blockModels) {
         Identifier modelLoc = ModelLocationUtils.getModelLocation(block);
         MultiVariant variant = BlockModelGenerators.plainVariant(modelLoc);
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, variant).with(BlockModelGenerators.ROTATION_FACING));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, variant).with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING));
     }
 
     private void generatePillarBlock(Block block, BlockModelGenerators blockModels) {
