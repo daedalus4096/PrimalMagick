@@ -1,0 +1,10 @@
+{
+  "type": "primalmagick:entity_type",
+  "target": "primalmagick:heavenly_spell_pylon",
+  "values": {
+    "sources": {
+      "primalmagick:earth": 5,
+      "primalmagick:void": 5
+    }
+  }
+}

@@ -9,6 +9,18 @@
       "resource": "primalmagick:entity/pixie_house"
     },
     {
+      "type": "minecraft:single",
+      "resource": "primalmagick:entity/spell_pylon/enchanted"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "primalmagick:entity/spell_pylon/forbidden"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "primalmagick:entity/spell_pylon/heavenly"
+    },
+    {
       "type": "minecraft:paletted_permutations",
       "palette_key": "minecraft:trims/color_palettes/trim_palette",
       "permutations": {
