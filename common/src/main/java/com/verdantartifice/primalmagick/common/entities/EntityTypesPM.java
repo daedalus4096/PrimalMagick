@@ -52,6 +52,10 @@ import com.verdantartifice.primalmagick.common.entities.projectiles.PrimaliteTri
 import com.verdantartifice.primalmagick.common.entities.projectiles.SinCrashEntity;
 import com.verdantartifice.primalmagick.common.entities.projectiles.SpellMineEntity;
 import com.verdantartifice.primalmagick.common.entities.projectiles.SpellProjectileEntity;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.AbstractSpellPylonEntity;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.EnchantedSpellPylonEntity;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.ForbiddenSpellPylonEntity;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.HeavenlySpellPylonEntity;
 import com.verdantartifice.primalmagick.common.entities.treefolk.TreefolkEntity;
 import com.verdantartifice.primalmagick.common.registries.IRegistryItem;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -260,6 +264,21 @@ public class EntityTypesPM {
             .sized(0.5F, 0.5F)
             .clientTrackingRange(10)
             .updateInterval(Integer.MAX_VALUE));
+    public static final IRegistryItem<EntityType<?>, EntityType<EnchantedSpellPylonEntity>> ENCHANTED_SPELL_PYLON = register("enchanted_spell_pylon", EnchantedSpellPylonEntity::new, MobCategory.MISC, builder -> builder
+            .noLootTable()
+            .sized(0.875F, 2.0F)
+            .eyeHeight(1.7775F)
+            .clientTrackingRange(10));
+    public static final IRegistryItem<EntityType<?>, EntityType<ForbiddenSpellPylonEntity>> FORBIDDEN_SPELL_PYLON = register("forbidden_spell_pylon", ForbiddenSpellPylonEntity::new, MobCategory.MISC, builder -> builder
+            .noLootTable()
+            .sized(0.875F, 2.0F)
+            .eyeHeight(1.7775F)
+            .clientTrackingRange(10));
+    public static final IRegistryItem<EntityType<?>, EntityType<HeavenlySpellPylonEntity>> HEAVENLY_SPELL_PYLON = register("heavenly_spell_pylon", HeavenlySpellPylonEntity::new, MobCategory.MISC, builder -> builder
+            .noLootTable()
+            .sized(0.875F, 2.0F)
+            .eyeHeight(1.7775F)
+            .clientTrackingRange(10));
 
     private static <T extends Entity> IRegistryItem<EntityType<?>, EntityType<T>> register(String name, EntityType.EntityFactory<T> factory, MobCategory category, UnaryOperator<EntityType.Builder<T>> builder) {
         return Services.ENTITY_TYPES_REGISTRY.registerEntityType(name, factory, category, builder);

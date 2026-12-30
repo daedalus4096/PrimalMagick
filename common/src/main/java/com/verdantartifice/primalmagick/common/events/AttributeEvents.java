@@ -10,6 +10,7 @@ import com.verdantartifice.primalmagick.common.entities.pixies.IMajesticPixie;
 import com.verdantartifice.primalmagick.common.entities.misc.FriendlyWitchEntity;
 import com.verdantartifice.primalmagick.common.entities.misc.InnerDemonEntity;
 import com.verdantartifice.primalmagick.common.entities.misc.PixieHouseEntity;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.AbstractSpellPylonEntity;
 import com.verdantartifice.primalmagick.common.entities.treefolk.TreefolkEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,5 +62,8 @@ public class AttributeEvents {
         consumer.accept(EntityTypesPM.BASIC_GUARDIAN_PIXIE.get(), IBasicPixie.getAttributeModifiers().build());
         consumer.accept(EntityTypesPM.GRAND_GUARDIAN_PIXIE.get(), IGrandPixie.getAttributeModifiers().build());
         consumer.accept(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE.get(), IMajesticPixie.getAttributeModifiers().build());
+        consumer.accept(EntityTypesPM.ENCHANTED_SPELL_PYLON.get(), AbstractSpellPylonEntity.getAttributeModifiers().build());
+        consumer.accept(EntityTypesPM.FORBIDDEN_SPELL_PYLON.get(), AbstractSpellPylonEntity.getAttributeModifiers().build());
+        consumer.accept(EntityTypesPM.HEAVENLY_SPELL_PYLON.get(), AbstractSpellPylonEntity.getAttributeModifiers().build());
     }
 }
