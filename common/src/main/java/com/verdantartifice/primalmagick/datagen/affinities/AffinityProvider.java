@@ -1121,6 +1121,9 @@ public class AffinityProvider implements DataProvider {
         EntityTypeAffinityBuilder.entityAffinity(EntityTypesPM.BASIC_GUARDIAN_PIXIE.get()).value(Sources.SKY, 10).value(Sources.BLOOD, 5).build(consumer);
         EntityTypeAffinityBuilder.entityAffinity(EntityTypesPM.GRAND_GUARDIAN_PIXIE.get()).value(Sources.SKY, 10).value(Sources.BLOOD, 5).build(consumer);
         EntityTypeAffinityBuilder.entityAffinity(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE.get()).value(Sources.SKY, 10).value(Sources.BLOOD, 5).build(consumer);
+        EntityTypeAffinityBuilder.entityAffinity(EntityTypesPM.ENCHANTED_SPELL_PYLON.get()).value(Sources.EARTH, 5).value(Sources.VOID, 5).build(consumer);
+        EntityTypeAffinityBuilder.entityAffinity(EntityTypesPM.FORBIDDEN_SPELL_PYLON.get()).value(Sources.EARTH, 5).value(Sources.VOID, 5).build(consumer);
+        EntityTypeAffinityBuilder.entityAffinity(EntityTypesPM.HEAVENLY_SPELL_PYLON.get()).value(Sources.EARTH, 5).value(Sources.VOID, 5).build(consumer);
 
         // Define potion bonuses
         PotionBonusAffinityBuilder.potionBonusAffinity(Potions.NIGHT_VISION).bonus(Sources.MOON, 2).build(consumer);
