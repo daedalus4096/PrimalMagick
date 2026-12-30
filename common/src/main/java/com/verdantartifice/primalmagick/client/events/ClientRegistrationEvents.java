@@ -9,9 +9,12 @@ import com.verdantartifice.primalmagick.client.fx.particles.PotionExplosionParti
 import com.verdantartifice.primalmagick.client.fx.particles.SpellBoltParticle;
 import com.verdantartifice.primalmagick.client.fx.particles.SpellBoltParticleGroup;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.ArcanometerSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.EnchantedSpellPylonSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.ForbiddenSpellPylonSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.ForbiddenTridentSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HallowsteelShieldSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HallowsteelTridentSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.HeavenlySpellPylonSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HexiumShieldSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HexiumTridentSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.ManaFontSpecialRenderer;
@@ -120,6 +123,9 @@ public class ClientRegistrationEvents {
         consumer.accept(ResourceUtils.loc("mundane_wand"), MundaneWandSpecialRenderer.Unbaked.MAP_CODEC);
         consumer.accept(ResourceUtils.loc("modular_wand"), ModularWandSpecialRenderer.Unbaked.MAP_CODEC);
         consumer.accept(ResourceUtils.loc("arcanometer"), ArcanometerSpecialRenderer.Unbaked.MAP_CODEC);
+        consumer.accept(ResourceUtils.loc("enchanted_spell_pylon"), EnchantedSpellPylonSpecialRenderer.Unbaked.MAP_CODEC);
+        consumer.accept(ResourceUtils.loc("forbidden_spell_pylon"), ForbiddenSpellPylonSpecialRenderer.Unbaked.MAP_CODEC);
+        consumer.accept(ResourceUtils.loc("heavenly_spell_pylon"), HeavenlySpellPylonSpecialRenderer.Unbaked.MAP_CODEC);
     }
 
     public static void onRegisterRangeSelectItemModelProperties(BiConsumer<Identifier, MapCodec<? extends RangeSelectItemModelProperty>> consumer) {
