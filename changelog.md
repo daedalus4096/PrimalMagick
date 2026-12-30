@@ -1,3 +1,7 @@
+v7.0.2
+------
+* Fixed a bug where contents of the Arcane Workbench would seemingly disappear upon closing a JEI recipe window
+
 v7.0.1
 ------
 * Added the ability to bookmark topics in the Grimoire, for easier navigation

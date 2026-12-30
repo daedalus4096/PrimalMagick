@@ -1,6 +1,7 @@
 package com.verdantartifice.primalmagick.common.network;
 
 import com.verdantartifice.primalmagick.common.network.packets.data.ContainerSetVarintDataPacket;
+import com.verdantartifice.primalmagick.common.network.packets.data.RequestFullMenuStatePacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SetBookmarkListPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SetResearchTopicHistoryPacket;
 import com.verdantartifice.primalmagick.common.network.packets.data.SyncAttunementsPacket;
@@ -105,6 +106,7 @@ public class PlayPacketRegistration {
                 .registerPacket(StudyVocabularyActionPacket.type(), StudyVocabularyActionPacket.class, StudyVocabularyActionPacket.STREAM_CODEC, StudyVocabularyActionPacket::onMessage)
                 .registerPacket(UnlockGridNodeActionPacket.type(), UnlockGridNodeActionPacket.class, UnlockGridNodeActionPacket.STREAM_CODEC, UnlockGridNodeActionPacket::onMessage)
                 .registerPacket(SetBookmarkListPacket.type(), SetBookmarkListPacket.class, SetBookmarkListPacket.STREAM_CODEC, SetBookmarkListPacket::onMessage)
+                .registerPacket(RequestFullMenuStatePacket.type(), RequestFullMenuStatePacket.class, RequestFullMenuStatePacket.STREAM_CODEC, RequestFullMenuStatePacket::onMessage)
                 ;
     }
 }
