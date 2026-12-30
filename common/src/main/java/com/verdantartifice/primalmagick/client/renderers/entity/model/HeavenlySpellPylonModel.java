@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.client.renderers.entity.model;
 
-import com.verdantartifice.primalmagick.client.renderers.entity.state.SpellPylonRenderState;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -9,34 +7,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import org.jetbrains.annotations.NotNull;
 
-public class HeavenlySpellPylonModel extends EntityModel<SpellPylonRenderState> {
-    // Made with Blockbench 5.2.4
-    // Exported for Minecraft version 1.17 or later with Mojang mappings
-    private final ModelPart core;
-    private final ModelPart rods;
-    private final ModelPart rod1;
-    private final ModelPart rod2;
-    private final ModelPart rod3;
-    private final ModelPart base;
-    private final ModelPart spike1;
-    private final ModelPart spike2;
-    private final ModelPart spike3;
-    private final ModelPart spike4;
-
+public class HeavenlySpellPylonModel extends AbstractSpellPylonModel {
     public HeavenlySpellPylonModel(ModelPart root) {
         super(root);
-        this.core = root.getChild("core");
-        this.rods = root.getChild("rods");
-        this.rod1 = this.rods.getChild("rod1");
-        this.rod2 = this.rods.getChild("rod2");
-        this.rod3 = this.rods.getChild("rod3");
-        this.base = root.getChild("base");
-        this.spike1 = this.base.getChild("spike1");
-        this.spike2 = this.base.getChild("spike2");
-        this.spike3 = this.base.getChild("spike3");
-        this.spike4 = this.base.getChild("spike4");
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -75,10 +49,5 @@ public class HeavenlySpellPylonModel extends EntityModel<SpellPylonRenderState> 
                 .texOffs(28, 14).addBox(3.0F, -4.0F, -5.0F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(-8.0F, 0.0F, 8.0F));
 
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void setupAnim(@NotNull SpellPylonRenderState state) {
-        // TODO Animations
     }
 }

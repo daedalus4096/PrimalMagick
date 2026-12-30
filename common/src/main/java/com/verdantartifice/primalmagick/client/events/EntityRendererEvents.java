@@ -2,13 +2,16 @@ package com.verdantartifice.primalmagick.client.events;
 
 import com.verdantartifice.primalmagick.client.renderers.entity.BasicGuardianPixieRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.BasicPixieRenderer;
+import com.verdantartifice.primalmagick.client.renderers.entity.EnchantedSpellPylonRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.FlyingCarpetRenderer;
+import com.verdantartifice.primalmagick.client.renderers.entity.ForbiddenSpellPylonRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.ForbiddenTridentRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.FriendlyWitchRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.GrandGuardianPixieRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.GrandPixieRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.HallowsteelGolemRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.HallowsteelTridentRenderer;
+import com.verdantartifice.primalmagick.client.renderers.entity.HeavenlySpellPylonRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.HexiumGolemRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.HexiumTridentRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.InnerDemonRenderer;
@@ -24,7 +27,10 @@ import com.verdantartifice.primalmagick.client.renderers.entity.SpellMineRendere
 import com.verdantartifice.primalmagick.client.renderers.entity.SpellProjectileRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.TreefolkRenderer;
 import com.verdantartifice.primalmagick.client.renderers.entity.WhiteboardRenderer;
+import com.verdantartifice.primalmagick.client.renderers.entity.model.EnchantedSpellPylonModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.FlyingCarpetModel;
+import com.verdantartifice.primalmagick.client.renderers.entity.model.ForbiddenSpellPylonModel;
+import com.verdantartifice.primalmagick.client.renderers.entity.model.HeavenlySpellPylonModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.InnerDemonModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.PixieHouseModel;
 import com.verdantartifice.primalmagick.client.renderers.entity.model.PixieModel;
@@ -115,6 +121,9 @@ public class EntityRendererEvents {
         entityRenderers.register(EntityTypesPM.GRAND_GUARDIAN_PIXIE.get(), GrandGuardianPixieRenderer::new);
         entityRenderers.register(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE.get(), MajesticGuardianPixieRenderer::new);
         entityRenderers.register(EntityTypesPM.WHITEBOARD.get(), WhiteboardRenderer::new);
+        entityRenderers.register(EntityTypesPM.ENCHANTED_SPELL_PYLON.get(), EnchantedSpellPylonRenderer::new);
+        entityRenderers.register(EntityTypesPM.FORBIDDEN_SPELL_PYLON.get(), ForbiddenSpellPylonRenderer::new);
+        entityRenderers.register(EntityTypesPM.HEAVENLY_SPELL_PYLON.get(), HeavenlySpellPylonRenderer::new);
     }
 
     public interface EntityRendererRegistrar {
@@ -144,5 +153,8 @@ public class EntityRendererEvents {
         consumer.accept(ModelLayersPM.MANA_ORB_WIZARD, ManaOrbWizardModel::createBodyLayer);
         consumer.accept(ModelLayersPM.MANA_ORB_ARCHMAGE, ManaOrbArchmageModel::createBodyLayer);
         consumer.accept(ModelLayersPM.MANA_ORB_NUGGET, ManaOrbNuggetModel::createBodyLayer);
+        consumer.accept(ModelLayersPM.ENCHANTED_SPELL_PYLON, EnchantedSpellPylonModel::createBodyLayer);
+        consumer.accept(ModelLayersPM.FORBIDDEN_SPELL_PYLON, ForbiddenSpellPylonModel::createBodyLayer);
+        consumer.accept(ModelLayersPM.HEAVENLY_SPELL_PYLON, HeavenlySpellPylonModel::createBodyLayer);
     }
 }
