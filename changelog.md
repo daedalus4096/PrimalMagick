@@ -1,5 +1,6 @@
 v7.0.2
 ------
+* Fixed a bug where contents of the Arcane Workbench would seemingly disappear upon closing a JEI recipe window
 * Fixed a bug where the Arcane Whiteboard would grant partially completed research
 
 v7.0.1

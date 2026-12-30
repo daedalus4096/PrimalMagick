@@ -6,6 +6,8 @@ import com.verdantartifice.primalmagick.common.crafting.display.IManaCostRecipeD
 import com.verdantartifice.primalmagick.common.menus.ArcaneWorkbenchMenu;
 import com.verdantartifice.primalmagick.common.menus.slots.IHasCyclingBackgrounds;
 import com.verdantartifice.primalmagick.common.menus.slots.IHasTooltip;
+import com.verdantartifice.primalmagick.common.network.PacketHandler;
+import com.verdantartifice.primalmagick.common.network.packets.data.RequestFullMenuStatePacket;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
@@ -45,9 +47,15 @@ public class ArcaneWorkbenchScreen extends AbstractRecipeBookScreen<ArcaneWorkbe
     @Override
     protected void init() {
         super.init();
+
         // The base class centers the screen on the standard container height, so re-center it on the full height
         this.topPos = this.getCenteredTopPos();
         this.initCostWidgets();
+
+        // Request a full re-broadcast of state from the server on initialization. Needed to prevent a bug in PM where,
+        // upon closing a JEI recipe GUI, contents of the crafting grid will seemingly disappear. For some reason, this
+        // syncing isn't happening automatically.
+        PacketHandler.sendToServer(new RequestFullMenuStatePacket(this.menu.containerId));
     }
 
     private int getCenteredTopPos() {
