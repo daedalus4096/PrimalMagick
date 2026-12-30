@@ -1,3 +1,7 @@
+v7.0.2
+------
+* Fixed a bug where the Arcane Whiteboard would grant partially completed research
+
 v7.0.1
 ------
 * Added the ability to bookmark topics in the Grimoire, for easier navigation

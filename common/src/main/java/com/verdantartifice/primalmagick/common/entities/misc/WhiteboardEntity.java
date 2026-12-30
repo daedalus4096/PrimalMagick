@@ -244,15 +244,7 @@ public class WhiteboardEntity extends HangingEntity {
                 return InteractionResult.SUCCESS;
             } else {
                 // Retrieve all of the player's eligible research entries; eligible entries are the set of non-internal ones plus source unlocks
-                Set<Holder<ResearchEntry>> playerEntries = Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
-                                .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
-                                .filter(Objects::nonNull)
-                                .map(key -> registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
-                                .filter(Objects::nonNull)
-                                .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
-                                .map(holder -> (Holder<ResearchEntry>)holder)
-                                .collect(Collectors.toSet()))
-                        .orElseGet(HashSet::new);
+                Set<Holder<ResearchEntry>> playerEntries = ResearchManager.getShareableResearch(player, registries);
                 Set<Holder<ResearchEntry>> union = Sets.union(boardEntries, playerEntries).immutableCopy();
                 int unionSize = union.size();
                 int differenceSize = Sets.difference(boardEntries, playerEntries).size();
