@@ -4,6 +4,9 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.client.renderers.entity.WhiteboardRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.EnchantedSpellPylonSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.ForbiddenSpellPylonSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.HeavenlySpellPylonSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.PixieHouseSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.tile.ManaInjectorTER;
 import com.verdantartifice.primalmagick.client.renderers.tile.ManaRelayTER;
@@ -96,6 +99,9 @@ public class SpriteSourceProviderPMNeoforge extends SpriteSourceProvider {
         // Add custom item stack renderer textures to the item atlas
         this.addSingle(itemAtlas, SacredShieldItem.TEXTURE);
         this.addSingle(itemAtlas, PixieHouseSpecialRenderer.SPRITE.texture());
+        this.addSingle(itemAtlas, EnchantedSpellPylonSpecialRenderer.SPRITE.texture());
+        this.addSingle(itemAtlas, ForbiddenSpellPylonSpecialRenderer.SPRITE.texture());
+        this.addSingle(itemAtlas, HeavenlySpellPylonSpecialRenderer.SPRITE.texture());
 
         // Add source textures to the GUI atlas
         this.addSingle(guiAtlas, Source.getUnknownImage());

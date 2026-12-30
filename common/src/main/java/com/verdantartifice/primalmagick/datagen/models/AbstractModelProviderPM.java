@@ -4,10 +4,14 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import com.verdantartifice.primalmagick.client.color.item.SourceTint;
 import com.verdantartifice.primalmagick.client.item.properties.StackDyeColor;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.AbstractSpellPylonSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.ArcanometerSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.EnchantedSpellPylonSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.ForbiddenSpellPylonSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.ForbiddenTridentSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HallowsteelShieldSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HallowsteelTridentSpecialRenderer;
+import com.verdantartifice.primalmagick.client.renderers.itemstack.HeavenlySpellPylonSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HexiumShieldSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.HexiumTridentSpecialRenderer;
 import com.verdantartifice.primalmagick.client.renderers.itemstack.ManaFontSpecialRenderer;
@@ -83,6 +87,7 @@ import net.minecraft.client.renderer.item.RangeSelectItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty;
+import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.special.TridentSpecialRenderer;
@@ -514,9 +519,9 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         itemModels.generateFlatItem(ItemsPM.GREATER_WARDING_MODULE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsPM.SUPREME_WARDING_MODULE.get(), ModelTemplates.FLAT_ITEM);
         this.generatePixieHouseItem(itemModels, ItemsPM.PIXIE_HOUSE.get());
-        this.generateSpellPylonItem(itemModels, ItemsPM.ENCHANTED_SPELL_PYLON.get());
-        this.generateSpellPylonItem(itemModels, ItemsPM.FORBIDDEN_SPELL_PYLON.get());
-        this.generateSpellPylonItem(itemModels, ItemsPM.HEAVENLY_SPELL_PYLON.get());
+        this.generateSpellPylonItem(itemModels, EnchantedSpellPylonSpecialRenderer.Unbaked.INSTANCE, ItemsPM.ENCHANTED_SPELL_PYLON.get());
+        this.generateSpellPylonItem(itemModels, ForbiddenSpellPylonSpecialRenderer.Unbaked.INSTANCE, ItemsPM.FORBIDDEN_SPELL_PYLON.get());
+        this.generateSpellPylonItem(itemModels, HeavenlySpellPylonSpecialRenderer.Unbaked.INSTANCE, ItemsPM.HEAVENLY_SPELL_PYLON.get());
 
         // Generate knowledge items
         itemModels.generateFlatItem(ItemsPM.OBSERVATION_NOTES.get(), ModelTemplates.FLAT_ITEM);
@@ -808,7 +813,7 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
                 itemModelLoc, PixieHouseSpecialRenderer.DEFAULT_TRANSFORMATION, PixieHouseSpecialRenderer.Unbaked.INSTANCE));
     }
 
-    private void generateSpellPylonItem(ItemModelGenerators itemModels, Item item) {
+    private void generateSpellPylonItem(ItemModelGenerators itemModels, NoDataSpecialModelRenderer.Unbaked specialModel, Item item) {
         Identifier itemModelLoc = Services.MODEL_TEMPLATES.extend(ModelTemplatesPM.EMPTY)
                 .parent(Identifier.withDefaultNamespace("builtin/entity"))
                 .guiLight(UnbakedModel.GuiLight.FRONT)
@@ -821,7 +826,8 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, transform -> transform.translation(7, 7, 0).leftRotation(0, 0, 5).scale(0.7F))
                 .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, transform -> transform.translation(6, 12, -3.75F).leftRotation(0, 90, 0).scale(0.7F))
                 .create(item, TextureMapping.particle(Blocks.DIAMOND_BLOCK), itemModels.modelOutput);
-        // TODO Add special renderer for spell pylon item stacks
+        itemModels.itemModelOutput.accept(item, ItemModelUtils.specialModel(
+                itemModelLoc, AbstractSpellPylonSpecialRenderer.DEFAULT_TRANSFORMATION, specialModel));
     }
 
     private void generateManaOrbItem(ItemModelGenerators itemModels, Item item, Item particleItem) {

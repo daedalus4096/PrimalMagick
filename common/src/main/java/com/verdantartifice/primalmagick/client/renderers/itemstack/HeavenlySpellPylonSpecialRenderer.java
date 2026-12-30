@@ -1,0 +1,42 @@
+package com.verdantartifice.primalmagick.client.renderers.itemstack;
+
+import com.mojang.serialization.MapCodec;
+import com.verdantartifice.primalmagick.client.renderers.entity.model.AbstractSpellPylonModel;
+import com.verdantartifice.primalmagick.client.renderers.entity.model.HeavenlySpellPylonModel;
+import com.verdantartifice.primalmagick.client.renderers.models.ModelLayersPM;
+import com.verdantartifice.primalmagick.common.util.ResourceUtils;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
+import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.resources.Identifier;
+import org.jetbrains.annotations.NotNull;
+
+public class HeavenlySpellPylonSpecialRenderer extends AbstractSpellPylonSpecialRenderer {
+    public static final Identifier TEXTURE = ResourceUtils.loc("textures/entity/spell_pylon/heavenly.png");
+    public static final SpriteId SPRITE = Sheets.BLOCK_ENTITIES_MAPPER.apply(ResourceUtils.loc("spell_pylon/heavenly"));
+
+    public HeavenlySpellPylonSpecialRenderer(AbstractSpellPylonModel model) {
+        super(model);
+    }
+
+    @Override
+    protected @NotNull Identifier getTexture() {
+        return TEXTURE;
+    }
+
+    public record Unbaked() implements NoDataSpecialModelRenderer.Unbaked {
+        public static final HeavenlySpellPylonSpecialRenderer.Unbaked INSTANCE = new HeavenlySpellPylonSpecialRenderer.Unbaked();
+        public static final MapCodec<HeavenlySpellPylonSpecialRenderer.Unbaked> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+        @Override
+        public HeavenlySpellPylonSpecialRenderer bake(@NotNull BakingContext bakingContext) {
+            return new HeavenlySpellPylonSpecialRenderer(new HeavenlySpellPylonModel(bakingContext.entityModelSet().bakeLayer(ModelLayersPM.HEAVENLY_SPELL_PYLON)));
+        }
+
+        @Override
+        @NotNull
+        public MapCodec<HeavenlySpellPylonSpecialRenderer.Unbaked> type() {
+            return MAP_CODEC;
+        }
+    }
+}
