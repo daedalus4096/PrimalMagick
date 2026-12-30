@@ -514,6 +514,9 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         itemModels.generateFlatItem(ItemsPM.GREATER_WARDING_MODULE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsPM.SUPREME_WARDING_MODULE.get(), ModelTemplates.FLAT_ITEM);
         this.generatePixieHouseItem(itemModels, ItemsPM.PIXIE_HOUSE.get());
+        this.generateSpellPylonItem(itemModels, ItemsPM.ENCHANTED_SPELL_PYLON.get());
+        this.generateSpellPylonItem(itemModels, ItemsPM.FORBIDDEN_SPELL_PYLON.get());
+        this.generateSpellPylonItem(itemModels, ItemsPM.HEAVENLY_SPELL_PYLON.get());
 
         // Generate knowledge items
         itemModels.generateFlatItem(ItemsPM.OBSERVATION_NOTES.get(), ModelTemplates.FLAT_ITEM);
@@ -803,6 +806,22 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
                 .create(item, TextureMapping.particle(Blocks.OAK_LOG), itemModels.modelOutput);
         itemModels.itemModelOutput.accept(item, ItemModelUtils.specialModel(
                 itemModelLoc, PixieHouseSpecialRenderer.DEFAULT_TRANSFORMATION, PixieHouseSpecialRenderer.Unbaked.INSTANCE));
+    }
+
+    private void generateSpellPylonItem(ItemModelGenerators itemModels, Item item) {
+        Identifier itemModelLoc = Services.MODEL_TEMPLATES.extend(ModelTemplatesPM.EMPTY)
+                .parent(Identifier.withDefaultNamespace("builtin/entity"))
+                .guiLight(UnbakedModel.GuiLight.FRONT)
+                .transform(ItemDisplayContext.GUI, transform -> transform.translation(2, 3, 0).leftRotation(15, -25, -5).scale(0.65F))
+                .transform(ItemDisplayContext.GROUND, transform -> transform.translation(4, 4, 2).leftRotation(0, 0, 0).scale(0.25F))
+                .transform(ItemDisplayContext.FIXED, transform -> transform.translation(-2, 4, -5).leftRotation(0, 180, 0).scale(0.5F))
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND, transform -> transform.translation(-2, 7, 0).leftRotation(0, 0, 5).scale(0.7F))
+                .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND, transform -> transform.translation(6, 12, 5.75F).leftRotation(0, 90, 0).scale(0.7F))
+                // FIXME Should these transforms use rightRotation instead of leftRotation?
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, transform -> transform.translation(7, 7, 0).leftRotation(0, 0, 5).scale(0.7F))
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, transform -> transform.translation(6, 12, -3.75F).leftRotation(0, 90, 0).scale(0.7F))
+                .create(item, TextureMapping.particle(Blocks.DIAMOND_BLOCK), itemModels.modelOutput);
+        // TODO Add special renderer for spell pylon item stacks
     }
 
     private void generateManaOrbItem(ItemModelGenerators itemModels, Item item, Item particleItem) {

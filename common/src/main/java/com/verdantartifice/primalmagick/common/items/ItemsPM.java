@@ -15,6 +15,9 @@ import com.verdantartifice.primalmagick.common.components.WhiteboardDataComponen
 import com.verdantartifice.primalmagick.common.creative.CreativeModeTabsPM;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.EnchantedSpellPylonEntity;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.ForbiddenSpellPylonEntity;
+import com.verdantartifice.primalmagick.common.entities.spell_pylons.HeavenlySpellPylonEntity;
 import com.verdantartifice.primalmagick.common.items.armor.ArmorMaterialsPM;
 import com.verdantartifice.primalmagick.common.items.armor.WardingModuleItem;
 import com.verdantartifice.primalmagick.common.items.books.LootGeneratorItem;
@@ -26,6 +29,7 @@ import com.verdantartifice.primalmagick.common.items.concoctions.SkyglassFlaskIt
 import com.verdantartifice.primalmagick.common.items.entities.FlyingCarpetItem;
 import com.verdantartifice.primalmagick.common.items.entities.ManaArrowItem;
 import com.verdantartifice.primalmagick.common.items.entities.PixieHouseItem;
+import com.verdantartifice.primalmagick.common.items.entities.SpellPylonItem;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceType;
 import com.verdantartifice.primalmagick.common.items.food.AmbrosiaItem;
@@ -507,8 +511,11 @@ public class ItemsPM {
     public static final IRegistryItem<Item, ManaInjectorBlockItem> MANA_INJECTOR_HEAVENLY = registerBlockItemSupplier("mana_injector_heavenly", Services.ITEM_PROTOTYPES.manaInjector(BlocksPM.MANA_INJECTOR_HEAVENLY), () -> new Item.Properties().rarity(Rarity.EPIC));
     public static final IRegistryItem<Item, BlockItem> DESALINATOR = registerSimpleBlockItemSupplier("desalinator", BlocksPM.DESALINATOR);
 
-    // Register pixie structure items
+    // Register emplacement items
     public static final IRegistryItem<Item, PixieHouseItem> PIXIE_HOUSE = registerSupplier("pixie_house", Services.ITEM_PROTOTYPES.pixieHouse(), () -> new Item.Properties().stacksTo(16));
+    public static final IRegistryItem<Item, SpellPylonItem<EnchantedSpellPylonEntity>> ENCHANTED_SPELL_PYLON = registerSupplier("enchanted_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.ENCHANTED_SPELL_PYLON.get(), props), () -> new Item.Properties().stacksTo(16));
+    public static final IRegistryItem<Item, SpellPylonItem<ForbiddenSpellPylonEntity>> FORBIDDEN_SPELL_PYLON = registerSupplier("forbidden_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.FORBIDDEN_SPELL_PYLON.get(), props), () -> new Item.Properties().stacksTo(16));
+    public static final IRegistryItem<Item, SpellPylonItem<HeavenlySpellPylonEntity>> HEAVENLY_SPELL_PYLON =  registerSupplier("heavenly_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.HEAVENLY_SPELL_PYLON.get(), props), () -> new Item.Properties().stacksTo(16));
 
     // Register miscellaneous block items
     public static final IRegistryItem<Item, BlockItem> REFINED_SALT = registerSimpleBlockItemSupplier("refined_salt", BlocksPM.SALT_TRAIL, () -> new Item.Properties().useItemDescriptionPrefix());

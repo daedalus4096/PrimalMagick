@@ -940,6 +940,9 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.item(ItemsPM.MANA_ORB_WIZARD).name("Wizard's Mana Orb").build();
         this.item(ItemsPM.MANA_ORB_ARCHMAGE).name("Archmage's Mana Orb").build();
         this.item(ItemsPM.WHITEBOARD).name("Arcane Whiteboard").build();
+        this.item(ItemsPM.ENCHANTED_SPELL_PYLON).name("Enchanted Spell Pylon").build();
+        this.item(ItemsPM.FORBIDDEN_SPELL_PYLON).name("Forbidden Spell Pylon").build();
+        this.item(ItemsPM.HEAVENLY_SPELL_PYLON).name("Heavenly Spell Pylon").build();
         
         // Generate miscellaneous tooltip localizations
         this.tooltip("sanguine_core").sub("1").output("Durability: %1$d").end().build();
@@ -1178,6 +1181,9 @@ public class LanguageProviderEnUs extends AbstractLanguageProviderPM {
         this.entity(EntityTypesPM.GRAND_GUARDIAN_PIXIE).name("Grand Guardian Pixie").build();
         this.entity(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE).name("Majestic Guardian Pixie").build();
         this.entity(EntityTypesPM.WHITEBOARD).name("Arcane Whiteboard").build();
+        this.entity(EntityTypesPM.ENCHANTED_SPELL_PYLON).name("Enchanted Spell Pylon").build();
+        this.entity(EntityTypesPM.FORBIDDEN_SPELL_PYLON).name("Forbidden Spell Pylon").build();
+        this.entity(EntityTypesPM.HEAVENLY_SPELL_PYLON).name("Heavenly Spell Pylon").build();
 
         // Generate status effect localizations
         this.mobEffect(EffectsPM.FLYING).name("Flying").build();
