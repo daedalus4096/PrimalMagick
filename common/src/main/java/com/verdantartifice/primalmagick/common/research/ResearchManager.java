@@ -888,6 +888,7 @@ public class ResearchManager {
         return Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
                         .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
                         .filter(Objects::nonNull)
+                        .filter(key -> key.isKnownBy(player))
                         .map(key -> registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
                         .filter(Objects::nonNull)
                         .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
