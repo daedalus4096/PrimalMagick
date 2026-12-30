@@ -8,6 +8,7 @@ import com.verdantartifice.primalmagick.client.renderers.entity.state.Whiteboard
 import com.verdantartifice.primalmagick.common.entities.misc.WhiteboardEntity;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.research.ResearchEntry;
+import com.verdantartifice.primalmagick.common.research.ResearchManager;
 import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.tags.ResearchEntryTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
@@ -109,15 +110,7 @@ public class WhiteboardRenderer extends EntityRenderer<WhiteboardEntity, Whitebo
         int boardSize = boardEntries.size();
 
         // Retrieve all of the player's eligible research entries; eligible entries are the set of non-internal ones plus source unlocks
-        Set<Holder<ResearchEntry>> playerEntries = Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
-                        .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
-                        .filter(Objects::nonNull)
-                        .map(key -> entity.registryAccess().lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
-                        .filter(Objects::nonNull)
-                        .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
-                        .map(holder -> (Holder<ResearchEntry>)holder)
-                        .collect(Collectors.toSet()))
-                .orElseGet(HashSet::new);
+        Set<Holder<ResearchEntry>> playerEntries = ResearchManager.getShareableResearch(player, entity.registryAccess());
         int unionSize = Sets.union(boardEntries, playerEntries).size();
         int differenceSize = Sets.difference(boardEntries, playerEntries).size();
 

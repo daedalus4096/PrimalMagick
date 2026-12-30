@@ -15,8 +15,10 @@ import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.stats.StatsManager;
 import com.verdantartifice.primalmagick.common.stats.StatsPM;
+import com.verdantartifice.primalmagick.common.tags.ResearchEntryTagsPM;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -875,5 +877,22 @@ public class ResearchManager {
 
     private static void invalidateAffinityIndexEntries() {
         memoizedAffinityIndexEntries = Util.memoize(ResearchManager::getAffinityIndexEntriesInner);
+    }
+
+    public static Set<Holder<ResearchEntry>> getShareableResearch(@Nullable Player player, @NotNull HolderLookup.Provider registries) {
+        if (player == null) {
+            return Set.of();
+        }
+
+        // Retrieve all of the player's eligible research entries; eligible entries are the set of non-internal ones plus source unlocks
+        return Services.CAPABILITIES.knowledge(player).map(knowledge -> knowledge.getResearchSet().stream()
+                        .map(abstractResearchKey -> abstractResearchKey instanceof ResearchEntryKey key ? key : null)
+                        .filter(Objects::nonNull)
+                        .map(key -> registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES).get(key.getRootKey()).orElse(null))
+                        .filter(Objects::nonNull)
+                        .filter(holder -> holder.is(ResearchEntryTagsPM.SOURCE_UNLOCK) || !holder.value().flags().internal())
+                        .map(holder -> (Holder<ResearchEntry>)holder)
+                        .collect(Collectors.toSet()))
+                .orElseGet(HashSet::new);
     }
 }
