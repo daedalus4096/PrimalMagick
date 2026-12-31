@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.entities.spell_pylons;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -9,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Math;
+import org.slf4j.Logger;
 
 import java.util.Arrays;
 
@@ -34,10 +37,16 @@ import java.util.Arrays;
  * @author Daedalus4096
  */
 public abstract class AbstractSpellPylonEntity extends LivingEntity {
-    protected static final int ROD_COUNT = 3;
+    private static final Logger LOGGER = LogUtils.getLogger();
 
+    protected static final int ROD_COUNT = 3;
+    protected static final int SURGE_DURATION = 20;
+
+    public final AnimationState surgeAnimationState = new AnimationState();
     protected final float ageSalt;
     private final RodJitter[] rodJitters;
+
+    protected int surgeTime = 0;
 
     protected AbstractSpellPylonEntity(EntityType<? extends AbstractSpellPylonEntity> type, Level level) {
         super(type, level);
@@ -123,6 +132,10 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
                 return super.interact(player, hand, location);
             }
         }
+        // TODO Remove when proper spell casting is added
+        if (this.isAlive() && player.getItemInHand(hand).isEmpty()) {
+            this.surgeTime = SURGE_DURATION;
+        }
         return InteractionResult.PASS;
     }
 
@@ -181,6 +194,10 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
         return this.getDropItemInner().create();
     }
 
+    public boolean isSurging() {
+        return this.surgeTime > 0;
+    }
+
     public double[] getRodYOffsets(float partialTicks) {
         return Arrays.stream(this.rodJitters).mapToDouble(rj -> rj.getYOffset(partialTicks)).toArray();
     }
@@ -197,6 +214,10 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
                 this.rodJitters[index].tick();
             }
         }
+
+        // Tick down the pylon's casting surge timer
+        this.surgeAnimationState.animateWhen(this.isSurging(), this.tickCount);
+        this.surgeTime = Math.max(0, this.surgeTime - 1);
     }
 
     private static class RodJitter {

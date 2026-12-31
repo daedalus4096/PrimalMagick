@@ -23,6 +23,7 @@ public abstract class AbstractSpellPylonRenderer<T extends AbstractSpellPylonEnt
         super.extractRenderState(entity, state, partialTicks);
         state.ageSalt = entity.getAgeSalt();
         state.rodYOffsets = entity.getRodYOffsets(partialTicks);
+        state.surgeAnimationState.copyFrom(entity.surgeAnimationState);
     }
 
     @Override
