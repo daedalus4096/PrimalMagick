@@ -124,8 +124,8 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
      * @return a new mana storage component for use in a spell pylon
      */
     @NotNull
-    public static ManaStorageDataComponent emptySpellPylon(int capacity) {
-        return new ManaStorageDataComponent(capacity, Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, Set.of(), TooltipStyle.BASIC);
+    public static ManaStorageDataComponent emptySpellPylon(int capacity, int transferRate) {
+        return new ManaStorageDataComponent(capacity, transferRate, transferRate, SourceList.EMPTY, Set.of(), TooltipStyle.BASIC);
     }
 
     @NotNull

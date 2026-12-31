@@ -77,7 +77,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
 
         // Initialize this object's mana storage capability
         Services.CAPABILITIES.manaStorage(this).ifPresent(ms ->
-                ms.copyFromDataComponent(ManaStorageDataComponent.emptySpellPylon(this.getMaxManaCapacityValue())));
+                ms.copyFromDataComponent(ManaStorageDataComponent.emptySpellPylon(this.getMaxManaCapacityValue(), this.getMaxManaTransferRate())));
     }
 
     public static AttributeSupplier.Builder getAttributeModifiers() {
@@ -96,6 +96,8 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
     }
 
     protected abstract int getMaxManaCapacityValue();
+
+    protected abstract int getMaxManaTransferRate();
 
     private void setSpellPackage(@NotNull Optional<SpellPackage> spellPackageOpt) {
         this.entityData.set(SPELL_PACKAGE, spellPackageOpt);
