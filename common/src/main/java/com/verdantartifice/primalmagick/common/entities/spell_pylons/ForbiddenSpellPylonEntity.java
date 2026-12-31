@@ -1,6 +1,7 @@
 package com.verdantartifice.primalmagick.common.entities.spell_pylons;
 
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.wands.WandGem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -27,5 +28,10 @@ public class ForbiddenSpellPylonEntity extends AbstractSpellPylonEntity {
     @Override
     protected ItemStackTemplate getDropItemInner() {
         return new ItemStackTemplate(ItemsPM.FORBIDDEN_SPELL_PYLON.get());
+    }
+
+    @Override
+    protected int getMaxManaCapacityValue() {
+        return WandGem.WIZARD.getCapacity();
     }
 }

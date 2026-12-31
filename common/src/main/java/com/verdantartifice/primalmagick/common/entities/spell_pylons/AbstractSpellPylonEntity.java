@@ -6,6 +6,9 @@ import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
+import com.verdantartifice.primalmagick.common.sources.Source;
+import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
@@ -41,6 +44,7 @@ import org.slf4j.Logger;
 
 import java.util.Arrays;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Entity definition for a spell pylon, which is a deployable block-like entity, similar to a Pixie House, which can
@@ -94,8 +98,22 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
         return this.entityData.get(MANA_STORAGE);
     }
 
-    private void setSpellPackage(@NotNull Optional<SpellPackage> spellPackage) {
-        this.entityData.set(SPELL_PACKAGE, spellPackage);
+    protected abstract int getMaxManaCapacityValue();
+
+    private void setSpellPackage(@NotNull Optional<SpellPackage> spellPackageOpt) {
+        this.entityData.set(SPELL_PACKAGE, spellPackageOpt);
+
+        // Update the pylon's mana storage to allow for mana intake of the spell's source, and only that source
+        spellPackageOpt.ifPresentOrElse(
+                spellPackage -> {
+                    Source spellSource = spellPackage.payload().getComponent().getSource();
+                    SourceList newCapacity = SourceList.EMPTY.add(spellSource, this.getMaxManaCapacityValue());
+                    SourceList newStored = this.getManaStorage().manaStored().trim(newCapacity);
+                    // FIXME Find more constrained values for receive and extract limits
+                    this.setManaStorage(new ManaStorageDataComponent(newCapacity, Integer.MAX_VALUE, Integer.MAX_VALUE, newStored, Set.of(spellSource), TooltipStyle.BASIC));
+                },
+                () -> this.setManaStorage(ManaStorageDataComponent.EMPTY)
+        );
     }
 
     @NotNull

@@ -268,6 +268,45 @@ public class SourceList {
             return this;
         }
     }
+
+    /**
+     * Returns a copy of this list, with no more than the given amount of the given source of mana.
+     *
+     * @param source the source of mana to be trimmed
+     * @param amount the maximum amount of mana to be kept
+     * @return a new source list with the trimmed values
+     */
+    @Nonnull
+    public SourceList trim(@Nullable Source source, int amount) {
+        // Keep no more than the given amount of the given source of mana
+        if (source != null) {
+            SourceList retVal = new SourceList(this);
+            retVal.setInner(source, Math.min(this.getAmount(source), amount));
+            return retVal;
+        } else {
+            return this;
+        }
+    }
+
+    /**
+     * Returns a copy of this list, with no more than the given amount of each of the given sources of mana.
+     *
+     * @param list the maximum amounts of mana to be kept
+     * @return a new source list with the trimmed values
+     */
+    @Nonnull
+    public SourceList trim(@Nullable SourceList list) {
+        // Keep no more than the given amounts of each source of mana
+        if (list != null) {
+            SourceList retVal = new SourceList(this);
+            for (Source source : Sources.getAll()) {
+                retVal.setInner(source, Math.min(this.getAmount(source), list.getAmount(source)));
+            }
+            return retVal;
+        } else {
+            return this;
+        }
+    }
     
     /**
      * Returns a copy of this list with the given source of mana set to the given amount, even if it's
