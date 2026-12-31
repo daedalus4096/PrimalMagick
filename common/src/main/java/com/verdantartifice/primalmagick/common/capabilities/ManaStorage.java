@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -47,7 +46,7 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
             TooltipStyle.STREAM_CODEC, cap -> cap.style,
             ManaStorage::new);
     
-    public static final ManaStorage EMPTY = new ManaStorage(SourceList.EMPTY, 0, 0, SourceList.EMPTY, ImmutableList.of(), TooltipStyle.BASIC);
+    public static final ManaStorage EMPTY = new ManaStorage();
     public static final int INFINITE = -1;
     
     protected SourceList capacity;
@@ -56,6 +55,10 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
     protected SourceList mana;
     protected Set<Source> allowedSources;
     protected TooltipStyle style;
+
+    public ManaStorage() {
+        this(SourceList.EMPTY, 0, 0, SourceList.EMPTY, ImmutableList.of(), TooltipStyle.BASIC);
+    }
     
     public ManaStorage(int capacity, TooltipStyle style, Source... allowedSources) {
         this(capacity, capacity, capacity, SourceList.EMPTY, style, allowedSources);
@@ -100,6 +103,22 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
     public void copyManaInto(ManaStorage other) {
         // Only copy current mana levels to avoid blowing away unchanging values such as capacity
         other.setMana(this.mana);
+    }
+
+    @Override
+    public void copyFromDataComponent(@NotNull ManaStorageDataComponent other) {
+        // Copy everything when deserializing
+        this.capacity = other.manaCapacity().copy();
+        this.maxReceive = other.maxReceive();
+        this.maxExtract = other.maxExtract();
+        this.allowedSources = new HashSet<>(other.allowed());
+        this.mana = other.manaStored().copy();
+        this.style = other.style();
+    }
+
+    public void copyFrom(@NotNull ManaStorage other) {
+        // Copy everything when deserializing
+        this.copyFromDataComponent(other.asDataComponent());
     }
 
     public ManaStorage copy() {
@@ -152,6 +171,14 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
             this.onManaChanged();
         }
         return manaExtracted;
+    }
+
+    @Override
+    public void setAllowedSources(Collection<Source> sources) {
+        this.allowedSources = new HashSet<>(sources);
+        SourceList.Builder builder = SourceList.builder();
+        Sources.stream().filter(this::canStore).forEach(s -> builder.with(s, this.mana.getAmount(s)));
+        this.mana = builder.build();
     }
 
     @Override

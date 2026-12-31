@@ -125,7 +125,8 @@ public abstract class ManaInjectorTileEntity extends AbstractTilePM implements I
             AABB searchBox = AABB.ofSize(this.getBlockPos().below().getCenter(), 1D, 1D, 1D);
             List<Entity> searchResults = level.getEntities((Entity)null, searchBox, entity -> entity.get(DataComponentsPM.MANA_STORAGE.get()) != null);
             if (!searchResults.isEmpty()) {
-                return Optional.of(searchResults.getFirst().get(DataComponentsPM.MANA_STORAGE.get()).asCapability());
+                Optional<IManaStorage<?>> retVal = Services.CAPABILITIES.manaStorage(searchResults.getFirst());
+                return retVal;
             } else {
                 return Services.CAPABILITIES.manaStorage(level, this.getBlockPos().below(), Direction.UP);
             }

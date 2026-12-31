@@ -22,7 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.NotNull;
@@ -105,7 +104,7 @@ public class CapabilityServiceNeoforge implements ICapabilityService {
 
     @Override
     public Optional<IManaStorage<?>> manaStorage(@NotNull Level level, @NotNull BlockPos pos, @Nullable Direction face) {
-        IManaStorage<?> cap = level.getCapability(CapabilitiesNeoforge.MANA_STORAGE, pos, null);
+        IManaStorage<?> cap = level.getCapability(CapabilitiesNeoforge.BLOCK_MANA_STORAGE, pos, null);
         return Optional.ofNullable(cap);
     }
 
@@ -116,5 +115,10 @@ public class CapabilityServiceNeoforge implements ICapabilityService {
         } else {
             return this.manaStorage(tile.getLevel(), tile.getBlockPos(), face);
         }
+    }
+
+    @Override
+    public Optional<IManaStorage<?>> manaStorage(@Nullable Entity entity) {
+        return entity == null ? Optional.empty() : Optional.of(entity.getData(CapabilitiesNeoforge.ENTITY_MANA_STORAGE));
     }
 }

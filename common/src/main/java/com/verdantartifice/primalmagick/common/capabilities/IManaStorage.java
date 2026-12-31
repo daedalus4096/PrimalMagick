@@ -7,6 +7,9 @@ import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Collection;
 
 /**
  * Capability interface for storing mana.  Methods take and return values in centimana.
@@ -16,7 +19,7 @@ import net.minecraft.network.codec.StreamCodec;
 public interface IManaStorage<T extends IManaStorage<T>> {
     Codec<T> codec();
     StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec();
-    
+
     /**
      * Adds mana of the given source to the storage.  Returns quantity of centimana that was accepted.
      * 
@@ -36,6 +39,13 @@ public interface IManaStorage<T extends IManaStorage<T>> {
      * @return amount of centimana that was (or would have been, if simulated) extracted from the storage
      */
     int extractMana(Source source, int maxExtract, boolean simulate);
+
+    /**
+     * Updates the storage to allow only the given sources of mana. Any stored mana of newly disallowed sources is lost.
+     *
+     * @param sources the sources of mana to be allowed in this storage
+     */
+    void setAllowedSources(Collection<Source> sources);
 
     /**
      * Returns the centimana of all sources currently stored.
@@ -109,4 +119,11 @@ public interface IManaStorage<T extends IManaStorage<T>> {
      * @return an equivalent data component
      */
     ManaStorageDataComponent asDataComponent();
+
+    /**
+     * Copy all data from the given mana storage data component into this capability, overwriting all current data.
+     *
+     * @param other the component to copy from
+     */
+    void copyFromDataComponent(@NotNull ManaStorageDataComponent other);
 }

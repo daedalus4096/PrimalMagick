@@ -2,14 +2,13 @@ package com.verdantartifice.primalmagick.common.entities.spell_pylons;
 
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
+import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
-import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
-import com.verdantartifice.primalmagick.common.sources.Source;
-import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -43,8 +42,8 @@ import org.joml.Math;
 import org.slf4j.Logger;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 /**
  * Entity definition for a spell pylon, which is a deployable block-like entity, similar to a Pixie House, which can
@@ -57,7 +56,6 @@ import java.util.Set;
 public abstract class AbstractSpellPylonEntity extends LivingEntity {
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    private static final EntityDataAccessor<ManaStorageDataComponent> MANA_STORAGE = SynchedEntityData.defineId(AbstractSpellPylonEntity.class, EntityDataSerializersPM.MANA_STORAGE.get());
     private static final EntityDataAccessor<Optional<SpellPackage>> SPELL_PACKAGE = SynchedEntityData.defineId(AbstractSpellPylonEntity.class, EntityDataSerializersPM.OPTIONAL_SPELL_PACKAGE.get());
 
     protected static final int ROD_COUNT = 3;
@@ -76,6 +74,10 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
         for (int index = 0; index < this.rodJitters.length; index++) {
             this.rodJitters[index] = RodJitter.create(this.getRandom());
         }
+
+        // Initialize this object's mana storage capability
+        Services.CAPABILITIES.manaStorage(this).ifPresent(ms ->
+                ms.copyFromDataComponent(ManaStorageDataComponent.emptySpellPylon(this.getMaxManaCapacityValue())));
     }
 
     public static AttributeSupplier.Builder getAttributeModifiers() {
@@ -85,17 +87,12 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
     @Override
     protected void defineSynchedData(@NotNull SynchedEntityData.Builder entityData) {
         super.defineSynchedData(entityData);
-        entityData.define(MANA_STORAGE, ManaStorageDataComponent.EMPTY);
         entityData.define(SPELL_PACKAGE, Optional.empty());
     }
 
-    private void setManaStorage(@NotNull ManaStorageDataComponent manaStorage) {
-        this.entityData.set(MANA_STORAGE, manaStorage);
-    }
-
     @NotNull
-    public ManaStorageDataComponent getManaStorage() {
-        return this.entityData.get(MANA_STORAGE);
+    public Optional<IManaStorage<?>> getManaStorage() {
+        return Services.CAPABILITIES.manaStorage(this);
     }
 
     protected abstract int getMaxManaCapacityValue();
@@ -105,14 +102,8 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
 
         // Update the pylon's mana storage to allow for mana intake of the spell's source, and only that source
         spellPackageOpt.ifPresentOrElse(
-                spellPackage -> {
-                    Source spellSource = spellPackage.payload().getComponent().getSource();
-                    SourceList newCapacity = SourceList.EMPTY.add(spellSource, this.getMaxManaCapacityValue());
-                    SourceList newStored = this.getManaStorage().manaStored().trim(newCapacity);
-                    // FIXME Find more constrained values for receive and extract limits
-                    this.setManaStorage(new ManaStorageDataComponent(newCapacity, Integer.MAX_VALUE, Integer.MAX_VALUE, newStored, Set.of(spellSource), TooltipStyle.BASIC));
-                },
-                () -> this.setManaStorage(ManaStorageDataComponent.EMPTY)
+                spellPackage -> this.getManaStorage().ifPresent(ms -> ms.setAllowedSources(List.of(spellPackage.payload().getComponent().getSource()))),
+                () -> this.getManaStorage().ifPresent(ms -> ms.setAllowedSources(List.of()))
         );
     }
 
@@ -128,7 +119,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
     @Override
     public <T> @Nullable T get(@NotNull DataComponentType<? extends T> type) {
         if (type == DataComponentsPM.MANA_STORAGE.get()) {
-            return castComponentValue(type, this.getManaStorage());
+            return castComponentValue(type, this.getManaStorage().map(IManaStorage::asDataComponent).orElse(ManaStorageDataComponent.EMPTY));
         } else {
             return super.get(type);
         }
@@ -143,7 +134,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
     @Override
     protected <T> boolean applyImplicitComponent(@NotNull DataComponentType<T> type, @NotNull T value) {
         if (type == DataComponentsPM.MANA_STORAGE.get()) {
-            this.setManaStorage(castComponentValue(DataComponentsPM.MANA_STORAGE.get(), value));
+            this.getManaStorage().ifPresent(ms -> ms.copyFromDataComponent(castComponentValue(DataComponentsPM.MANA_STORAGE.get(), value)));
             return true;
         } else {
             return super.applyImplicitComponent(type, value);
@@ -198,7 +189,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
     protected ItemStack getDropItem() {
         ItemStack retVal = this.getDropItemInner().create();
         // TODO Set any necessary data components, such as stored mana
-        retVal.set(DataComponentsPM.MANA_STORAGE.get(), this.getManaStorage());
+        this.getManaStorage().map(IManaStorage::asDataComponent).ifPresent(c -> retVal.set(DataComponentsPM.MANA_STORAGE.get(), c));
         return retVal;
     }
 

@@ -116,6 +116,18 @@ public record ManaStorageDataComponent(SourceList manaCapacity, int maxReceive, 
         return new ManaStorageDataComponent(SourceList.EMPTY.set(source, capacity), Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, List.of(source), TooltipStyle.MANA_ORB);
     }
 
+    /**
+     * Creates and returns a new mana storage data component with the given capacity in centimana for copying into a
+     * spell pylon's mana storage capability.
+     *
+     * @param capacity the max amount of centimana for the component
+     * @return a new mana storage component for use in a spell pylon
+     */
+    @NotNull
+    public static ManaStorageDataComponent emptySpellPylon(int capacity) {
+        return new ManaStorageDataComponent(capacity, Integer.MAX_VALUE, Integer.MAX_VALUE, SourceList.EMPTY, Set.of(), TooltipStyle.BASIC);
+    }
+
     @NotNull
     public ManaStorage asCapability() {
         return new ManaStorage(this.manaCapacity, this.maxReceive, this.maxExtract, this.manaStored, this.allowed, this.style);

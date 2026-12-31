@@ -57,4 +57,5 @@ public interface ICapabilityService {
      */
     Optional<IManaStorage<?>> manaStorage(@NotNull Level level, @NotNull BlockPos pos, @Nullable Direction face);
     Optional<IManaStorage<?>> manaStorage(@Nullable AbstractTilePM tile, @Nullable Direction face);
+    Optional<IManaStorage<?>> manaStorage(@Nullable Entity entity);
 }

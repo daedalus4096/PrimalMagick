@@ -35,9 +35,11 @@ public class CapabilitiesNeoforge {
             () -> AttachmentType.serializable(PlayerSettingsNeoforge::new).copyOnDeath().build());
     public static final Supplier<AttachmentType<EntitySwappersNeoforge>> ENTITY_SWAPPERS = CAPABILITIES.register("entity_swappers",
             () -> AttachmentType.serializable(EntitySwappersNeoforge::new).build());    // Do not copy swappers on death
+    public static final Supplier<AttachmentType<ManaStorageNeoforge>> ENTITY_MANA_STORAGE = CAPABILITIES.register("entity_mana_storage",
+            () -> AttachmentType.serializable(ManaStorageNeoforge::new).copyOnDeath().build());
 
     public static final BlockCapability<ITileResearchCache, Void> RESEARCH_CACHE =
             BlockCapability.createVoid(ResourceUtils.loc("research_cache"), ITileResearchCache.class);
-    public static final BlockCapability<IManaStorage, Void> MANA_STORAGE =
+    public static final BlockCapability<IManaStorage, Void> BLOCK_MANA_STORAGE =
             BlockCapability.createVoid(ResourceUtils.loc("mana_storage"), IManaStorage.class);
 }
