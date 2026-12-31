@@ -19,8 +19,13 @@ public abstract class AbstractSpellPylonRenderer<T extends AbstractSpellPylonEnt
     }
 
     @Override
-    @NotNull
     public void extractRenderState(@NotNull T entity, @NotNull SpellPylonRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
+    }
+
+    @Override
+    protected boolean shouldShowName(T pEntity, double pDistanceToCameraSq) {
+        double f = pEntity.isCrouching() ? 32.0D : 64.0D;
+        return !(pDistanceToCameraSq >= (f * f)) && pEntity.isCustomNameVisible();
     }
 }
