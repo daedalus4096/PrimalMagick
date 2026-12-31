@@ -817,7 +817,7 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
         Identifier itemModelLoc = Services.MODEL_TEMPLATES.extend(ModelTemplatesPM.EMPTY)
                 .parent(Identifier.withDefaultNamespace("builtin/entity"))
                 .guiLight(UnbakedModel.GuiLight.FRONT)
-                .transform(ItemDisplayContext.GUI, transform -> transform.translation(2, 3, 0).leftRotation(15, -25, -5).scale(0.65F))
+                .transform(ItemDisplayContext.GUI, transform -> transform.translation(2, 8, 0).leftRotation(15, -25, 0).scale(0.85F))
                 .transform(ItemDisplayContext.GROUND, transform -> transform.translation(4, 4, 2).leftRotation(0, 0, 0).scale(0.25F))
                 .transform(ItemDisplayContext.FIXED, transform -> transform.translation(-2, 4, -5).leftRotation(0, 180, 0).scale(0.5F))
                 .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND, transform -> transform.translation(-2, 7, 0).leftRotation(0, 0, 5).scale(0.7F))
