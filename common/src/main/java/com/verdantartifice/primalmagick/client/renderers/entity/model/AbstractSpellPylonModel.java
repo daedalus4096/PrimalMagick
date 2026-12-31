@@ -39,8 +39,8 @@ public class AbstractSpellPylonModel extends EntityModel<SpellPylonRenderState> 
     @Override
     public void setupAnim(@NotNull SpellPylonRenderState state) {
         super.setupAnim(state);
-        this.core.offsetPos(new Vector3f(0F, 2F * Mth.sin(state.ageInTicks * Math.PI / 2F / 20F), 0F));
-        this.core.yRot = (float)(-state.ageInTicks / 20D * Math.PI * 2D / 3D);
-        this.rods.yRot = (float)(state.ageInTicks / 20D * Math.PI * 2D / 3D);
+        this.core.offsetPos(new Vector3f(0F, 2F * Mth.sin(state.getSaltedAgeInTicks() * Math.PI / 2F / 20F), 0F));
+        this.core.yRot = (float)(-state.getSaltedAgeInTicks() / 20D * Math.PI * 2D / 3D);
+        this.rods.yRot = (float)(state.getSaltedAgeInTicks() / 20D * Math.PI * 2D / 3D);
     }
 }

@@ -29,12 +29,19 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public abstract class AbstractSpellPylonEntity extends LivingEntity {
+    protected final float ageSalt;
+
     protected AbstractSpellPylonEntity(EntityType<? extends AbstractSpellPylonEntity> type, Level level) {
         super(type, level);
+        this.ageSalt = 40F * this.getRandom().nextFloat();
     }
 
     public static AttributeSupplier.Builder getAttributeModifiers() {
         return createLivingAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.STEP_HEIGHT, 0.0D).add(Attributes.FOLLOW_RANGE, 16.0D);
+    }
+
+    public float getAgeSalt() {
+        return this.ageSalt;
     }
 
     @Override

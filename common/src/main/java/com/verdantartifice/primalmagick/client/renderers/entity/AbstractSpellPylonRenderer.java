@@ -21,6 +21,7 @@ public abstract class AbstractSpellPylonRenderer<T extends AbstractSpellPylonEnt
     @Override
     public void extractRenderState(@NotNull T entity, @NotNull SpellPylonRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
+        state.ageSalt = entity.getAgeSalt();
     }
 
     @Override
