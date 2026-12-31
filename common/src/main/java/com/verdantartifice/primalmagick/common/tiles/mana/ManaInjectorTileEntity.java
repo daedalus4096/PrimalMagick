@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.common.tiles.mana;
 
 import com.verdantartifice.primalmagick.common.advancements.criterion.CriteriaTriggersPM;
 import com.verdantartifice.primalmagick.common.capabilities.IManaStorage;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.mana.network.IManaConsumer;
 import com.verdantartifice.primalmagick.common.mana.network.RouteManager;
 import com.verdantartifice.primalmagick.common.mana.network.RouteTable;
@@ -17,12 +18,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -116,7 +119,17 @@ public abstract class ManaInjectorTileEntity extends AbstractTilePM implements I
 
     protected Optional<IManaStorage<?>> getConnectedStorage() {
         Level level = this.getLevel();
-        return level != null ? Services.CAPABILITIES.manaStorage(level, this.getBlockPos().below(), Direction.UP) : Optional.empty();
+        if (level == null) {
+            return Optional.empty();
+        } else {
+            AABB searchBox = AABB.ofSize(this.getBlockPos().below().getCenter(), 1D, 1D, 1D);
+            List<Entity> searchResults = level.getEntities((Entity)null, searchBox, entity -> entity.get(DataComponentsPM.MANA_STORAGE.get()) != null);
+            if (!searchResults.isEmpty()) {
+                return Optional.of(searchResults.getFirst().get(DataComponentsPM.MANA_STORAGE.get()).asCapability());
+            } else {
+                return Services.CAPABILITIES.manaStorage(level, this.getBlockPos().below(), Direction.UP);
+            }
+        }
     }
 
     @Override
