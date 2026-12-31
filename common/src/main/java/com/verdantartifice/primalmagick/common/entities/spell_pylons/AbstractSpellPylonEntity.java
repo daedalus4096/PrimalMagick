@@ -1,10 +1,21 @@
 package com.verdantartifice.primalmagick.common.entities.spell_pylons;
 
 import com.mojang.logging.LogUtils;
+import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.spells.SpellPackage;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -20,6 +31,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,6 +40,7 @@ import org.joml.Math;
 import org.slf4j.Logger;
 
 import java.util.Arrays;
+import java.util.Optional;
 
 /**
  * Entity definition for a spell pylon, which is a deployable block-like entity, similar to a Pixie House, which can
@@ -38,6 +52,9 @@ import java.util.Arrays;
  */
 public abstract class AbstractSpellPylonEntity extends LivingEntity {
     private static final Logger LOGGER = LogUtils.getLogger();
+
+    private static final EntityDataAccessor<ManaStorageDataComponent> MANA_STORAGE = SynchedEntityData.defineId(AbstractSpellPylonEntity.class, EntityDataSerializersPM.MANA_STORAGE.get());
+    private static final EntityDataAccessor<Optional<SpellPackage>> SPELL_PACKAGE = SynchedEntityData.defineId(AbstractSpellPylonEntity.class, EntityDataSerializersPM.OPTIONAL_SPELL_PACKAGE.get());
 
     protected static final int ROD_COUNT = 3;
     protected static final int SURGE_DURATION = 20;
@@ -59,6 +76,74 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
 
     public static AttributeSupplier.Builder getAttributeModifiers() {
         return createLivingAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.STEP_HEIGHT, 0.0D).add(Attributes.FOLLOW_RANGE, 16.0D);
+    }
+
+    @Override
+    protected void defineSynchedData(@NotNull SynchedEntityData.Builder entityData) {
+        super.defineSynchedData(entityData);
+        entityData.define(MANA_STORAGE, ManaStorageDataComponent.EMPTY);
+        entityData.define(SPELL_PACKAGE, Optional.empty());
+    }
+
+    private void setManaStorage(@NotNull ManaStorageDataComponent manaStorage) {
+        this.entityData.set(MANA_STORAGE, manaStorage);
+    }
+
+    @NotNull
+    public ManaStorageDataComponent getManaStorage() {
+        return this.entityData.get(MANA_STORAGE);
+    }
+
+    private void setSpellPackage(@NotNull Optional<SpellPackage> spellPackage) {
+        this.entityData.set(SPELL_PACKAGE, spellPackage);
+    }
+
+    @NotNull
+    public Optional<SpellPackage> getSpellPackage() {
+        return this.entityData.get(SPELL_PACKAGE);
+    }
+
+    public int getSpellColor() {
+        return this.getSpellPackage().map(spell -> ARGB.opaque(spell.payload().getComponent().getSource().getColor())).orElse(ARGB.transparent(0));
+    }
+
+    @Override
+    public <T> @Nullable T get(@NotNull DataComponentType<? extends T> type) {
+        if (type == DataComponentsPM.MANA_STORAGE.get()) {
+            return castComponentValue(type, this.getManaStorage());
+        } else {
+            return super.get(type);
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(@NotNull DataComponentGetter components) {
+        this.applyImplicitComponentIfPresent(components, DataComponentsPM.MANA_STORAGE.get());
+        super.applyImplicitComponents(components);
+    }
+
+    @Override
+    protected <T> boolean applyImplicitComponent(@NotNull DataComponentType<T> type, @NotNull T value) {
+        if (type == DataComponentsPM.MANA_STORAGE.get()) {
+            this.setManaStorage(castComponentValue(DataComponentsPM.MANA_STORAGE.get(), value));
+            return true;
+        } else {
+            return super.applyImplicitComponent(type, value);
+        }
+    }
+
+    @Override
+    protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        this.getSpellPackage().ifPresent(spellPackage -> {
+            output.store("SpellPackage", SpellPackage.codec(), spellPackage);
+        });
+    }
+
+    @Override
+    protected void readAdditionalSaveData(@NotNull ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.setSpellPackage(input.read("SpellPackage", SpellPackage.codec()));
     }
 
     public float getAgeSalt() {
@@ -95,6 +180,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
     protected ItemStack getDropItem() {
         ItemStack retVal = this.getDropItemInner().create();
         // TODO Set any necessary data components, such as stored mana
+        retVal.set(DataComponentsPM.MANA_STORAGE.get(), this.getManaStorage());
         return retVal;
     }
 
@@ -107,10 +193,25 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
      */
     protected abstract ItemStackTemplate getDropItemInner();
 
+    protected ItemStack getSpellScrollItem() {
+        return this.getSpellPackage().map(spellPackage -> {
+            ItemStack retVal = new ItemStack(ItemsPM.SPELL_SCROLL_FILLED.get());
+            retVal.set(DataComponentsPM.SPELL_PACKAGE.get(), spellPackage);
+            return retVal;
+        }).orElse(ItemStack.EMPTY);
+    }
+
+    protected void dropSpellScroll(@NotNull ServerLevel level) {
+        ItemStack spellScroll = this.getSpellScrollItem();
+        if (!spellScroll.isEmpty()) {
+            this.spawnAtLocation(level, spellScroll);
+        }
+    }
+
     @Override
     protected void dropCustomDeathLoot(@NotNull ServerLevel level, @NotNull DamageSource source, boolean killedByPlayer) {
         super.dropCustomDeathLoot(level, source, killedByPlayer);
-        // TODO Drop inserted spell scroll, if any
+        this.dropSpellScroll(level);    // Drop inserted spell scroll, if any
     }
 
     @Override
@@ -120,13 +221,21 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
         if (this.level() instanceof ServerLevel serverLevel && this.isAlive()) {
             if (player.isSecondaryUseActive()) {
                 this.spawnAtLocation(serverLevel, this.getDropItem(), 0.0F);
-                // TODO Drop inserted spell scroll, if any
+                this.dropSpellScroll(serverLevel);  // Drop inserted spell scroll, if any
                 serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.75F, 0.8F);
                 this.discard();
                 return InteractionResult.SUCCESS;
             } else if (player.getItemInHand(hand).isEmpty()) {
                 // TODO Open configuration menu
                 serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
+                return InteractionResult.SUCCESS;
+            } else if (player.getItemInHand(hand).is(ItemsPM.SPELL_SCROLL_FILLED.get()) && player.getItemInHand(hand).has(DataComponentsPM.SPELL_PACKAGE.get())) {
+                // TODO Remove when configuration menu is implemented
+                this.setSpellPackage(Optional.ofNullable(player.getItemInHand(hand).get(DataComponentsPM.SPELL_PACKAGE.get())));
+                serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
+                if (!player.getAbilities().instabuild) {
+                    player.getItemInHand(hand).shrink(1);
+                }
                 return InteractionResult.SUCCESS;
             } else {
                 return super.interact(player, hand, location);
@@ -135,6 +244,10 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
         // TODO Remove when proper spell casting is added
         if (this.isAlive() && player.getItemInHand(hand).isEmpty()) {
             this.surgeTime = SURGE_DURATION;
+            if (this.level().isClientSide() && this.getSpellPackage().isPresent()) {
+                Vec3 loc = this.position().add(location);
+                FxDispatcher.INSTANCE.spellImpact(loc.x(), loc.y(), loc.z(), 2, this.getSpellColor());
+            }
         }
         return InteractionResult.PASS;
     }

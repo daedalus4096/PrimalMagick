@@ -513,9 +513,9 @@ public class ItemsPM {
 
     // Register emplacement items
     public static final IRegistryItem<Item, PixieHouseItem> PIXIE_HOUSE = registerSupplier("pixie_house", Services.ITEM_PROTOTYPES.pixieHouse(), () -> new Item.Properties().stacksTo(16));
-    public static final IRegistryItem<Item, SpellPylonItem<EnchantedSpellPylonEntity>> ENCHANTED_SPELL_PYLON = registerSupplier("enchanted_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.ENCHANTED_SPELL_PYLON.get(), props), () -> new Item.Properties().stacksTo(16));
-    public static final IRegistryItem<Item, SpellPylonItem<ForbiddenSpellPylonEntity>> FORBIDDEN_SPELL_PYLON = registerSupplier("forbidden_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.FORBIDDEN_SPELL_PYLON.get(), props), () -> new Item.Properties().stacksTo(16));
-    public static final IRegistryItem<Item, SpellPylonItem<HeavenlySpellPylonEntity>> HEAVENLY_SPELL_PYLON =  registerSupplier("heavenly_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.HEAVENLY_SPELL_PYLON.get(), props), () -> new Item.Properties().stacksTo(16));
+    public static final IRegistryItem<Item, SpellPylonItem<EnchantedSpellPylonEntity>> ENCHANTED_SPELL_PYLON = registerSupplier("enchanted_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.ENCHANTED_SPELL_PYLON.get(), props), () -> new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16).component(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY));
+    public static final IRegistryItem<Item, SpellPylonItem<ForbiddenSpellPylonEntity>> FORBIDDEN_SPELL_PYLON = registerSupplier("forbidden_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.FORBIDDEN_SPELL_PYLON.get(), props), () -> new Item.Properties().rarity(Rarity.RARE).stacksTo(16).component(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY));
+    public static final IRegistryItem<Item, SpellPylonItem<HeavenlySpellPylonEntity>> HEAVENLY_SPELL_PYLON =  registerSupplier("heavenly_spell_pylon", props -> new SpellPylonItem<>(EntityTypesPM.HEAVENLY_SPELL_PYLON.get(), props), () -> new Item.Properties().rarity(Rarity.EPIC).stacksTo(16).component(DataComponentsPM.MANA_STORAGE.get(), ManaStorageDataComponent.EMPTY));
 
     // Register miscellaneous block items
     public static final IRegistryItem<Item, BlockItem> REFINED_SALT = registerSimpleBlockItemSupplier("refined_salt", BlocksPM.SALT_TRAIL, () -> new Item.Properties().useItemDescriptionPrefix());
