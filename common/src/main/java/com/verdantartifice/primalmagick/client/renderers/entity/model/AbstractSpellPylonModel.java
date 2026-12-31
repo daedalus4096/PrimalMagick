@@ -22,8 +22,11 @@ public class AbstractSpellPylonModel extends EntityModel<SpellPylonRenderState> 
     private final ModelPart spike3;
     private final ModelPart spike4;
 
+    private final ModelPart[] rodParts;
+
     public AbstractSpellPylonModel(ModelPart root) {
         super(root);
+
         this.core = root.getChild("core");
         this.rods = root.getChild("rods");
         this.rod1 = this.rods.getChild("rod1");
@@ -34,6 +37,8 @@ public class AbstractSpellPylonModel extends EntityModel<SpellPylonRenderState> 
         this.spike2 = this.base.getChild("spike2");
         this.spike3 = this.base.getChild("spike3");
         this.spike4 = this.base.getChild("spike4");
+
+        this.rodParts = new ModelPart[] { this.rod1, this.rod2, this.rod3 };
     }
 
     @Override
@@ -42,5 +47,8 @@ public class AbstractSpellPylonModel extends EntityModel<SpellPylonRenderState> 
         this.core.offsetPos(new Vector3f(0F, 2F * Mth.sin(state.getSaltedAgeInTicks() * Math.PI / 2F / 20F), 0F));
         this.core.yRot = (float)(-state.getSaltedAgeInTicks() / 20D * Math.PI * 2D / 3D);
         this.rods.yRot = (float)(state.getSaltedAgeInTicks() / 20D * Math.PI * 2D / 3D);
+        for (int index = 0; index < Math.min(state.rodYOffsets.length, this.rodParts.length); index++) {
+            this.rodParts[index].offsetPos(new Vector3f(0F, (float)state.rodYOffsets[index], 0F));
+        }
     }
 }

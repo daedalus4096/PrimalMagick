@@ -4,6 +4,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -19,6 +21,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Math;
+
+import java.util.Arrays;
 
 /**
  * Entity definition for a spell pylon, which is a deployable block-like entity, similar to a Pixie House, which can
@@ -29,11 +34,18 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public abstract class AbstractSpellPylonEntity extends LivingEntity {
+    protected static final int ROD_COUNT = 3;
+
     protected final float ageSalt;
+    private final RodJitter[] rodJitters;
 
     protected AbstractSpellPylonEntity(EntityType<? extends AbstractSpellPylonEntity> type, Level level) {
         super(type, level);
         this.ageSalt = 40F * this.getRandom().nextFloat();
+        this.rodJitters = new RodJitter[ROD_COUNT];
+        for (int index = 0; index < this.rodJitters.length; index++) {
+            this.rodJitters[index] = RodJitter.create(this.getRandom());
+        }
     }
 
     public static AttributeSupplier.Builder getAttributeModifiers() {
@@ -167,5 +179,76 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
     @Override
     public ItemStack getPickResult() {
         return this.getDropItemInner().create();
+    }
+
+    public double[] getRodYOffsets(float partialTicks) {
+        return Arrays.stream(this.rodJitters).mapToDouble(rj -> rj.getYOffset(partialTicks)).toArray();
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        // Tick each jitter tracker for the pylon's rods, creating a new one once each has run its course
+        for (int index = 0; index < this.rodJitters.length; index++) {
+            if (this.rodJitters[index].isComplete()) {
+                this.rodJitters[index] = this.rodJitters[index].getNext(this.getRandom());
+            } else {
+                this.rodJitters[index].tick();
+            }
+        }
+    }
+
+    private static class RodJitter {
+        private static final double SWING = 5.0D;
+        private static final int MIN_AGE = 5;
+        private static final int MAX_AGE = 30;
+        private static final int MIN_DELAY = 5;
+        private static final int MAX_DELAY = 15;
+
+        private int age = 0;
+        private final int lifetime;
+        private final int delay;
+        private final double lastY;
+        private final double nextY;
+
+        public RodJitter(int lifetime, int delay, double lastY, double nextY) {
+            this.lifetime = lifetime;
+            this.delay = delay;
+            this.lastY = lastY;
+            this.nextY = nextY;
+        }
+
+        @NotNull
+        public static RodJitter create(@NotNull RandomSource random) {
+            return new RodJitter(random.nextIntBetweenInclusive(MIN_AGE, MAX_AGE),
+                    random.nextIntBetweenInclusive(MIN_DELAY, MAX_DELAY),
+                    getRandomOffset(random),
+                    getRandomOffset(random));
+        }
+
+        private static double getRandomOffset(@NotNull RandomSource random) {
+            // Calculate an offset between -SWING and SWING
+            return 2D * SWING * (random.nextDouble() - 0.5D);
+        }
+
+        public double getYOffset(float partialTicks) {
+            return Mth.lerp(Math.min(1D, (this.age + partialTicks) / this.lifetime), this.lastY, this.nextY);
+        }
+
+        public boolean isComplete() {
+            // Not complete until both the natural lifetime and the delay have run their course
+            return this.age >= this.lifetime + this.delay;
+        }
+
+        public void tick() {
+            this.age++;
+        }
+
+        @NotNull
+        public RodJitter getNext(@NotNull RandomSource random) {
+            // Create a new jitter tracker using the current tracker's nextY as its lastY, to continue motion smoothly
+            return new RodJitter(random.nextIntBetweenInclusive(MIN_AGE, MAX_AGE), random.nextIntBetweenInclusive(MIN_DELAY, MAX_DELAY), this.nextY, getRandomOffset(random));
+        }
     }
 }
