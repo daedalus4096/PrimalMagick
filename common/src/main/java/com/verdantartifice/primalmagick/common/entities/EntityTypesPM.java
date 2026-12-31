@@ -267,17 +267,17 @@ public class EntityTypesPM {
     public static final IRegistryItem<EntityType<?>, EntityType<EnchantedSpellPylonEntity>> ENCHANTED_SPELL_PYLON = register("enchanted_spell_pylon", EnchantedSpellPylonEntity::new, MobCategory.MISC, builder -> builder
             .noLootTable()
             .sized(0.875F, 2.0F)
-            .eyeHeight(1.7775F)
+            .eyeHeight(1F)
             .clientTrackingRange(10));
     public static final IRegistryItem<EntityType<?>, EntityType<ForbiddenSpellPylonEntity>> FORBIDDEN_SPELL_PYLON = register("forbidden_spell_pylon", ForbiddenSpellPylonEntity::new, MobCategory.MISC, builder -> builder
             .noLootTable()
             .sized(0.875F, 2.0F)
-            .eyeHeight(1.7775F)
+            .eyeHeight(1F)
             .clientTrackingRange(10));
     public static final IRegistryItem<EntityType<?>, EntityType<HeavenlySpellPylonEntity>> HEAVENLY_SPELL_PYLON = register("heavenly_spell_pylon", HeavenlySpellPylonEntity::new, MobCategory.MISC, builder -> builder
             .noLootTable()
             .sized(0.875F, 2.0F)
-            .eyeHeight(1.7775F)
+            .eyeHeight(1F)
             .clientTrackingRange(10));
 
     private static <T extends Entity> IRegistryItem<EntityType<?>, EntityType<T>> register(String name, EntityType.EntityFactory<T> factory, MobCategory category, UnaryOperator<EntityType.Builder<T>> builder) {
