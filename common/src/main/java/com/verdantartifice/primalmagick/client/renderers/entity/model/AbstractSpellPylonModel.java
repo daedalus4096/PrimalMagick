@@ -3,7 +3,10 @@ package com.verdantartifice.primalmagick.client.renderers.entity.model;
 import com.verdantartifice.primalmagick.client.renderers.entity.state.SpellPylonRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Math;
+import org.joml.Vector3f;
 
 public class AbstractSpellPylonModel extends EntityModel<SpellPylonRenderState> {
     // Made with Blockbench 5.2.4
@@ -35,6 +38,9 @@ public class AbstractSpellPylonModel extends EntityModel<SpellPylonRenderState> 
 
     @Override
     public void setupAnim(@NotNull SpellPylonRenderState state) {
-        // TODO Animations
+        super.setupAnim(state);
+        this.core.offsetPos(new Vector3f(0F, 2F * Mth.sin(state.ageInTicks * Math.PI / 2F / 20F), 0F));
+        this.core.yRot = (float)(-state.ageInTicks / 20D * Math.PI * 2D / 3D);
+        this.rods.yRot = (float)(state.ageInTicks / 20D * Math.PI * 2D / 3D);
     }
 }
