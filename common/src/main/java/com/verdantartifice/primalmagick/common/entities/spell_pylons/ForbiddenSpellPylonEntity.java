@@ -1,10 +1,18 @@
 package com.verdantartifice.primalmagick.common.entities.spell_pylons;
 
+import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * Entity definition for a forbidden spell pylon, the middle tier of pylon.
+ *
+ * @see AbstractSpellPylonEntity
+ * @author Daedalus4096
+ */
 public class ForbiddenSpellPylonEntity extends AbstractSpellPylonEntity {
     public ForbiddenSpellPylonEntity(EntityType<? extends ForbiddenSpellPylonEntity> type, Level level) {
         super(type, level);
@@ -14,5 +22,10 @@ public class ForbiddenSpellPylonEntity extends AbstractSpellPylonEntity {
     @NotNull
     public HumanoidArm getMainArm() {
         return HumanoidArm.RIGHT;
+    }
+
+    @Override
+    protected ItemStackTemplate getDropItemInner() {
+        return new ItemStackTemplate(ItemsPM.FORBIDDEN_SPELL_PYLON.get());
     }
 }
