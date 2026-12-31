@@ -95,11 +95,14 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
                 // TODO Drop inserted spell scroll, if any
                 serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.75F, 0.8F);
                 this.discard();
-            } else {
+                return InteractionResult.SUCCESS;
+            } else if (player.getItemInHand(hand).isEmpty()) {
                 // TODO Open configuration menu
                 serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
+                return InteractionResult.SUCCESS;
+            } else {
+                return super.interact(player, hand, location);
             }
-            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
