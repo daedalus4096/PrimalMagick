@@ -53,7 +53,7 @@ import java.util.Optional;
  *
  * @author Daedalus4096
  */
-public abstract class AbstractSpellPylonEntity extends LivingEntity {
+public abstract class AbstractSpellPylonEntity extends LivingEntity implements ISpellPylon {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     private static final EntityDataAccessor<Optional<SpellPackage>> SPELL_PACKAGE = SynchedEntityData.defineId(AbstractSpellPylonEntity.class, EntityDataSerializersPM.OPTIONAL_SPELL_PACKAGE.get());
@@ -236,8 +236,9 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity {
                 serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.75F, 0.8F);
                 this.discard();
                 return InteractionResult.SUCCESS;
-            } else if (player.getItemInHand(hand).isEmpty()) {
-                // TODO Open configuration menu
+            } else if (hand == InteractionHand.MAIN_HAND && player.getItemInHand(hand).isEmpty()) {
+                // Open configuration menu
+                this.openConfigurationScreen(player, this.getDisplayName());
                 serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
                 return InteractionResult.SUCCESS;
             } else if (player.getItemInHand(hand).is(ItemsPM.SPELL_SCROLL_FILLED.get()) && player.getItemInHand(hand).has(DataComponentsPM.SPELL_PACKAGE.get())) {

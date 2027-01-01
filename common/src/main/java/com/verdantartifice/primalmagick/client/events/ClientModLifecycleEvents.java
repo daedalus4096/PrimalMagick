@@ -26,6 +26,7 @@ import com.verdantartifice.primalmagick.client.gui.screens.WandInscriptionTableS
 import com.verdantartifice.primalmagick.client.gui.screens.scribe_table.ScribeGainComprehensionScreen;
 import com.verdantartifice.primalmagick.client.gui.screens.scribe_table.ScribeStudyVocabularyScreen;
 import com.verdantartifice.primalmagick.client.gui.screens.scribe_table.ScribeTranscribeWorksScreen;
+import com.verdantartifice.primalmagick.client.gui.screens.spell_pylons.SpellPylonHeavenlyScreen;
 import com.verdantartifice.primalmagick.client.renderers.tile.AutoChargerTER;
 import com.verdantartifice.primalmagick.client.renderers.tile.ManaFontTER;
 import com.verdantartifice.primalmagick.client.renderers.tile.ManaInjectorTER;
@@ -90,6 +91,7 @@ public class ClientModLifecycleEvents {
         MenuScreens.register(MenuTypesPM.SCRIBE_GAIN_COMPREHENSION.get(), ScribeGainComprehensionScreen::new);
         MenuScreens.register(MenuTypesPM.SCRIBE_TRANSCRIBE_WORKS.get(), ScribeTranscribeWorksScreen::new);
         MenuScreens.register(MenuTypesPM.DESALINATOR.get(), DesalinatorScreen::new);
+        MenuScreens.register(MenuTypesPM.SPELL_PYLON_HEAVENLY.get(), SpellPylonHeavenlyScreen::new);
     }
     
     private static void registerTERs() {
