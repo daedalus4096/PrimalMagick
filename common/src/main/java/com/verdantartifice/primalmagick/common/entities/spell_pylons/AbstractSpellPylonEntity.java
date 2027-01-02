@@ -7,6 +7,8 @@ import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.entities.EntityDataSerializersPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
+import com.verdantartifice.primalmagick.common.sources.Source;
+import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.NonNullList;
@@ -37,6 +39,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
@@ -76,6 +79,44 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity implements I
 
     protected int surgeTime = 0;
     private NonNullList<ItemStack> itemStacks = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+
+    // Define a container-trackable representation of this tile's relevant data
+    protected final ContainerData manaData = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case 0 -> AbstractSpellPylonEntity.this.getManaStored(Sources.EARTH);
+                case 1 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.EARTH);
+                case 2 -> AbstractSpellPylonEntity.this.getManaStored(Sources.SEA);
+                case 3 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.SEA);
+                case 4 -> AbstractSpellPylonEntity.this.getManaStored(Sources.SKY);
+                case 5 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.SKY);
+                case 6 -> AbstractSpellPylonEntity.this.getManaStored(Sources.SUN);
+                case 7 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.SUN);
+                case 8 -> AbstractSpellPylonEntity.this.getManaStored(Sources.MOON);
+                case 9 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.MOON);
+                case 10 -> AbstractSpellPylonEntity.this.getManaStored(Sources.BLOOD);
+                case 11 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.BLOOD);
+                case 12 -> AbstractSpellPylonEntity.this.getManaStored(Sources.INFERNAL);
+                case 13 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.INFERNAL);
+                case 14 -> AbstractSpellPylonEntity.this.getManaStored(Sources.VOID);
+                case 15 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.VOID);
+                case 16 -> AbstractSpellPylonEntity.this.getManaStored(Sources.HALLOWED);
+                case 17 -> AbstractSpellPylonEntity.this.getMaxManaStored(Sources.HALLOWED);
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            // Do nothing, all relevant data is read-only
+        }
+
+        @Override
+        public int getCount() {
+            return 18;
+        }
+    };
 
     protected AbstractSpellPylonEntity(EntityType<? extends AbstractSpellPylonEntity> type, Level level) {
         super(type, level);
@@ -443,6 +484,19 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity implements I
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory, @NotNull Player player) {
         return this.createMenu(containerId, inventory);
+    }
+
+    protected int getManaStored(Source source) {
+        return this.getManaStorage().map(ms -> ms.getManaStored(source)).orElse(0);
+    }
+
+    protected int getMaxManaStored(Source source) {
+        return this.getManaStorage().map(ms -> ms.getMaxManaStored(source)).orElse(0);
+    }
+
+    @Override
+    public ContainerData getManaContainerData() {
+        return this.manaData;
     }
 
     private static class RodJitter {
