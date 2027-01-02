@@ -7,11 +7,21 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public abstract class AbstractSpellPylonScreen<T extends AbstractSpellPylonMenu> extends AbstractContainerScreenPM<T> {
+    // TODO Remove when pylon inventory is implemented and named
+    protected static final Component PYLON_INV_TITLE = Component.literal("Pylon Inventory");
+
+    protected final Component pylonInventoryTitle;
+    protected int pylonInventoryLabelX;
+    protected int pylonInventoryLabelY;
+
     public AbstractSpellPylonScreen(T menu, Inventory inv, Component title, int width, int height) {
         super(menu, inv, title, width, height);
+        this.pylonInventoryTitle = PYLON_INV_TITLE;
+        this.pylonInventoryLabelX = 8;
+        this.pylonInventoryLabelY = this.imageHeight - 125;
     }
 
     @Override
@@ -20,12 +30,18 @@ public abstract class AbstractSpellPylonScreen<T extends AbstractSpellPylonMenu>
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractContents(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractContents(graphics, mouseX, mouseY, a);
     }
 
     @Override
-    protected void extractTooltip(@NonNull GuiGraphicsExtractor pGuiGraphics, int pX, int pY) {
+    protected void extractLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        super.extractLabels(graphics, mouseX, mouseY);
+        graphics.text(this.font, this.pylonInventoryTitle, this.pylonInventoryLabelX, this.pylonInventoryLabelY, -12566464, false);
+    }
+
+    @Override
+    protected void extractTooltip(@NotNull GuiGraphicsExtractor pGuiGraphics, int pX, int pY) {
         super.extractTooltip(pGuiGraphics, pX, pY);
     }
 
