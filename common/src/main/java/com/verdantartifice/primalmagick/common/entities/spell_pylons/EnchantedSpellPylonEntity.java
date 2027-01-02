@@ -1,10 +1,13 @@
 package com.verdantartifice.primalmagick.common.entities.spell_pylons;
 
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.menus.SpellPylonHeavenlyMenu;
 import com.verdantartifice.primalmagick.common.wands.WandCap;
 import com.verdantartifice.primalmagick.common.wands.WandGem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -21,12 +24,6 @@ public class EnchantedSpellPylonEntity extends AbstractSpellPylonEntity {
     }
 
     @Override
-    @NotNull
-    public HumanoidArm getMainArm() {
-        return HumanoidArm.RIGHT;
-    }
-
-    @Override
     protected ItemStackTemplate getDropItemInner() {
         return new ItemStackTemplate(ItemsPM.ENCHANTED_SPELL_PYLON.get());
     }
@@ -39,5 +36,11 @@ public class EnchantedSpellPylonEntity extends AbstractSpellPylonEntity {
     @Override
     protected int getMaxManaTransferRate() {
         return WandCap.PRIMALITE.getSiphonAmount();
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(final int containerId, @NotNull final Inventory inventory) {
+        // TODO Use tier-appropriate menu
+        return new SpellPylonHeavenlyMenu(containerId, inventory, this);
     }
 }

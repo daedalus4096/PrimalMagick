@@ -9,11 +9,14 @@ import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.spells.SpellPackage;
 import com.verdantartifice.primalmagick.platform.Services;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -26,15 +29,20 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.ContainerEntity;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -53,9 +61,10 @@ import java.util.Optional;
  *
  * @author Daedalus4096
  */
-public abstract class AbstractSpellPylonEntity extends LivingEntity implements ISpellPylon {
+public abstract class AbstractSpellPylonEntity extends LivingEntity implements ISpellPylon, ContainerEntity {
     private static final Logger LOGGER = LogUtils.getLogger();
 
+    private static final int INVENTORY_SIZE = 9;
     private static final EntityDataAccessor<Optional<SpellPackage>> SPELL_PACKAGE = SynchedEntityData.defineId(AbstractSpellPylonEntity.class, EntityDataSerializersPM.OPTIONAL_SPELL_PACKAGE.get());
 
     protected static final int ROD_COUNT = 3;
@@ -66,6 +75,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity implements I
     private final RodJitter[] rodJitters;
 
     protected int surgeTime = 0;
+    private NonNullList<ItemStack> itemStacks = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
 
     protected AbstractSpellPylonEntity(EntityType<? extends AbstractSpellPylonEntity> type, Level level) {
         super(type, level);
@@ -149,12 +159,14 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity implements I
         this.getSpellPackage().ifPresent(spellPackage -> {
             output.store("SpellPackage", SpellPackage.codec(), spellPackage);
         });
+        this.addChestVehicleSaveData(output);
     }
 
     @Override
     protected void readAdditionalSaveData(@NotNull ValueInput input) {
         super.readAdditionalSaveData(input);
         this.setSpellPackage(input.read("SpellPackage", SpellPackage.codec()));
+        this.readChestVehicleSaveData(input);
     }
 
     public float getAgeSalt() {
@@ -229,7 +241,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity implements I
     @NotNull
     public InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand, @NotNull Vec3 location) {
         // TODO Only allow interaction by permitted players
-        if (this.level() instanceof ServerLevel serverLevel && this.isAlive()) {
+        if (this.level() instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer && this.isAlive()) {
             if (player.isSecondaryUseActive()) {
                 this.spawnAtLocation(serverLevel, this.getDropItem(), 0.0F);
                 this.dropSpellScroll(serverLevel);  // Drop inserted spell scroll, if any
@@ -238,7 +250,7 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity implements I
                 return InteractionResult.SUCCESS;
             } else if (hand == InteractionHand.MAIN_HAND && player.getItemInHand(hand).isEmpty()) {
                 // Open configuration menu
-                this.openConfigurationScreen(player, this.getDisplayName());
+                this.openConfigurationScreen(serverPlayer, this.getDisplayName());
                 serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
                 return InteractionResult.SUCCESS;
             } else if (player.getItemInHand(hand).is(ItemsPM.SPELL_SCROLL_FILLED.get()) && player.getItemInHand(hand).has(DataComponentsPM.SPELL_PACKAGE.get())) {
@@ -343,6 +355,94 @@ public abstract class AbstractSpellPylonEntity extends LivingEntity implements I
         // Tick down the pylon's casting surge timer
         this.surgeAnimationState.animateWhen(this.isSurging(), this.tickCount);
         this.surgeTime = Math.max(0, this.surgeTime - 1);
+    }
+
+    @Override
+    @NotNull
+    public HumanoidArm getMainArm() {
+        return HumanoidArm.RIGHT;
+    }
+
+    @Override
+    public @Nullable ResourceKey<LootTable> getContainerLootTable() {
+        // Spell pylons can't have container loot
+        return null;
+    }
+
+    @Override
+    public void setContainerLootTable(@Nullable ResourceKey<LootTable> resourceKey) {
+        // Spell pylons can't have container loot
+    }
+
+    @Override
+    public long getContainerLootTableSeed() {
+        // Spell pylons can't have container loot
+        return 0;
+    }
+
+    @Override
+    public void setContainerLootTableSeed(long l) {
+        // Spell pylons can't have container loot
+    }
+
+    @Override
+    @NotNull
+    public NonNullList<ItemStack> getItemStacks() {
+        return this.itemStacks;
+    }
+
+    @Override
+    public void clearItemStacks() {
+        this.itemStacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
+    }
+
+    @Override
+    public int getContainerSize() {
+        return INVENTORY_SIZE;
+    }
+
+    @Override
+    @NotNull
+    public ItemStack getItem(int slot) {
+        return this.getChestVehicleItem(slot);
+    }
+
+    @Override
+    @NotNull
+    public ItemStack removeItem(int slot, int count) {
+        return this.removeChestVehicleItem(slot, count);
+    }
+
+    @Override
+    @NotNull
+    public ItemStack removeItemNoUpdate(int slot) {
+        return this.removeChestVehicleItemNoUpdate(slot);
+    }
+
+    @Override
+    public void setItem(int slot, @NotNull ItemStack itemStack) {
+        this.setChestVehicleItem(slot, itemStack);
+    }
+
+    @Override
+    public void setChanged() {
+    }
+
+    @Override
+    public boolean stillValid(@NotNull Player player) {
+        return this.isChestVehicleStillValid(player);
+    }
+
+    @Override
+    public void clearContent() {
+        this.clearChestVehicleContent();
+    }
+
+    public abstract AbstractContainerMenu createMenu(final int containerId, final @NotNull Inventory inventory);
+
+    @Override
+    public @Nullable AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory, @NotNull Player player) {
+        return this.createMenu(containerId, inventory);
     }
 
     private static class RodJitter {
