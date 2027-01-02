@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.common.capabilities;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.common.mana.ManaStorageDataComponent;
 import com.verdantartifice.primalmagick.common.mana.TooltipStyle;
 import com.verdantartifice.primalmagick.common.sources.Source;
@@ -13,6 +14,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -244,5 +247,15 @@ public class ManaStorage implements IManaStorage<ManaStorage> {
     @Override
     public ManaStorageDataComponent asDataComponent() {
         return new ManaStorageDataComponent(this.capacity, this.maxReceive, this.maxExtract, this.mana, this.allowedSources, this.style);
+    }
+
+    @Override
+    public void serialize(ValueOutput output) {
+        output.store(Constants.MOD_ID + ":mana_storage", this.codec(), this);
+    }
+
+    @Override
+    public void deserialize(ValueInput input) {
+        input.read(Constants.MOD_ID + ":mana_storage", this.codec()).ifPresent(this::copyFrom);
     }
 }
