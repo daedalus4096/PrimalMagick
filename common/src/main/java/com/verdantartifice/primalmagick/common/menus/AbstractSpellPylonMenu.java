@@ -17,6 +17,10 @@ public abstract class AbstractSpellPylonMenu extends AbstractContainerMenu {
 
     protected AbstractSpellPylonMenu(@Nullable MenuType<?> menuType, int containerId, @NotNull Inventory inventory, @NotNull ISpellPylon pylonEntity) {
         super(menuType, containerId);
+
+        // Slots ??-??: Player backpack
+        // Slots ??-??: Player hotbar
+        this.addStandardInventorySlots(inventory, 8, 153);
     }
 
     @Override
